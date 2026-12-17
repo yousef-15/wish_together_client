@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Friends.css" fx:controller="com.mycompany.client.fxml.FriendsController">
+<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Friends.css">
 <VBox spacing="20" fx:id="root" styleClass="page">
 <HBox spacing="8" alignment="CENTER_LEFT">
 <VBox spacing="4">

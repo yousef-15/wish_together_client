@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<HBox spacing="8" styleClass="card,friendcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendCard.css" fx:controller="com.mycompany.client.fxml.FriendCardController">
+<HBox spacing="8" styleClass="card,friendcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendCard.css">
 <ImageView fx:id="avatarImage" fitWidth="50" fitHeight="50">
 <clip>
 <Circle centerX="25.0" centerY="25.0" radius="25.0"/>

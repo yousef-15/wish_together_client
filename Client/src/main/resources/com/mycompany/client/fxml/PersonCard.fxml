@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.shape.SVGPath?>
 
-<HBox spacing="8" styleClass="card,personcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/PersonCard.css" fx:controller="com.mycompany.client.fxml.PersonCardController">
+<HBox spacing="8" styleClass="card,personcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/PersonCard.css">
 <ImageView fx:id="avatarImage" fitWidth="48" fitHeight="48">
 <clip>
 <Circle centerX="24.0" centerY="24.0" radius="24.0"/>
