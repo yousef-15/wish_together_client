@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="row" stylesheets="@../Styles/ContributionRow.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" >
+<ImageView fx:id="giftImage" fitHeight="48" fitWidth="64" preserveRatio="true">
+<image>
+<Image url="@images/cup.png" />
+</image>
+</ImageView>
+<VBox spacing="2">
+<Label fx:id="giftLabel" styleClass="bold" text="Handmade Espresso Set" />
+<Label fx:id="recipientLabel" styleClass="muted" text="For Sophie Martin" />
+</VBox>
+<Region prefWidth="0.0" HBox.hgrow="ALWAYS">
+      <HBox.margin>
+         <Insets left="15.0" right="15.0" />
+      </HBox.margin></Region>
+<VBox alignment="CENTER_RIGHT" spacing="2">
+<Label fx:id="amountLabel" styleClass="success" text="\$20" />
+<Label fx:id="dateLabel" styleClass="muted" text="Dec 17, 2026, 2:15 PM" />
+</VBox>
+</HBox>

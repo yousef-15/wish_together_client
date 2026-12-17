@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox fx:id="rootPane" alignment="CENTER_LEFT" prefHeight="680" prefWidth="1000" spacing="0" styleClass="app" stylesheets="@../Styles/Register.css" xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.RegisterController"   >
+<VBox alignment="CENTER" prefWidth="500" spacing="8" styleClass="hero" HBox.hgrow="ALWAYS">
+<ImageView fitHeight="320" fitWidth="420" preserveRatio="true">
+<image>
+<Image url="@../image/gifts.png" />
+</image>
+</ImageView>
+<Label styleClass="h1" text="Good things are better shared." wrapText="true" />
+<Label styleClass="muted" text="Make a wish, give a little, and celebrate together." wrapText="true" />
+<padding>
+<Insets bottom="36" left="36" right="36" top="36" />
+</padding>
+</VBox>
+<VBox alignment="CENTER" prefWidth="500" spacing="8" styleClass="auth-form" HBox.hgrow="ALWAYS">
+<VBox maxWidth="380" spacing="12">
+<HBox alignment="CENTER_LEFT" spacing="8">
+<SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="brand-icon" />
+<Label styleClass="logo" text="WishTogether" />
+</HBox>
+<Label styleClass="h1" text="Create an account" />
+<Label fx:id="errorLabel" styleClass="error" text="" wrapText="true" />
+<VBox spacing="5">
+<Label styleClass="bold" text="Name" />
+<TextField fx:id="nameField" promptText="" />
+</VBox>
+<VBox spacing="5">
+<Label styleClass="bold" text="Email" />
+<TextField fx:id="emailField" promptText="you@example.com" />
+</VBox>
+<VBox spacing="5">
+<Label styleClass="bold" text="Password" />
+<PasswordField fx:id="passwordField" promptText="At least 6 characters" />
+</VBox>
+<VBox spacing="5">
+<Label styleClass="bold" text="Confirm password" />
+<PasswordField fx:id="confirmPasswordField" promptText="Type the password again" />
+</VBox>
+<Button fx:id="createButton" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#onCreateProfile" styleClass="primary" text="Create profile" />
+<Button fx:id="backButtonSinIn" maxWidth="Infinity" mnemonicParsing="false" onAction="#onBackTosin" styleClass="ghost" text="Back to sign in" />
+</VBox>
+<padding>
+<Insets bottom="32" left="32" right="32" top="32" />
+</padding>
+</VBox>
+</HBox>

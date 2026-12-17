@@ -1,0 +1,93 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.app {
+    -fx-background-color:#f9f8fc;
+    -fx-background:#f9f8fc;
+}
+
+.auth-form {
+    -fx-background-color:white;
+    -fx-border-color:#ece8f2;
+    -fx-border-width:0 1 1 0;
+}
+
+.hero {
+    -fx-background-color:#e7ddfe;
+    -fx-background-radius:22;
+}
+
+.h1 {
+    -fx-font-size:28px;
+    -fx-font-weight:bold;
+}
+
+.logo {
+    -fx-font-size:19px;
+    -fx-font-weight:bold;
+}
+
+.bold {
+    -fx-font-weight:bold;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.label.error {
+    -fx-text-fill:#93294c;
+}
+
+.button {
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:9 14;
+    -fx-font-weight:bold;
+    -fx-cursor:hand;
+}
+
+.primary {
+    -fx-background-color:#6944c8;
+    -fx-text-fill:white;
+}
+
+.primary:hover {
+    -fx-background-color:#5431ad;
+}
+
+.ghost {
+    -fx-background-color:transparent;
+    -fx-text-fill:#5431ad;
+}
+
+.ghost:hover {
+    -fx-background-color:#f2ecfe;
+}
+
+.brand-icon {
+    -fx-fill:transparent;
+    -fx-stroke:#6944c8;
+    -fx-stroke-width:1.7;
+    -fx-stroke-line-cap:round;
+    -fx-stroke-line-join:round;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color:white;
+    -fx-border-color:#ded7e9;
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:10 12;
+}
+
+.text-field:focused {
+    -fx-border-color:#6944c8;
+}

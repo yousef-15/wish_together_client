@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/Profile.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" >
+<VBox fx:id="root" spacing="20" styleClass="page">
+<HBox alignment="CENTER_LEFT" spacing="8">
+<VBox spacing="4">
+<Label styleClass="h1" text="My Profile" />
+<Label styleClass="muted" text="Your personal details, gift balance, and giving history." />
+</VBox>
+<Region HBox.hgrow="ALWAYS" />
+</HBox>
+<VBox maxWidth="700" spacing="18" styleClass="card">
+<HBox alignment="CENTER_LEFT" spacing="16">
+<ImageView fx:id="profileAvatar" fitHeight="72" fitWidth="72">
+<image>
+<Image url="@images/alex.png" />
+</image>
+<clip>
+<Circle centerX="36.0" centerY="36.0" radius="36.0" />
+</clip>
+</ImageView>
+<VBox spacing="8">
+<Label fx:id="nameLabel" styleClass="h1" text="Alex Morgan" />
+<Label fx:id="emailLabel" styleClass="muted" text="alex.morgan@example.com" />
+</VBox>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="8" styleClass="notice">
+<StackPane styleClass="tone">
+<SVGPath content="M3 6h18v14H3z M4 6l12-3h2v3 M21 11h-5a2.5 2.5 0 0 0 0 5h5" styleClass="icon" />
+</StackPane>
+<VBox spacing="8">
+<Label styleClass="bold" text="Gift balance" />
+<Label styleClass="muted" text="Available to contribute to friends' gifts" />
+</VBox>
+<Region HBox.hgrow="ALWAYS" />
+<Label fx:id="balanceLabel" styleClass="stat" text="\$125" />
+</HBox>
+<padding>
+<Insets bottom="16" left="16" right="16" top="16" />
+</padding>
+</VBox>
+<VBox maxWidth="700" spacing="8" styleClass="card">
+<HBox alignment="CENTER_LEFT" spacing="8">
+<Label styleClass="h2" text="Contribution history" />
+<Region HBox.hgrow="ALWAYS" />
+<Label fx:id="totalGivenLabel" styleClass="pill" text="Total given $20" />
+</HBox>
+         <VBox fx:id="contributionHistoryVbox" prefHeight="200.0" prefWidth="100.0" />
+
+         <Button fx:id="browseButton" mnemonicParsing="false" styleClass="link" text="Browse friends’ wishlists" />
+<padding>
+<Insets bottom="16" left="16" right="16" top="16" />
+</padding>
+</VBox>
+<padding>
+<Insets bottom="28" left="28" right="28" top="28" />
+</padding>
+</VBox>
+</ScrollPane>
