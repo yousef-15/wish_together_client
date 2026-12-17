@@ -1,0 +1,85 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.app {
+    -fx-background-color:#f9f8fc;
+    -fx-background:#f9f8fc;
+}
+
+.sidebar,
+.topbar {
+    -fx-background-color:white;
+    -fx-border-color:#ece8f2;
+    -fx-border-width:0 1 1 0;
+}
+
+.header-title {
+    -fx-font-size:15px;
+    -fx-font-weight:bold;
+}
+
+.logo {
+    -fx-font-size:19px;
+    -fx-font-weight:bold;
+}
+
+.label.caption {
+    -fx-text-fill:#655c74;
+}
+
+.button,
+.menu-button {
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:9 14;
+    -fx-font-weight:bold;
+    -fx-cursor:hand;
+}
+
+.ghost,
+.nav {
+    -fx-background-color:transparent;
+    -fx-text-fill:#5431ad;
+}
+
+.nav {
+    -fx-text-fill:#655c74;
+}
+
+.ghost:hover,
+.nav:hover {
+    -fx-background-color:#f2ecfe;
+}
+
+.nav-active {
+    -fx-background-color:#eee7fe;
+    -fx-text-fill:#5431ad;
+}
+
+.btn-icon,
+.brand-icon {
+    -fx-fill:transparent;
+    -fx-stroke:#6944c8;
+    -fx-stroke-width:1.7;
+    -fx-stroke-line-cap:round;
+    -fx-stroke-line-join:round;
+}
+
+.notice {
+    -fx-background-color:#f5efff;
+    -fx-background-radius:12;
+    -fx-padding:12;
+}
+
+.label.toast {
+    -fx-background-color:#221a35;
+    -fx-text-fill:white;
+    -fx-background-radius:12;
+    -fx-padding:12 16;
+}
