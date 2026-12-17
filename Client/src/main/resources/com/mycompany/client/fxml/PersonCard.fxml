@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox spacing="8" styleClass="card,personcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/PersonCard.css" fx:controller="com.mycompany.client.fxml.PersonCardController">
+<ImageView fx:id="avatarImage" fitWidth="48" fitHeight="48">
+<clip>
+<Circle centerX="24.0" centerY="24.0" radius="24.0"/>
+</clip>
+</ImageView>
+<VBox spacing="2">
+<Label fx:id="nameLabel" styleClass="h3"/>
+<Label fx:id="usernameLabel" styleClass="muted"/>
+</VBox>
+<Region HBox.hgrow="ALWAYS"/>
+<Button fx:id="actionButton"
+        text="Review request"
+        styleClass="secondary"
+        mnemonicParsing="false">
+    <graphic>
+        <SVGPath content="M4 4h16v14H4z M4 12h4l2 3h4l2-3h4"
+                 styleClass="btn-icon"/>
+    </graphic>
+</Button>
+<padding>
+<Insets top="14" right="14" bottom="14" left="14"/>
+</padding>
+</HBox>

@@ -1,0 +1,81 @@
+
+/* Friend Card */
+.friendcard {
+    -fx-min-height: 84px;
+    -fx-pref-height: 84px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18px;
+    -fx-border-color: #E8E6ED;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 18px;
+    -fx-spacing: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Friend Name */
+.friendcard .h3 {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242333;
+}
+
+/* Online Status */
+.friendcard .muted {
+    -fx-font-size: 13px;
+    -fx-text-fill: #237759;
+}
+
+/* Wishlist Button */
+.friendcard #wishlistButton {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1DDE9;
+    -fx-border-width: 1px;
+    -fx-border-radius: 13px;
+    -fx-background-radius: 13px;
+    -fx-text-fill: #59449B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.friendcard #wishlistButton:hover {
+    -fx-background-color: #F7F5FC;
+    -fx-border-color: #B9ACD8;
+}
+
+/* Chat and Remove Buttons */
+.friendcard #chatButton,
+.friendcard #removeButton {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 9px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-cursor: hand;
+    -fx-content-display: GRAPHIC_ONLY;
+}
+
+/* SVG Icons */
+.friendcard .btn-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #777580;
+    -fx-stroke-width: 1.5px;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.friendcard #chatButton:hover,
+.friendcard #removeButton:hover {
+    -fx-background-color: #F3F1F7;
+    -fx-background-radius: 10px;
+}
+
+.friendcard #chatButton:hover .btn-icon {
+    -fx-stroke: #59449B;
+}
+
+.friendcard #removeButton:hover .btn-icon {
+    -fx-stroke: #D9534F;
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox spacing="8" styleClass="card,friendcard" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendCard.css" fx:controller="com.mycompany.client.fxml.FriendCardController">
+<ImageView fx:id="avatarImage" fitWidth="50" fitHeight="50">
+<clip>
+<Circle centerX="25.0" centerY="25.0" radius="25.0"/>
+</clip>
+</ImageView>
+<VBox spacing="2">
+<Label fx:id="nameLabel" styleClass="h3"/>
+<Label fx:id="statusLabel" styleClass="muted"/>
+</VBox>
+<Region HBox.hgrow="ALWAYS"/>
+<Button fx:id="wishlistButton" text="Wishlist" styleClass="secondary" mnemonicParsing="false"/>
+<Button fx:id="chatButton" text="Chat" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" styleClass="btn-icon"/>
+</graphic>
+</Button>
+<Button fx:id="removeButton" text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+<padding>
+<Insets top="14" right="14" bottom="14" left="14"/>
+</padding>
+</HBox>

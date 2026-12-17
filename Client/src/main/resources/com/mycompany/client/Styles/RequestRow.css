@@ -1,0 +1,58 @@
+
+/* Request Row */
+.requestrow {
+    -fx-padding: 12px 0px;
+    -fx-spacing: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: transparent;
+}
+
+/* User Name */
+.requestrow .bold {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292638;
+}
+
+/* Request Status */
+.requestrow .muted {
+    -fx-font-size: 13px;
+    -fx-text-fill: #777580;
+}
+
+/* Decline Button */
+.requestrow #declineButton {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #59449B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 14px;
+    -fx-cursor: hand;
+}
+
+.requestrow #declineButton:hover {
+    -fx-background-color: #F3F0FA;
+    -fx-background-radius: 10px;
+}
+
+/* Accept Button */
+.requestrow #acceptButton {
+    -fx-background-color: #6941C6;
+    -fx-background-radius: 13px;
+    -fx-border-radius: 13px;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 19px;
+    -fx-cursor: hand;
+}
+
+.requestrow #acceptButton:hover {
+    -fx-background-color: #5832AC;
+}
+
+/* Avatar */
+.requestrow ImageView {
+    -fx-smooth: true;
+}
