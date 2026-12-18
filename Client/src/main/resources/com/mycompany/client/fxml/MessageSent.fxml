@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<HBox spacing="8" alignment="BOTTOM_RIGHT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MessageSent.css">
+<VBox spacing="3" alignment="CENTER_RIGHT">
+<Label text="Message" styleClass="bubble-own" wrapText="true" maxWidth="380" fx:id="messageLabel"/>
+<Label text="2:15 PM" styleClass="muted" fx:id="timeLabel"/>
+</VBox>
+</HBox>

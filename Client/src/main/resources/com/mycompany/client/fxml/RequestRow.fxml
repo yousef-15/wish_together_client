@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<HBox spacing="8" styleClass="row,requestrow" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/RequestRow.css" fx:controller="com.mycompany.client.fxml.RequestRowController">
+<HBox spacing="8" styleClass="row,requestrow" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/RequestRow.css">
 <ImageView fx:id="avatarImage" fitWidth="42" fitHeight="42">
 <clip>
 <Circle centerX="21.0" centerY="21.0" radius="21.0"/>

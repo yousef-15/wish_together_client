@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox spacing="0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+
+    
+    <HBox spacing="8" fx:id="attachmentBar" visible="false" managed="false" alignment="CENTER_LEFT">
+        <Label text="" styleClass="muted" fx:id="attachmentLabel"/>
+        <Button text="Remove" styleClass="ghost" mnemonicParsing="false" fx:id="removeAttachmentButton"/>
+        <padding>
+            <Insets top="0" right="10" bottom="0" left="10"/>
+        </padding>
+    </HBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button text="" styleClass="ghost" mnemonicParsing="false" fx:id="attachButton">
+            <graphic>
+                <SVGPath content="M8 13l6-6a2 2 0 0 1 3 3l-8 8a4 4 0 0 1-6-6l9-9a5 5 0 0 1 7 7l-9 9" styleClass="btn-icon"/>
+            </graphic>
+        </Button>
+        <TextField fx:id="messageField" promptText="Write a message..." HBox.hgrow="ALWAYS"/>
+        <Button text="Send" styleClass="primary" mnemonicParsing="false" defaultButton="true" fx:id="sendButton">
+            <graphic>
+                <SVGPath content="M22 2l-7 20-4-9-9-4z M22 2L11 13" styleClass="btn-icon"/>
+            </graphic>
+        </Button>
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+    </HBox>
+</VBox>

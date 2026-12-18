@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/FriendWishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:id="root" spacing="20" styleClass="page">
+<Button fx:id="backButton" mnemonicParsing="false" styleClass="ghost" text="Back to friends">
+<graphic>
+<SVGPath content="M20 12H5 M11 18l-6-6 6-6" styleClass="btn-icon" />
+</graphic>
+</Button>
+<HBox alignment="CENTER_LEFT" spacing="8" styleClass="card">
+<ImageView fx:id="friendAvatar" fitHeight="68" fitWidth="68">
+<image>
+<Image url="@images/mia.png" />
+</image>
+<clip>
+<Circle centerX="34.0" centerY="34.0" radius="34.0" />
+</clip>
+</ImageView>
+<VBox spacing="8">
+<Label fx:id="friendNameLabel" styleClass="h1" text="Mia Chen's wishlist" />
+<Label fx:id="friendStatusLabel" styleClass="muted" text="Online · 1 wishes" />
+</VBox>
+<Region HBox.hgrow="ALWAYS">
+            <HBox.margin>
+               <Insets left="20.0" right="20.0" />
+            </HBox.margin></Region>
+<Button fx:id="messageButton" mnemonicParsing="false" styleClass="secondary" text="Message">
+<graphic>
+<SVGPath content="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" styleClass="btn-icon" />
+</graphic>
+</Button>
+<padding>
+<Insets bottom="18" left="18" right="18" top="18" />
+</padding>
+</HBox>
+<FlowPane fx:id="wishlistPane" hgap="14" vgap="14" />
+<padding>
+<Insets bottom="28" left="28" right="28" top="28" />
+</padding>
+</VBox>
+</ScrollPane>

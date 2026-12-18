@@ -1,0 +1,80 @@
+
+/* Main Card */
+.wishlist-product-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20px;
+    -fx-border-color: #E9E6EE;
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px 12px 12px;
+    -fx-spacing: 8px;
+}
+
+/* Product Image */
+.wishlist-product-card .product-image {
+    -fx-background-color: #F7F5FA;
+    -fx-background-radius: 13px;
+}
+
+/* Category */
+.wishlist-product-card .product-category {
+    -fx-font-size: 13px;
+    -fx-text-fill: #777580;
+}
+
+/* Product Name */
+.wishlist-product-card .product-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292638;
+}
+
+/* Contribution Amount */
+.wishlist-product-card .contribution-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #292638;
+}
+
+/* Percentage */
+.wishlist-product-card .contribution-percentage {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6541B8;
+}
+
+/* Progress Bar */
+.wishlist-product-card .contribution-progress {
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+    -fx-background-color: transparent;
+}
+
+.wishlist-product-card .contribution-progress > .track {
+    -fx-background-color: #EEEAF5;
+    -fx-background-radius: 10px;
+}
+
+.wishlist-product-card .contribution-progress > .bar {
+    -fx-background-color: #7550C8;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0;
+}
+
+/* Contribute Button */
+.wishlist-product-card .contribute-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E3DDED;
+    -fx-border-radius: 13px;
+    -fx-background-radius: 13px;
+    -fx-text-fill: #6541B8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+.wishlist-product-card .contribute-button:hover {
+    -fx-background-color: #F5F1FC;
+    -fx-border-color: #C9B9E8;
+}
