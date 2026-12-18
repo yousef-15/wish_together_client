@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Contribute.css" fx:controller="com.mycompany.client.ContributeController">
+<VBox spacing="20" fx:id="root" styleClass="page">
+<Button text="Back to wishlist" styleClass="ghost" mnemonicParsing="false" fx:id="backButton">
+<graphic>
+<SVGPath content="M20 12H5 M11 18l-6-6 6-6" styleClass="btn-icon"/>
+</graphic>
+</Button>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<VBox spacing="4">
+<Label text="Contribute to a gift" styleClass="h1"/>
+<Label text="Give a little toward this wish." styleClass="muted"/>
+</VBox>
+<Region HBox.hgrow="ALWAYS"/>
+</HBox>
+<HBox spacing="18" alignment="TOP_LEFT">
+<VBox spacing="8" prefWidth="460" styleClass="card">
+<ImageView fitWidth="420" fitHeight="250" preserveRatio="true" fx:id="giftImage">
+<image>
+<Image url="@images/keyboard.png"/>
+</image>
+</ImageView>
+<Label text="Tech &amp; Gadgets" styleClass="muted" fx:id="categoryLabel"/>
+<Label text="Lavender Mechanical Keyboard" styleClass="h2" fx:id="nameLabel" wrapText="true"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$85 of $120" fx:id="fundingLabel"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="71%" styleClass="accent" fx:id="percentLabel"/>
+</HBox>
+<ProgressBar progress="0.71" maxWidth="Infinity" fx:id="progressBar"/>
+<Label text="\$35 to go" styleClass="muted" fx:id="remainingLabel"/>
+<padding>
+<Insets top="16" right="16" bottom="16" left="16"/>
+</padding>
+</VBox>
+<VBox spacing="14" HBox.hgrow="ALWAYS">
+<VBox spacing="8" styleClass="card">
+<Label text="Choose your contribution" styleClass="h2"/>
+<Label text="Balance: $125. No real payment is collected." styleClass="muted" fx:id="balanceLabel"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<ToggleButton text="\$5" styleClass="chip" fx:id="amount5Button" mnemonicParsing="false"/>
+<ToggleButton text="\$10" styleClass="chip" fx:id="amount10Button" mnemonicParsing="false"/>
+<ToggleButton text="\$25" styleClass="chip" fx:id="amount25Button" mnemonicParsing="false"/>
+<ToggleButton text="\$50" styleClass="chip" fx:id="amount50Button" mnemonicParsing="false"/>
+</HBox>
+<Label text="Custom amount ($)" styleClass="bold"/>
+<TextField fx:id="amountField" promptText="0.00"/>
+<Label text="" styleClass="error" fx:id="errorLabel"/>
+<Button text="Review contribution" styleClass="primary" mnemonicParsing="false" maxWidth="Infinity" fx:id="reviewButton"/>
+<Button text="Open secret gift chat" styleClass="secondary" mnemonicParsing="false" fx:id="secretChatButton">
+<graphic>
+<SVGPath content="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3" styleClass="btn-icon"/>
+</graphic>
+</Button>
+<padding>
+<Insets top="16" right="16" bottom="16" left="16"/>
+</padding>
+</VBox>
+<VBox spacing="8" styleClass="card">
+<Label text="Contributors" styleClass="h2"/>
+<VBox spacing="8" fx:id="contributorList">
+<HBox spacing="8" styleClass="row" alignment="CENTER_LEFT">
+<ImageView fitWidth="34" fitHeight="34">
+<image>
+<Image url="@images/sophie.png"/>
+</image>
+<clip>
+<Circle centerX="17.0" centerY="17.0" radius="17.0"/>
+</clip>
+</ImageView>
+<Label text="Sophie Martin"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="\$65" styleClass="bold"/>
+</HBox>
+<HBox spacing="8" styleClass="row" alignment="CENTER_LEFT">
+<ImageView fitWidth="34" fitHeight="34">
+<image>
+<Image url="@images/jordan.png"/>
+</image>
+<clip>
+<Circle centerX="17.0" centerY="17.0" radius="17.0"/>
+</clip>
+</ImageView>
+<Label text="Jordan Lee"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="\$20" styleClass="bold"/>
+</HBox>
+</VBox>
+<padding>
+<Insets top="16" right="16" bottom="16" left="16"/>
+</padding>
+</VBox>
+</VBox>
+</HBox>
+<padding>
+<Insets top="28" right="28" bottom="28" left="28"/>
+</padding>
+</VBox>
+</ScrollPane>

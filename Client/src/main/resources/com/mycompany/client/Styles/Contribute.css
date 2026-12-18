@@ -1,0 +1,133 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.page,
+.page-scroll,
+.page-scroll>.viewport {
+    -fx-background-color:#f9f8fc;
+    -fx-background:#f9f8fc;
+}
+
+.card {
+    -fx-background-color:white;
+    -fx-border-color:#ece8f2;
+    -fx-background-radius:19;
+    -fx-border-radius:19;
+}
+
+.h1 {
+    -fx-font-size:28px;
+    -fx-font-weight:bold;
+}
+
+.h2 {
+    -fx-font-size:19px;
+    -fx-font-weight:bold;
+}
+
+.bold {
+    -fx-font-weight:bold;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.label.accent {
+    -fx-text-fill:#6944c8;
+    -fx-font-weight:bold;
+}
+
+.label.error {
+    -fx-text-fill:#93294c;
+}
+
+.button,
+.toggle-button {
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:9 14;
+    -fx-font-weight:bold;
+    -fx-cursor:hand;
+}
+
+.primary {
+    -fx-background-color:#6944c8;
+    -fx-text-fill:white;
+}
+
+.primary:hover {
+    -fx-background-color:#5431ad;
+}
+
+.secondary,
+.chip {
+    -fx-background-color:white;
+    -fx-border-color:#e3d9f6;
+    -fx-text-fill:#5431ad;
+}
+
+.ghost {
+    -fx-background-color:transparent;
+    -fx-text-fill:#5431ad;
+}
+
+.secondary:hover,
+.ghost:hover {
+    -fx-background-color:#f2ecfe;
+}
+
+.chip:selected {
+    -fx-background-color:#eee7fe;
+    -fx-text-fill:#5431ad;
+}
+
+.btn-icon {
+    -fx-fill:transparent;
+    -fx-stroke:#6944c8;
+    -fx-stroke-width:1.7;
+    -fx-stroke-line-cap:round;
+    -fx-stroke-line-join:round;
+}
+
+.primary .btn-icon {
+    -fx-stroke:white;
+}
+
+.row {
+    -fx-padding:10 4;
+    -fx-border-color:#ece8f2 transparent transparent transparent;
+}
+
+.text-field {
+    -fx-background-color:white;
+    -fx-border-color:#ded7e9;
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:10 12;
+}
+
+.text-field:focused {
+    -fx-border-color:#6944c8;
+}
+
+.progress-bar {
+    -fx-pref-height:8;
+}
+
+.progress-bar>.track {
+    -fx-background-color:#eee9f6;
+    -fx-background-radius:8;
+}
+
+.progress-bar>.bar {
+    -fx-background-color:#8c65de;
+    -fx-background-radius:8;
+    -fx-padding:3;
+}

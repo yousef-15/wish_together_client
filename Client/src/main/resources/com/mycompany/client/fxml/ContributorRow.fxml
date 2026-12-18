@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<HBox spacing="8" styleClass="row" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/ContributorRow.css" fx:controller="com.mycompany.client.ContributorRowController">
+<ImageView fitWidth="34" fitHeight="34" fx:id="avatarImage">
+<image>
+<Image url="@images/mia.png"/>
+</image>
+<clip>
+<Circle centerX="17.0" centerY="17.0" radius="17.0"/>
+</clip>
+</ImageView>
+<Label text="Mia Chen" fx:id="nameLabel"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="\$80" styleClass="bold" fx:id="amountLabel"/>
+</HBox>
