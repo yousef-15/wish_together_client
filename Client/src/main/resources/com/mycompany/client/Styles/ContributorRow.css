@@ -1,0 +1,17 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.bold {
+    -fx-font-weight:bold;
+}
+
+.row {
+    -fx-padding:10 4;
+    -fx-border-color:#ece8f2 transparent transparent transparent;
+}

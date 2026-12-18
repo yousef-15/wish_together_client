@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER" fx:id="productCard" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MyWishlist.css" fx:controller="com.mycompany.client.WishCardController">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true" fx:id="productImage">
+<image>
+<Image url="@images/headphones.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Tech &amp; Gadgets" styleClass="muted" fx:id="categoryLabel"/>
+<Label text="Sony Wireless Headphones" styleClass="h3" fx:id="nameLabel"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$299" styleClass="bold" fx:id="priceLabel"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false" fx:id="removeButton">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>

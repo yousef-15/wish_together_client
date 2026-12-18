@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MyWishlist.css" fx:controller="com.mycompany.client.MyWishlistController">
+<VBox spacing="20" fx:id="root" styleClass="page">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<VBox spacing="4">
+<Label text="My Wishlist" styleClass="h1"/>
+<Label text="The products you've saved for friends to discover." styleClass="muted"/>
+</VBox>
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Browse products" styleClass="primary" mnemonicParsing="false" fx:id="browseButton">
+<graphic>
+<SVGPath content="M5 7h14l2 13H3L5 7z M9 10V6a3 3 0 0 1 6 0v4" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<FlowPane hgap="14" vgap="14" fx:id="wishlistPane">
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@images/headphones.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Tech &amp; Gadgets" styleClass="muted"/>
+<Label text="Sony Wireless Headphones" styleClass="h3"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$299" styleClass="bold"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@images/camera.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Photography" styleClass="muted"/>
+<Label text="Fujifilm Instax Mini 12" styleClass="h3"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$89" styleClass="bold"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+</FlowPane>
+<Label text="No wishes here yet." styleClass="empty" fx:id="emptyLabel" visible="false" managed="false"/>
+<padding>
+<Insets top="28" right="28" bottom="28" left="28"/>
+</padding>
+</VBox>
+</ScrollPane>

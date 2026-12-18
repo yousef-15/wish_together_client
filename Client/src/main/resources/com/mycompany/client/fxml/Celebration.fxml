@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Celebration.css" fx:controller="com.mycompany.client.CelebrationController">
+<VBox spacing="20" fx:id="root" styleClass="page">
+<Button text="Back to Home" styleClass="ghost" mnemonicParsing="false" fx:id="backButton">
+<graphic>
+<SVGPath content="M20 12H5 M11 18l-6-6 6-6" styleClass="btn-icon"/>
+</graphic>
+</Button>
+<HBox spacing="24" styleClass="hero" alignment="CENTER_LEFT">
+<VBox spacing="14" HBox.hgrow="ALWAYS" prefWidth="420">
+<Label text="A WISH COME TRUE" styleClass="accent"/>
+<Label text="Your friends made your wish come true!" styleClass="hero-title" wrapText="true"/>
+<Label text="A little surprise, chosen with love by your favorite people." styleClass="muted" wrapText="true"/>
+<HBox spacing="8" styleClass="card" alignment="CENTER_LEFT">
+<ImageView fitWidth="90" fitHeight="66" preserveRatio="true" fx:id="giftImage">
+<image>
+<Image url="@images/cup.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Handmade Espresso Set" styleClass="h3" fx:id="giftNameLabel"/>
+<Label text="Purchased for you by friends" styleClass="muted"/>
+</VBox>
+<padding>
+<Insets top="10" right="10" bottom="10" left="10"/>
+</padding>
+</HBox>
+<HBox spacing="8" fx:id="friendsBox" alignment="CENTER_LEFT">
+<HBox spacing="8" styleClass="pill" alignment="CENTER_LEFT">
+<ImageView fitWidth="28" fitHeight="28">
+<image>
+<Image url="@images/mia.png"/>
+</image>
+<clip>
+<Circle centerX="14.0" centerY="14.0" radius="14.0"/>
+</clip>
+</ImageView>
+<Label text="Mia" styleClass="bold"/>
+</HBox>
+<HBox spacing="8" styleClass="pill" alignment="CENTER_LEFT">
+<ImageView fitWidth="28" fitHeight="28">
+<image>
+<Image url="@images/jordan.png"/>
+</image>
+<clip>
+<Circle centerX="14.0" centerY="14.0" radius="14.0"/>
+</clip>
+</ImageView>
+<Label text="Jordan" styleClass="bold"/>
+</HBox>
+<HBox spacing="8" styleClass="pill" alignment="CENTER_LEFT">
+<ImageView fitWidth="28" fitHeight="28">
+<image>
+<Image url="@images/sophie.png"/>
+</image>
+<clip>
+<Circle centerX="14.0" centerY="14.0" radius="14.0"/>
+</clip>
+</ImageView>
+<Label text="Sophie" styleClass="bold"/>
+</HBox>
+</HBox>
+</VBox>
+<ImageView fitWidth="420" fitHeight="330" preserveRatio="true">
+<image>
+<Image url="@images/gifts.png"/>
+</image>
+</ImageView>
+<padding>
+<Insets top="30" right="30" bottom="30" left="30"/>
+</padding>
+</HBox>
+<padding>
+<Insets top="28" right="28" bottom="28" left="28"/>
+</padding>
+</VBox>
+</ScrollPane>
