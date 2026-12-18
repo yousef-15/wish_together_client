@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="8" prefWidth="280" styleClass="card,wishlist-product-card" alignment="TOP_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendWishlistProductCard.css">
+
+    
+    <ImageView fx:id="productImage" fitWidth="240" fitHeight="145" preserveRatio="false" smooth="true" styleClass="product-image"/>
+
+    
+    <VBox spacing="7">
+
+        <Label fx:id="categoryLabel" text="Tech &amp; Gadgets" styleClass="product-category"/>
+
+        <Label fx:id="productNameLabel" text="Lavender Mechanical Keyboard" styleClass="product-name" wrapText="true"/>
+
+        
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="contributionLabel" text="\$85 of $120" styleClass="contribution-text"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="percentageLabel" text="71%" styleClass="contribution-percentage"/>
+        </HBox>
+
+        
+        <ProgressBar fx:id="contributionProgress" progress="0.71" maxWidth="Infinity" styleClass="contribution-progress"/>
+
+        
+        <HBox alignment="CENTER_LEFT">
+            <Button fx:id="contributeButton" text="Contribute" styleClass="contribute-button" mnemonicParsing="false"/>
+        </HBox>
+
+    </VBox>
+
+    <padding>
+        <Insets top="10" right="12" bottom="12" left="12"/>
+    </padding>
+
+</VBox>

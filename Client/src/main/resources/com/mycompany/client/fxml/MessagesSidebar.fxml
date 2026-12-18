@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" prefWidth="250" minWidth="220" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+    <Label text="Secret gift chats" styleClass="h3"/>
+
+    <!-- Filled at runtime with GiftChatItem.fxml -->
+    <VBox spacing="8" fx:id="giftChatList"/>
+
+    <Label text="Conversations" styleClass="h3"/>
+
+    <!-- Filled at runtime with ConversationItem.fxml -->
+    <VBox spacing="8" fx:id="conversationList"/>
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+</VBox>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<HBox spacing="8" alignment="BOTTOM_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MessageReceived.css">
+<ImageView fitWidth="30" fitHeight="30" fx:id="avatarImage">
+<image>
+<Image url="@images/mia.png"/>
+</image>
+<clip>
+<Circle centerX="15.0" centerY="15.0" radius="15.0"/>
+</clip>
+</ImageView>
+<VBox spacing="3" alignment="CENTER_LEFT">
+<Label text="Message" styleClass="bubble" wrapText="true" maxWidth="380" fx:id="messageLabel"/>
+<Label text="2:15 PM" styleClass="muted" fx:id="timeLabel"/>
+</VBox>
+</HBox>

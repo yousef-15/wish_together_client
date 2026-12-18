@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox spacing="8" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+    <!-- Set the image in code: contactAvatar.setImage(...) -->
+    <ImageView fitWidth="42" fitHeight="42" fx:id="contactAvatar">
+        <clip>
+            <Circle centerX="21.0" centerY="21.0" radius="21.0"/>
+        </clip>
+    </ImageView>
+    <VBox spacing="2">
+        <Label text="" styleClass="h3" fx:id="contactNameLabel"/>
+        <Label text="" styleClass="muted" fx:id="contactStatusLabel"/>
+    </VBox>
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+</HBox>

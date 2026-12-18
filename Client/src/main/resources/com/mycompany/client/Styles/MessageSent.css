@@ -1,0 +1,23 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.bubble-own {
+    -fx-background-color:#f2edf8;
+    -fx-background-radius:16;
+    -fx-padding:10 14;
+}
+
+.label.bubble-own {
+    -fx-background-color:#6944c8;
+    -fx-text-fill:white;
+}
