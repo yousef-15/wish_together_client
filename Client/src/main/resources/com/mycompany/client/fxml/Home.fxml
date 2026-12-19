@@ -73,9 +73,6 @@
 <FlowPane hgap="14" vgap="14" fx:id="myWishlistPane">
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/headphones.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Tech &amp; Gadgets" styleClass="muted"/>
@@ -100,9 +97,6 @@
 </VBox>
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/camera.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Photography" styleClass="muted"/>
@@ -127,9 +121,6 @@
 </VBox>
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/clogs.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Style &amp; Everyday" styleClass="muted"/>
@@ -161,9 +152,6 @@
 <FlowPane hgap="14" vgap="14" fx:id="friendWishlistPane">
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/keyboard.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Mia's wishlist" styleClass="muted"/>
@@ -186,9 +174,6 @@
 </VBox>
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/book.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Jordan's wishlist" styleClass="muted"/>
@@ -211,9 +196,6 @@
 </VBox>
 <VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
 <ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
-<image>
-<Image url="@../image/cup.png"/>
-</image>
 </ImageView>
 <VBox spacing="8">
 <Label text="Sophie's wishlist" styleClass="muted"/>
@@ -245,9 +227,6 @@
 <HBox spacing="18" fx:id="friendsStrip" alignment="CENTER_LEFT">
 <VBox spacing="8" alignment="CENTER">
 <ImageView fitWidth="44" fitHeight="44">
-<image>
-<Image url="@../image/mia.png"/>
-</image>
 <clip>
 <Circle centerX="22.0" centerY="22.0" radius="22.0"/>
 </clip>
@@ -256,9 +235,6 @@
 </VBox>
 <VBox spacing="8" alignment="CENTER">
 <ImageView fitWidth="44" fitHeight="44">
-<image>
-<Image url="@../image/jordan.png"/>
-</image>
 <clip>
 <Circle centerX="22.0" centerY="22.0" radius="22.0"/>
 </clip>
@@ -267,9 +243,6 @@
 </VBox>
 <VBox spacing="8" alignment="CENTER">
 <ImageView fitWidth="44" fitHeight="44">
-<image>
-<Image url="@../image/sophie.png"/>
-</image>
 <clip>
 <Circle centerX="22.0" centerY="22.0" radius="22.0"/>
 </clip>
@@ -278,9 +251,6 @@
 </VBox>
 <VBox spacing="8" alignment="CENTER">
 <ImageView fitWidth="44" fitHeight="44">
-<image>
-<Image url="@../image/liam.png"/>
-</image>
 <clip>
 <Circle centerX="22.0" centerY="22.0" radius="22.0"/>
 </clip>
