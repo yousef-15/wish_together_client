@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<HBox spacing="12" styleClass="row" fx:id="activityRow" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/ActivityRow.css">
+<StackPane styleClass="tone" fx:id="iconPane">
+<SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2" HBox.hgrow="ALWAYS">
+<Label text="A wish came true!" styleClass="bold" fx:id="titleLabel"/>
+<Label text="Your friends picked a little surprise for you." styleClass="muted" wrapText="true" fx:id="detailLabel"/>
+</VBox>
+<Label text="8m ago" styleClass="muted" minWidth="-Infinity" fx:id="timeLabel"/>
+</HBox>
