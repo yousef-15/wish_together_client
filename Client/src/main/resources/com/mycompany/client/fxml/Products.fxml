@@ -29,9 +29,6 @@
 <FlowPane hgap="14" vgap="14" fx:id="catalogPane">
 <VBox spacing="8" prefWidth="300" styleClass="card">
 <ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-<image>
-<Image url="@../image/book.png"/>
-</image>
 </ImageView>
 <Label text="Books &amp; Stationery" styleClass="muted"/>
 <Label text="The Art of Slow Living" styleClass="h3"/>
@@ -47,9 +44,6 @@
 </VBox>
 <VBox spacing="8" prefWidth="300" styleClass="card">
 <ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-<image>
-<Image url="@../image/cup.png"/>
-</image>
 </ImageView>
 <Label text="Home &amp; Living" styleClass="muted"/>
 <Label text="Handmade Espresso Set" styleClass="h3"/>
@@ -65,9 +59,6 @@
 </VBox>
 <VBox spacing="8" prefWidth="300" styleClass="card">
 <ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-<image>
-<Image url="@../image/keyboard.png"/>
-</image>
 </ImageView>
 <Label text="Tech &amp; Gadgets" styleClass="muted"/>
 <Label text="Lavender Mechanical Keyboard" styleClass="h3"/>
@@ -83,9 +74,6 @@
 </VBox>
 <VBox spacing="8" prefWidth="300" styleClass="card">
 <ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-<image>
-<Image url="@../image/headphones.png"/>
-</image>
 </ImageView>
 <Label text="Tech &amp; Gadgets" styleClass="muted"/>
 <Label text="Sony Wireless Headphones" styleClass="h3"/>

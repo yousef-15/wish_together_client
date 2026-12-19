@@ -9,9 +9,6 @@
 
 <VBox spacing="8" prefWidth="300" styleClass="card" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/CatalogCard.css">
 <ImageView fitWidth="268" fitHeight="125" preserveRatio="true" fx:id="productImage">
-<image>
-<Image url="@../image/book.png"/>
-</image>
 </ImageView>
 <Label text="Books &amp; Stationery" styleClass="muted" fx:id="categoryLabel"/>
 <Label text="The Art of Slow Living" styleClass="h3" fx:id="nameLabel"/>
