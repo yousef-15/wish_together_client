@@ -1,0 +1,80 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.page,
+.page-scroll,
+.page-scroll>.viewport {
+    -fx-background-color:#f9f8fc;
+    -fx-background:#f9f8fc;
+}
+
+.card {
+    -fx-background-color:white;
+    -fx-border-color:#ece8f2;
+    -fx-background-radius:19;
+    -fx-border-radius:19;
+}
+
+.h1 {
+    -fx-font-size:28px;
+    -fx-font-weight:bold;
+}
+
+.h3 {
+    -fx-font-size:15px;
+    -fx-font-weight:normal;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.button {
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:9 14;
+    -fx-font-weight:bold;
+    -fx-cursor:hand;
+}
+
+.secondary {
+    -fx-background-color:white;
+    -fx-border-color:#e3d9f6;
+    -fx-text-fill:#5431ad;
+}
+
+.secondary:hover {
+    -fx-background-color:#f2ecfe;
+}
+
+.btn-icon {
+    -fx-fill:transparent;
+    -fx-stroke:#6944c8;
+    -fx-stroke-width:1.7;
+    -fx-stroke-line-cap:round;
+    -fx-stroke-line-join:round;
+}
+
+.pill {
+    -fx-background-color:#f3edfd;
+    -fx-background-radius:20;
+    -fx-padding:6 10;
+}
+
+.text-field {
+    -fx-background-color:white;
+    -fx-border-color:#ded7e9;
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:10 12;
+}
+
+.text-field:focused {
+    -fx-border-color:#6944c8;
+}
