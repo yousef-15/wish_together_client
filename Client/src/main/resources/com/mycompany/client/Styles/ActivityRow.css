@@ -1,0 +1,37 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.bold {
+    -fx-font-weight:bold;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.icon {
+    -fx-fill:transparent;
+    -fx-stroke:#6944c8;
+    -fx-stroke-width:1.7;
+    -fx-stroke-line-cap:round;
+    -fx-stroke-line-join:round;
+}
+
+.tone {
+    -fx-background-color:#eee7fe;
+    -fx-background-radius:12;
+    -fx-min-width:42;
+    -fx-min-height:42;
+    -fx-max-height:42;
+}
+
+.row {
+    -fx-padding:10 4;
+    -fx-border-color:#ece8f2 transparent transparent transparent;
+}
