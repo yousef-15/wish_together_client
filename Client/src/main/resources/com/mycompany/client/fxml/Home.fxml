@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Home.css">
+<VBox spacing="20" fx:id="root" styleClass="page">
+<HBox spacing="8" styleClass="hero" alignment="CENTER_LEFT">
+<VBox spacing="10">
+<Label text="GOOD THINGS ARE BETTER SHARED" styleClass="accent"/>
+<Label text="Welcome back, Alex!" styleClass="hero-title" fx:id="welcomeLabel"/>
+<Label text="Find a gift you'd love and save it to your wishlist." styleClass="muted"/>
+<Button text="Browse products" styleClass="primary" mnemonicParsing="false" fx:id="browseButton">
+<graphic>
+<SVGPath content="M5 7h14l2 13H3L5 7z M9 10V6a3 3 0 0 1 6 0v4" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</VBox>
+<Region HBox.hgrow="ALWAYS"/>
+<ImageView fitWidth="320" fitHeight="200" preserveRatio="true">
+<image>
+<Image url="@../image/gifts.png"/>
+</image>
+</ImageView>
+<padding>
+<Insets top="24" right="24" bottom="24" left="24"/>
+</padding>
+</HBox>
+<HBox spacing="14" alignment="CENTER_LEFT">
+<HBox spacing="12" styleClass="card" style="-fx-padding: 16;" HBox.hgrow="ALWAYS" prefWidth="260" alignment="CENTER_LEFT">
+<StackPane styleClass="tone">
+<SVGPath content="M6 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M17 4a3 3 0 0 1 0 6 M19 14a5 5 0 0 1 3 4v2" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2">
+<Label text="Friends" styleClass="muted"/>
+<Label text="4" styleClass="stat" fx:id="friendCountLabel"/>
+<Label text="People in your circle" styleClass="muted"/>
+<Button text="Open" styleClass="link" mnemonicParsing="false" fx:id="openFriendsButton"/>
+</VBox>
+</HBox>
+<HBox spacing="12" styleClass="card" style="-fx-padding: 16;" HBox.hgrow="ALWAYS" prefWidth="260" alignment="CENTER_LEFT">
+<StackPane styleClass="tone">
+<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2">
+<Label text="Wishlist items" styleClass="muted"/>
+<Label text="3" styleClass="stat" fx:id="wishCountLabel"/>
+<Label text="Little things you love" styleClass="muted"/>
+<Button text="Open" styleClass="link" mnemonicParsing="false" fx:id="openWishlistButton"/>
+</VBox>
+</HBox>
+<HBox spacing="12" styleClass="card" style="-fx-padding: 16;" HBox.hgrow="ALWAYS" prefWidth="260" alignment="CENTER_LEFT">
+<StackPane styleClass="tone">
+<SVGPath content="M3 6h18v14H3z M4 6l12-3h2v3 M21 11h-5a2.5 2.5 0 0 0 0 5h5" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2">
+<Label text="Gift balance" styleClass="muted"/>
+<Label text="\$125" styleClass="stat" fx:id="balanceLabel"/>
+<Label text="Ready to make a wish come true" styleClass="muted" wrapText="true"/>
+<Button text="Open" styleClass="link" mnemonicParsing="false" fx:id="openBalanceButton"/>
+</VBox>
+</HBox>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="Your wishlist" styleClass="h2"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="View wishlist" styleClass="link" mnemonicParsing="false" fx:id="viewWishlistButton"/>
+</HBox>
+<FlowPane hgap="14" vgap="14" fx:id="myWishlistPane">
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/headphones.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Tech &amp; Gadgets" styleClass="muted"/>
+<Label text="Sony Wireless Headphones" styleClass="h3"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$299" styleClass="bold"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/camera.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Photography" styleClass="muted"/>
+<Label text="Fujifilm Instax Mini 12" styleClass="h3"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$89" styleClass="bold"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/clogs.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Style &amp; Everyday" styleClass="muted"/>
+<Label text="Birkenstock Boston Clogs" styleClass="h3"/>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$160" styleClass="bold"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="Funding hidden" styleClass="muted"/>
+</HBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Remove" styleClass="ghost" mnemonicParsing="false">
+<graphic>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+</graphic>
+</Button>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+</FlowPane>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="From friends' wishlists" styleClass="h2"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="Explore friends" styleClass="link" mnemonicParsing="false" fx:id="exploreButton"/>
+</HBox>
+<FlowPane hgap="14" vgap="14" fx:id="friendWishlistPane">
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/keyboard.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Mia's wishlist" styleClass="muted"/>
+<Label text="Lavender Mechanical Keyboard" styleClass="h3"/>
+<VBox spacing="6">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$85 of $120"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="71%" styleClass="accent"/>
+</HBox>
+<ProgressBar progress="0.71" maxWidth="Infinity"/>
+</VBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Button text="Contribute" styleClass="secondary" mnemonicParsing="false"/>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/book.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Jordan's wishlist" styleClass="muted"/>
+<Label text="The Art of Slow Living" styleClass="h3"/>
+<VBox spacing="6">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$38 of $38"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="100%" styleClass="accent"/>
+</HBox>
+<ProgressBar progress="1" maxWidth="Infinity"/>
+</VBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Button text="Fully funded" styleClass="secondary" mnemonicParsing="false"/>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER">
+<ImageView fitWidth="278" fitHeight="140" preserveRatio="true">
+<image>
+<Image url="@../image/cup.png"/>
+</image>
+</ImageView>
+<VBox spacing="8">
+<Label text="Sophie's wishlist" styleClass="muted"/>
+<Label text="Handmade Espresso Set" styleClass="h3"/>
+<VBox spacing="6">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="\$20 of $76"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Label text="26%" styleClass="accent"/>
+</HBox>
+<ProgressBar progress="0.26" maxWidth="Infinity"/>
+</VBox>
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Button text="Contribute" styleClass="secondary" mnemonicParsing="false"/>
+</HBox>
+<padding>
+<Insets top="12" right="12" bottom="12" left="12"/>
+</padding>
+</VBox>
+</VBox>
+</FlowPane>
+<HBox spacing="16" alignment="TOP_LEFT">
+<VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="card">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="Your friends" styleClass="h2"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="See all" styleClass="link" mnemonicParsing="false" fx:id="seeFriendsButton"/>
+</HBox>
+<HBox spacing="18" fx:id="friendsStrip" alignment="CENTER_LEFT">
+<VBox spacing="8" alignment="CENTER">
+<ImageView fitWidth="44" fitHeight="44">
+<image>
+<Image url="@../image/mia.png"/>
+</image>
+<clip>
+<Circle centerX="22.0" centerY="22.0" radius="22.0"/>
+</clip>
+</ImageView>
+<Label text="Mia" styleClass="bold"/>
+</VBox>
+<VBox spacing="8" alignment="CENTER">
+<ImageView fitWidth="44" fitHeight="44">
+<image>
+<Image url="@../image/jordan.png"/>
+</image>
+<clip>
+<Circle centerX="22.0" centerY="22.0" radius="22.0"/>
+</clip>
+</ImageView>
+<Label text="Jordan" styleClass="bold"/>
+</VBox>
+<VBox spacing="8" alignment="CENTER">
+<ImageView fitWidth="44" fitHeight="44">
+<image>
+<Image url="@../image/sophie.png"/>
+</image>
+<clip>
+<Circle centerX="22.0" centerY="22.0" radius="22.0"/>
+</clip>
+</ImageView>
+<Label text="Sophie" styleClass="bold"/>
+</VBox>
+<VBox spacing="8" alignment="CENTER">
+<ImageView fitWidth="44" fitHeight="44">
+<image>
+<Image url="@../image/liam.png"/>
+</image>
+<clip>
+<Circle centerX="22.0" centerY="22.0" radius="22.0"/>
+</clip>
+</ImageView>
+<Label text="Liam" styleClass="bold"/>
+</VBox>
+</HBox>
+<padding>
+<Insets top="16" right="16" bottom="16" left="16"/>
+</padding>
+</VBox>
+<VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="card">
+<HBox spacing="8" alignment="CENTER_LEFT">
+<Label text="Recent activity" styleClass="h2"/>
+<Region HBox.hgrow="ALWAYS"/>
+<Button text="View all" styleClass="link" mnemonicParsing="false" fx:id="viewActivityButton"/>
+</HBox>
+<VBox spacing="8" fx:id="activityList">
+<HBox spacing="12" styleClass="row" alignment="CENTER_LEFT">
+<StackPane styleClass="tone">
+<SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2" HBox.hgrow="ALWAYS">
+<Label text="A wish came true!" styleClass="bold"/>
+<Label text="Your friends picked a little surprise for you." styleClass="muted" wrapText="true"/>
+</VBox>
+<Label text="8m ago" styleClass="muted" minWidth="-Infinity"/>
+</HBox>
+<HBox spacing="12" styleClass="row" alignment="CENTER_LEFT">
+<StackPane styleClass="tone">
+<SVGPath content="M6 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M17 4a3 3 0 0 1 0 6 M19 14a5 5 0 0 1 3 4v2" styleClass="icon"/>
+</StackPane>
+<VBox spacing="2" HBox.hgrow="ALWAYS">
+<Label text="New friend request" styleClass="bold"/>
+<Label text="Ava Thompson sent you a friend request." styleClass="muted" wrapText="true"/>
+</VBox>
+<Label text="1h ago" styleClass="muted" minWidth="-Infinity"/>
+</HBox>
+</VBox>
+<padding>
+<Insets top="16" right="16" bottom="16" left="16"/>
+</padding>
+</VBox>
+</HBox>
+<padding>
+<Insets top="28" right="28" bottom="28" left="28"/>
+</padding>
+</VBox>
+</ScrollPane>
