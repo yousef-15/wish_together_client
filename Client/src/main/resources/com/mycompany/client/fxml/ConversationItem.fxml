@@ -7,7 +7,7 @@
 
 
 
-<Button fx:id="conversationButton" alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="Infinity" mnemonicParsing="false" styleClass="nav" stylesheets="@../Styles/Messages.css" text="" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<Button fx:id="conversationButton" alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="10" maxWidth="Infinity" mnemonicParsing="false" styleClass="nav" stylesheets="@../Styles/Messages.css" text="" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.ConversationItemController">
     <graphic>
         <StackPane>
             <ImageView fx:id="contactAvatar" fitHeight="40" fitWidth="40" preserveRatio="false">

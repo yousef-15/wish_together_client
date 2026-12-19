@@ -13,7 +13,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/FriendWishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/FriendWishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.FriendWishlistController">
 <VBox fx:id="root" spacing="20" styleClass="page">
 <Button fx:id="backButton" mnemonicParsing="false" styleClass="ghost" text="Back to friends">
 <graphic>

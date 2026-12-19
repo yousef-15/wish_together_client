@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<HBox spacing="8" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+<HBox spacing="8" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.ChatHeaderController">
     <!-- Set the image in code: contactAvatar.setImage(...) -->
     <ImageView fitWidth="42" fitHeight="42" fx:id="contactAvatar">
         <clip>

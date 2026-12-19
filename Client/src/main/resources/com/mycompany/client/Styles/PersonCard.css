@@ -1,55 +1,50 @@
 
-/* Person Card */
+.root {
+    -fx-font-family: "DM Sans", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #ece8f2;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+}
+
 .personcard {
-    -fx-min-height: 82px;
-    -fx-pref-height: 82px;
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 18px;
-    -fx-border-color: #E8E6ED;
-    -fx-border-radius: 18px;
-    -fx-border-width: 1px;
-    -fx-padding: 12px 18px;
-    -fx-spacing: 12px;
-    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14;
+    -fx-spacing: 12;
 }
 
-/* Name */
-.personcard .h3 {
-    -fx-font-size: 16px;
+.h3 {
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #242333;
+    -fx-text-fill: #221a35;
 }
 
-/* Username */
-.personcard .muted {
-    -fx-font-size: 13px;
-    -fx-text-fill: #777580;
+.label.muted {
+    -fx-text-fill: #655c74;
 }
 
-/* Action Button */
-.personcard #actionButton {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #E1DDE9;
-    -fx-border-width: 1px;
-    -fx-border-radius: 13px;
-    -fx-background-radius: 13px;
-    -fx-text-fill: #59449B;
-    -fx-font-size: 13px;
+.secondary {
+    -fx-background-color: white;
+    -fx-border-color: #e3d9f6;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #5431ad;
+    -fx-padding: 9 14;
     -fx-font-weight: bold;
-    -fx-padding: 11px 17px;
     -fx-cursor: hand;
 }
 
-.personcard #actionButton:hover {
-    -fx-background-color: #F7F5FC;
-    -fx-border-color: #B9ACD8;
+.secondary:hover {
+    -fx-background-color: #f2ecfe;
 }
 
-
-.personcard #actionButton .btn-icon {
+.btn-icon {
     -fx-fill: transparent;
-    -fx-stroke: #59449B;
-    -fx-stroke-width: 1.5px;
+    -fx-stroke: #6944c8;
+    -fx-stroke-width: 1.5;
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
 }

@@ -8,7 +8,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.geometry.*?>
 
-<VBox spacing="8" prefWidth="280" styleClass="card,wishlist-product-card" alignment="TOP_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendWishlistProductCard.css">
+<VBox spacing="8" prefWidth="280" styleClass="card,wishlist-product-card" alignment="TOP_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/FriendWishlistProductCard.css" fx:controller="com.mycompany.client.FriendWishlistProductCardController">
 
     
     <ImageView fx:id="productImage" fitWidth="240" fitHeight="145" preserveRatio="false" smooth="true" styleClass="product-image"/>

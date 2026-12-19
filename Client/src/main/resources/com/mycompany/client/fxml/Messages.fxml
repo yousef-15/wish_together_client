@@ -4,52 +4,85 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
-    <VBox spacing="20" fx:id="root" styleClass="page">
+<VBox spacing="20"
+      fx:id="root"
+      styleClass="page"
+      stylesheets="@../Styles/Messages.css"
+      xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.MessagesController">
 
-        <!-- Page title -->
-        <HBox spacing="8" alignment="CENTER_LEFT">
-            <VBox spacing="4">
-                <Label text="Messages" styleClass="h1"/>
-                <Label text="Keep in touch and plan a little joy together." styleClass="muted"/>
-            </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-        </HBox>
+    <!-- Page title -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="Messages" styleClass="h1"/>
+            <Label text="Keep in touch and plan a little joy together."
+                   styleClass="muted"/>
+        </VBox>
 
-        <!-- Chat card -->
-        <HBox spacing="0" styleClass="card" prefHeight="560" alignment="TOP_LEFT">
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
 
-            <!-- Left: sidebar goes here (MessagesSidebar.fxml) -->
-            <VBox fx:id="sidebarContainer" prefWidth="250" minWidth="220"/>
+    <!-- Chat card -->
+    <HBox spacing="0"
+          styleClass="card"
+          prefHeight="560"
+          VBox.vgrow="ALWAYS"
+          alignment="TOP_LEFT">
 
-            <Separator orientation="VERTICAL"/>
+        <!-- Left sidebar -->
+        <VBox fx:id="sidebarContainer"
+              prefWidth="250"
+              minWidth="220"/>
 
-            <!-- Right: active chat -->
-            <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <Separator orientation="VERTICAL"/>
 
-                <!-- Chat header goes here (ChatHeader.fxml) -->
-                <VBox fx:id="chatHeaderContainer"/>
+        <!-- Right chat -->
+        <VBox spacing="0" HBox.hgrow="ALWAYS">
 
-                <Label text="Only contributors can join. The wishlist owner can’t see this chat."
-                       styleClass="notice" fx:id="secretNotice"
-                       visible="false" managed="false" maxWidth="Infinity"/>
+            <!-- Chat header -->
+            <VBox fx:id="chatHeaderContainer" styleClass="chat-header"/>
 
-                <!-- Messages go here (IncomingMessage.fxml / OutgoingMessage.fxml) -->
-                <ScrollPane fitToWidth="true" fx:id="messageScroll" VBox.vgrow="ALWAYS" prefHeight="360">
-                    <VBox spacing="12" fx:id="messageList">
-                        <padding>
-                            <Insets top="16" right="16" bottom="16" left="16"/>
-                        </padding>
-                    </VBox>
-                </ScrollPane>
+            <!-- Secret notice -->
+            <Label text="Only contributors can join. The wishlist owner can’t see this chat."
+                   styleClass="notice"
+                   fx:id="secretNotice"
+                   visible="false"
+                   managed="false"
+                   maxWidth="Infinity"/>
 
-                <!-- Composer goes here (MessageComposer.fxml) -->
-                <VBox fx:id="composerContainer"/>
-            </VBox>
-        </HBox>
+            <!-- Messages ScrollPane ONLY -->
+            <ScrollPane fitToWidth="true"
+                        fx:id="messageScroll"
+                        VBox.vgrow="ALWAYS"
+                        hbarPolicy="NEVER"
+                        styleClass="message-scroll">
 
-        <padding>
-            <Insets top="28" right="28" bottom="28" left="28"/>
-        </padding>
-    </VBox>
-</ScrollPane>
+                <VBox spacing="12"
+                      fx:id="messageList">
+
+                    <padding>
+                        <Insets top="16"
+                                right="16"
+                                bottom="16"
+                                left="16"/>
+                    </padding>
+
+                </VBox>
+
+            </ScrollPane>
+
+            <!-- Message composer -->
+            <VBox fx:id="composerContainer" styleClass="composer-container"/>
+
+        </VBox>
+
+    </HBox>
+
+    <padding>
+        <Insets top="28"
+                right="28"
+                bottom="28"
+                left="28"/>
+    </padding>
+
+</VBox>

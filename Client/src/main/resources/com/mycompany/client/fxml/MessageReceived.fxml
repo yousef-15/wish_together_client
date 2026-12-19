@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import java.lang.String?>
 
-<HBox spacing="8" alignment="BOTTOM_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MessageReceived.css">
+<HBox spacing="8" alignment="BOTTOM_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MessageReceived.css" fx:controller="com.mycompany.client.MessageReceivedController">
 <ImageView fitWidth="30" fitHeight="30" fx:id="avatarImage">
 <image>
 <Image url="@images/mia.png"/>

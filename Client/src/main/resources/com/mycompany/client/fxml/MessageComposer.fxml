@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<VBox spacing="0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+<VBox spacing="0" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.MessageComposerController">
 
     
     <HBox spacing="8" fx:id="attachmentBar" visible="false" managed="false" alignment="CENTER_LEFT">
