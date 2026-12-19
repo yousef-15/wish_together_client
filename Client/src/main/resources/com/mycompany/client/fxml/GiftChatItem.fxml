@@ -1,14 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<!-- One row in the secret gift chats list. Set the product name as text in code. -->
-<Button fx:id="giftChatButton" text="" styleClass="nav" mnemonicParsing="false"
-        maxWidth="Infinity" alignment="CENTER_LEFT"
-        xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
-        stylesheets="@../Styles/Messages.css">
+<Button fx:id="giftChatButton"
+        styleClass="nav"
+        mnemonicParsing="false"
+        maxWidth="Infinity"
+        alignment="CENTER_LEFT"
+        contentDisplay="GRAPHIC_ONLY"
+        xmlns="http://javafx.com/javafx/11"
+        xmlns:fx="http://javafx.com/fxml/1"
+        stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.GiftChatItemController">
+
     <graphic>
-        <SVGPath content="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3" styleClass="btn-icon"/>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+
+            <!-- Product image -->
+            <ImageView fx:id="productImage"
+                       fitWidth="48"
+                       fitHeight="48"
+                       preserveRatio="false"
+                       smooth="true"/>
+
+            <!-- Product information -->
+            <VBox alignment="CENTER_LEFT" spacing="4"
+                  HBox.hgrow="ALWAYS">
+
+                <Label fx:id="productName"
+                       text="Product Name"
+                       styleClass="gift-product-name"/>
+
+                <Label text="Gift conversation"
+                       styleClass="gift-product-subtitle"/>
+            </VBox>
+
+            <!-- Gift SVG icon -->
+            <SVGPath content="
+                M5 10h14v11H5z
+                M8 10V7a4 4 0 0 1 8 0v3
+                M12 14v3"
+                     styleClass="btn-icon"/>
+
+        </HBox>
     </graphic>
 </Button>

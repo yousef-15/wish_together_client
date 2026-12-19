@@ -1,95 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Products.css">
-<VBox spacing="20" fx:id="root" styleClass="page">
-<HBox spacing="8" alignment="CENTER_LEFT">
+<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/Products.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.ProductsController">
+<VBox fx:id="root" spacing="20" styleClass="page">
+<HBox alignment="CENTER_LEFT" spacing="8">
 <VBox spacing="4">
-<Label text="Products" styleClass="h1"/>
-<Label text="Find gifts you'd love and add them to your wishlist." styleClass="muted"/>
+<Label styleClass="h1" text="Products" />
+<Label styleClass="muted" text="Find gifts you'd love and add them to your wishlist." />
 </VBox>
-<Region HBox.hgrow="ALWAYS"/>
-<Button text="My Wishlist" styleClass="secondary" mnemonicParsing="false" fx:id="myWishlistButton">
+<Region HBox.hgrow="ALWAYS" />
+<Button fx:id="myWishlistButton" mnemonicParsing="false" styleClass="secondary" text="My Wishlist">
 <graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon"/>
+<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon" />
 </graphic>
 </Button>
 </HBox>
-<HBox spacing="8" alignment="CENTER_LEFT">
-<Label text="4 products" styleClass="muted" fx:id="countLabel"/>
-<Region HBox.hgrow="ALWAYS"/>
-<TextField fx:id="searchField" promptText="Search products..." prefWidth="250"/>
+<HBox alignment="CENTER_LEFT" spacing="8">
+<Label fx:id="countLabel" styleClass="muted" text="4 products" />
+<Region HBox.hgrow="ALWAYS" />
+<TextField fx:id="searchField" prefWidth="250" promptText="Search products..." />
 </HBox>
-<FlowPane hgap="14" vgap="14" fx:id="catalogPane">
-<VBox spacing="8" prefWidth="300" styleClass="card">
-<ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-</ImageView>
-<Label text="Books &amp; Stationery" styleClass="muted"/>
-<Label text="The Art of Slow Living" styleClass="h3"/>
-<Label text="\$38" styleClass="pill"/>
-<Button text="Add to wishlist" styleClass="secondary" mnemonicParsing="false" maxWidth="Infinity">
-<graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon"/>
-</graphic>
-</Button>
+<FlowPane fx:id="catalogPane" hgap="14" vgap="14" />
 <padding>
-<Insets top="16" right="16" bottom="16" left="16"/>
-</padding>
-</VBox>
-<VBox spacing="8" prefWidth="300" styleClass="card">
-<ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-</ImageView>
-<Label text="Home &amp; Living" styleClass="muted"/>
-<Label text="Handmade Espresso Set" styleClass="h3"/>
-<Label text="\$76" styleClass="pill"/>
-<Button text="Add to wishlist" styleClass="secondary" mnemonicParsing="false" maxWidth="Infinity">
-<graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon"/>
-</graphic>
-</Button>
-<padding>
-<Insets top="16" right="16" bottom="16" left="16"/>
-</padding>
-</VBox>
-<VBox spacing="8" prefWidth="300" styleClass="card">
-<ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-</ImageView>
-<Label text="Tech &amp; Gadgets" styleClass="muted"/>
-<Label text="Lavender Mechanical Keyboard" styleClass="h3"/>
-<Label text="\$120" styleClass="pill"/>
-<Button text="Add to wishlist" styleClass="secondary" mnemonicParsing="false" maxWidth="Infinity">
-<graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon"/>
-</graphic>
-</Button>
-<padding>
-<Insets top="16" right="16" bottom="16" left="16"/>
-</padding>
-</VBox>
-<VBox spacing="8" prefWidth="300" styleClass="card">
-<ImageView fitWidth="268" fitHeight="125" preserveRatio="true">
-</ImageView>
-<Label text="Tech &amp; Gadgets" styleClass="muted"/>
-<Label text="Sony Wireless Headphones" styleClass="h3"/>
-<Label text="\$299" styleClass="pill"/>
-<Button text="Add to wishlist" styleClass="secondary" mnemonicParsing="false" maxWidth="Infinity">
-<graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon"/>
-</graphic>
-</Button>
-<padding>
-<Insets top="16" right="16" bottom="16" left="16"/>
-</padding>
-</VBox>
-</FlowPane>
-<padding>
-<Insets top="28" right="28" bottom="28" left="28"/>
+<Insets bottom="28" left="28" right="28" top="28" />
 </padding>
 </VBox>
 </ScrollPane>

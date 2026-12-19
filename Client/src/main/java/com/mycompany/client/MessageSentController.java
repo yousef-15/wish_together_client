@@ -8,36 +8,20 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.VBox;
 
+import javafx.scene.control.Label;
 /**
  * FXML Controller class
  *
  * @author HP
  */
-public class ProductCardController implements Initializable {
+public class MessageSentController implements Initializable {
 
 
     @FXML
-    private VBox productCard;
+    private Label messageLabel;
     @FXML
-    private ImageView productImage;
-    @FXML
-    private Label categoryLabel;
-    @FXML
-    private Label nameLabel;
-    @FXML
-    private Label fundingLabel;
-    @FXML
-    private Label percentLabel;
-    @FXML
-    private ProgressBar progressBar;
-    @FXML
-    private Button openButton;
+    private Label timeLabel;
     /**
      * Initializes the controller class.
      */

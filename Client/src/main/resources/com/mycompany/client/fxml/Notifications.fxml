@@ -1,73 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Notifications.css">
-<VBox spacing="20" fx:id="root" styleClass="page">
-<HBox spacing="8" alignment="CENTER_LEFT">
+<ScrollPane fitToWidth="true" styleClass="page-scroll" stylesheets="@../Styles/Notifications.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.NotificationsController">
+<VBox fx:id="root" spacing="20" styleClass="page">
+<HBox alignment="CENTER_LEFT" spacing="8">
 <VBox spacing="4">
-<Label text="Notifications" styleClass="h1"/>
-<Label text="2 unread · Stay up to date with your circle." styleClass="muted" fx:id="subtitleLabel"/>
+<Label styleClass="h1" text="Notifications" />
+<Label fx:id="subtitleLabel" styleClass="muted" text="2 unread · Stay up to date with your circle." />
 </VBox>
-<Region HBox.hgrow="ALWAYS"/>
-<Button text="Mark all as read" styleClass="secondary" mnemonicParsing="false" fx:id="markAllButton">
+<Region HBox.hgrow="ALWAYS" />
+<Button fx:id="markAllButton" mnemonicParsing="false" styleClass="secondary" text="Mark all as read">
 <graphic>
-<SVGPath content="M5 12l4 4L19 6" styleClass="btn-icon"/>
+<SVGPath content="M5 12l4 4L19 6" styleClass="btn-icon" />
 </graphic>
 </Button>
 </HBox>
-<VBox spacing="8" fx:id="activityList" maxWidth="800" styleClass="card">
-<HBox spacing="12" styleClass="row, unread" alignment="CENTER_LEFT">
-<StackPane styleClass="tone">
-<SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="icon"/>
-</StackPane>
-<VBox spacing="2" HBox.hgrow="ALWAYS">
-<Label text="A wish came true!" styleClass="bold"/>
-<Label text="Your friends picked a little surprise for you." styleClass="muted" wrapText="true"/>
-</VBox>
-<Label text="8m ago" styleClass="muted" minWidth="-Infinity"/>
-</HBox>
-<HBox spacing="12" styleClass="row, unread" alignment="CENTER_LEFT">
-<StackPane styleClass="tone">
-<SVGPath content="M6 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M17 4a3 3 0 0 1 0 6 M19 14a5 5 0 0 1 3 4v2" styleClass="icon"/>
-</StackPane>
-<VBox spacing="2" HBox.hgrow="ALWAYS">
-<Label text="New friend request" styleClass="bold"/>
-<Label text="Ava Thompson sent you a friend request." styleClass="muted" wrapText="true"/>
-</VBox>
-<Label text="1h ago" styleClass="muted" minWidth="-Infinity"/>
-</HBox>
-<HBox spacing="12" styleClass="row" alignment="CENTER_LEFT">
-<StackPane styleClass="tone">
-<SVGPath content="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" styleClass="icon"/>
-</StackPane>
-<VBox spacing="2" HBox.hgrow="ALWAYS">
-<Label text="New message from Mia" styleClass="bold"/>
-<Label text="I found something you’ll love!" styleClass="muted" wrapText="true"/>
-</VBox>
-<Label text="2h ago" styleClass="muted" minWidth="-Infinity"/>
-</HBox>
-<HBox spacing="12" styleClass="row" alignment="CENTER_LEFT">
-<StackPane styleClass="tone">
-<SVGPath content="M5 12l4 4L19 6" styleClass="icon"/>
-</StackPane>
-<VBox spacing="2" HBox.hgrow="ALWAYS">
-<Label text="Gift goal reached" styleClass="bold"/>
-<Label text="Jordan's book is fully funded." styleClass="muted" wrapText="true"/>
-</VBox>
-<Label text="1d ago" styleClass="muted" minWidth="-Infinity"/>
-</HBox>
+<VBox fx:id="activityList" maxWidth="800" spacing="8" styleClass="card">
 <padding>
-<Insets top="16" right="16" bottom="16" left="16"/>
+<Insets bottom="16" left="16" right="16" top="16" />
 </padding>
 </VBox>
 <padding>
-<Insets top="28" right="28" bottom="28" left="28"/>
+<Insets bottom="28" left="28" right="28" top="28" />
 </padding>
 </VBox>
 </ScrollPane>

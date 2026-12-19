@@ -27,7 +27,7 @@ public class PersonCardController implements Initializable {
     @FXML
     private Label usernameLabel;
     @FXML
-    private Button actionButton;
+    private Button sendFriendRequest;
     /**
      * Initializes the controller class.
      */
@@ -35,5 +35,10 @@ public class PersonCardController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+    
+    @FXML
+    public void sendingFriendRequest(){
+        
+    }
     
 }

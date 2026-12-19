@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="8" prefWidth="250" minWidth="220" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css">
+<VBox spacing="8" prefWidth="250" minWidth="220" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.MessagesSidebarController">
     <Label text="Secret gift chats" styleClass="h3"/>
 
     <!-- Filled at runtime with GiftChatItem.fxml -->

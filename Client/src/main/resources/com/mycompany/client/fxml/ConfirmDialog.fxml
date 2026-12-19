@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import java.lang.String?>
 
-<VBox spacing="16" prefWidth="440" fx:id="rootPane" styleClass="dialog" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/ConfirmDialog.css">
+<VBox spacing="16" prefWidth="440" fx:id="rootPane" styleClass="dialog" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/ConfirmDialog.css" fx:controller="com.mycompany.client.ConfirmDialogController">
 <Label text="Delete this wish?" styleClass="h2" fx:id="titleLabel"/>
 <Label text="This removes the item from your wishlist." styleClass="muted" fx:id="messageLabel" wrapText="true"/>
 <HBox spacing="8" alignment="CENTER_RIGHT">
