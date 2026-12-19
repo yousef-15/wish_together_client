@@ -1,0 +1,46 @@
+.root {
+    -fx-font-family:"DM Sans","Segoe UI",System;
+    -fx-font-size:13px;
+}
+
+.label {
+    -fx-text-fill:#221a35;
+}
+
+.dialog {
+    -fx-background-color:white;
+    -fx-border-color:#ece8f2;
+    -fx-background-radius:19;
+    -fx-border-radius:19;
+}
+
+.h2 {
+    -fx-font-size:19px;
+    -fx-font-weight:bold;
+}
+
+.label.muted {
+    -fx-text-fill:#655c74;
+}
+
+.button {
+    -fx-background-radius:12;
+    -fx-border-radius:12;
+    -fx-padding:9 14;
+    -fx-font-weight:bold;
+    -fx-cursor:hand;
+}
+
+.ghost {
+    -fx-background-color:transparent;
+    -fx-text-fill:#5431ad;
+}
+
+.ghost:hover {
+    -fx-background-color:#f2ecfe;
+}
+
+.danger {
+    -fx-background-color:#fce8ee;
+    -fx-text-fill:#93294c;
+}
