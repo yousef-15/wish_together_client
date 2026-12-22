@@ -38,10 +38,16 @@ public class ClientConnection implements AutoCloseable {
     public synchronized Response sendRequest(Request request)
             throws IOException, ClassNotFoundException {
 
+        System.out.println("Sending request: " + request.getType());
+
         out.writeObject(request);
         out.flush();
 
+        System.out.println("Waiting for response...");
+
         Object received = in.readObject();
+
+        System.out.println("Response received!");
 
         if (!(received instanceof Response)) {
             throw new IOException("Invalid response from server");

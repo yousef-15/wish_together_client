@@ -1,12 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
-package com.mycompany.client;
 
+package com.mycompany.client;
 
 import ClientClasses.ClientConnection;
 import Navigate.NavigateHelper;
+import Session.ClientSession;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,7 +13,6 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -28,7 +24,6 @@ import sharedClasses.Response;
 import sharedClasses.User;
 
 public class SignInController implements Initializable {
-
 
     @FXML
     private HBox rootPane;
@@ -42,14 +37,15 @@ public class SignInController implements Initializable {
     private Button signInButton;
     @FXML
     private Button registerButton;
-    
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         errorLabel.setText("");
-    }    
-    
+    }
+
     @FXML
     private void onSinIn(ActionEvent event) {
+
         String email = emailField.getText().trim();
         String password = passwordField.getText();
 
@@ -57,56 +53,73 @@ public class SignInController implements Initializable {
             errorLabel.setText("Please enter your email and password.");
             return;
         }
+
         signInButton.setDisable(true);
         errorLabel.setText("Signing in...");
-        
+
         new Thread(() -> {
-            try (ClientConnection connection =
-                    new ClientConnection("localhost", 5005)) {
+
+            ClientConnection connection =
+                    new ClientConnection("localhost", 5005);
+
+            try {
 
                 connection.connect();
 
-                // Create User containing email and password
                 User user = new User(null, email, password);
 
-                // Create LoginRequest
                 LoginRequest loginRequest = new LoginRequest(user);
 
-                // Create Request
                 Request request = new Request("Login", loginRequest);
 
-                // Send request and receive response
                 Response response = connection.sendRequest(request);
 
-                Platform.runLater(() -> {
+                if ("LOGIN_SUCCESS".equals(response.getStatus())) {
 
-                    signInButton.setDisable(false);
+                    User loggedInUser = (User) response.getData();
 
-                    switch (response.getStatus()) {
+                    // Save the user and connection
+                    ClientSession.startSession(loggedInUser, connection);
 
-                        case "LOGIN_SUCCESS":
+                    Platform.runLater(() -> {
 
-                            User loggedInUser = (User) response.getData();
+                        signInButton.setDisable(false);
 
-                            errorLabel.setText("Welcome, " +
-                                    loggedInUser.getUsername());
-                            
-                            // go to mainLayout page that has Home with the data for that user 
-                            NavigateHelper.navigate(rootPane, "/com/mycompany/client/fxml/MainLayout.fxml");
+                        NavigateHelper.navigate(
+                                rootPane,
+                                "/com/mycompany/client/fxml/MainLayout.fxml"
+                        );
+                    });
 
-                            break;
+                } else {
 
-                        case "INVALID_CREDENTIALS":
-                            errorLabel.setText("Incorrect email or password.");
-                            break;
+                    connection.close();
 
-                        default:
-                            errorLabel.setText("Login failed.");
-                            break;
-                    }
-                });
+                    Platform.runLater(() -> {
+
+                        signInButton.setDisable(false);
+
+                        switch (response.getStatus()) {
+
+                            case "INVALID_CREDENTIALS":
+                                errorLabel.setText(
+                                    "Incorrect email or password."
+                                );
+                                break;
+
+                            default:
+                                errorLabel.setText("Login failed.");
+                                break;
+                        }
+                    });
+                }
 
             } catch (IOException | ClassNotFoundException ex) {
+
+                try {
+                    connection.close();
+                } catch (IOException ignored) {
+                }
 
                 Platform.runLater(() -> {
                     signInButton.setDisable(false);
@@ -119,10 +132,15 @@ public class SignInController implements Initializable {
         }).start();
     }
 
-     @FXML
-   private void onregisterButton(ActionEvent event) throws IOException {
-    Parent root = FXMLLoader.load(
-        getClass().getResource("/com/mycompany/client/fxml/Register.fxml"));
+    @FXML
+    private void onregisterButton(ActionEvent event) throws IOException {
+
+        Parent root = FXMLLoader.load(
+            getClass().getResource(
+                "/com/mycompany/client/fxml/Register.fxml"
+            )
+        );
+
         rootPane.getScene().setRoot(root);
     }
 }
