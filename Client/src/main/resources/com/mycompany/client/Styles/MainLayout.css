@@ -1,85 +1,256 @@
+
 .root {
-    -fx-font-family:"DM Sans","Segoe UI",System;
-    -fx-font-size:13px;
+    -fx-font-family: "DM Sans", "Segoe UI", System;
+    -fx-font-size: 13px;
+}
+
+/* Main application */
+.app {
+    -fx-background-color: #ffffff;
+    -fx-background: #ffffff;
 }
 
 .label {
-    -fx-text-fill:#221a35;
+    -fx-text-fill: #292338;
 }
 
-.app {
-    -fx-background-color:#f9f8fc;
-    -fx-background:#f9f8fc;
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ece8f2;
+    -fx-border-width: 0 1 0 0;
+    -fx-spacing: 8px;
 }
 
-.sidebar,
-.topbar {
-    -fx-background-color:white;
-    -fx-border-color:#ece8f2;
-    -fx-border-width:0 1 1 0;
+.sidebar .logo {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5431ad;
 }
 
-.header-title {
-    -fx-font-size:15px;
-    -fx-font-weight:bold;
+.brand-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
 }
 
-.logo {
-    -fx-font-size:19px;
-    -fx-font-weight:bold;
-}
-
+/* Section headings */
 .label.caption {
-    -fx-text-fill:#655c74;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #655c74;
+    -fx-padding: 16 0 5 8;
 }
 
-.button,
-.menu-button {
-    -fx-background-radius:12;
-    -fx-border-radius:12;
-    -fx-padding:9 14;
-    -fx-font-weight:bold;
-    -fx-cursor:hand;
+/* Navigation buttons */
+.button {
+    -fx-font-family: "DM Sans", "Segoe UI", System;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 11 12;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 13;
 }
 
-.ghost,
 .nav {
-    -fx-background-color:transparent;
-    -fx-text-fill:#5431ad;
+    -fx-background-color: transparent;
+    -fx-text-fill: #655c74;
+    -fx-alignment: CENTER_LEFT;
 }
 
-.nav {
-    -fx-text-fill:#655c74;
-}
-
-.ghost:hover,
 .nav:hover {
-    -fx-background-color:#f2ecfe;
+    -fx-background-color: #f6f2fc;
+    -fx-text-fill: #5431ad;
 }
 
 .nav-active {
-    -fx-background-color:#eee7fe;
-    -fx-text-fill:#5431ad;
+    -fx-background-color: #eee7fe;
+    -fx-text-fill: #5431ad;
+    -fx-font-weight: bold;
 }
 
-.btn-icon,
-.brand-icon {
-    -fx-fill:transparent;
-    -fx-stroke:#6944c8;
-    -fx-stroke-width:1.7;
-    -fx-stroke-line-cap:round;
-    -fx-stroke-line-join:round;
+.nav-active:hover {
+    -fx-background-color: #e9dfff;
 }
 
+/* Navigation icons */
+.btn-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #716a7c;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-active .btn-icon {
+    -fx-stroke: #6944c8;
+}
+
+/* Top bar */
+.topbar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ece8f2;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292338;
+}
+
+/* Account menu */
+.menu-button.ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #655c74;
+    -fx-background-radius: 10;
+    -fx-padding: 7 12;
+}
+
+.menu-button.ghost:hover {
+    -fx-background-color: #f6f2fc;
+}
+
+.menu-button .label {
+    -fx-text-fill: #655c74;
+}
+
+/* Dropdown menu */
+.context-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #ece8f2;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+}
+
+.menu-item {
+    -fx-padding: 9 14;
+}
+
+.menu-item:hover {
+    -fx-background-color: #f2ecfe;
+}
+
+/* Bottom notice */
 .notice {
-    -fx-background-color:#f5efff;
-    -fx-background-radius:12;
-    -fx-padding:12;
+    -fx-background-color: #f8f4ff;
+    -fx-text-fill: #655c74;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #eee7f7;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-wrap-text: true;
 }
 
+/* Toast notification */
 .label.toast {
-    -fx-background-color:#221a35;
-    -fx-text-fill:white;
-    -fx-background-radius:12;
-    -fx-padding:12 16;
+    -fx-background-color: #292338;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 3);
+}
+
+/* Scrollbars */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #d9d0e8;
+    -fx-background-radius: 10;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}
+
+
+
+/* Brand logo background */
+.brand-badge {
+    -fx-background-color: #6944c8;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(105,68,200,0.18), 8, 0, 0, 3);
+}
+
+.brand-icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* Notification badge */
+.notification-badge {
+    -fx-background-color: #eee7fe;
+    -fx-background-radius: 20;
+    -fx-text-fill: #6944c8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-min-width: 20px;
+    -fx-min-height: 20px;
+    -fx-alignment: CENTER;
+}
+
+/* Notification button text */
+.nav-text {
+    -fx-text-fill: #655c74;
+    -fx-font-size: 13px;
+}
+
+/* Bottom notice */
+.notice {
+    -fx-background-color: #f8f4ff;
+    -fx-background-radius: 12;
+    -fx-border-color: #eee7f7;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+.notice-icon {
+    -fx-background-color: #eee7fe;
+    -fx-background-radius: 9;
+}
+
+.notice-svg {
+    -fx-fill: #6944c8;
+    -fx-stroke: #6944c8;
+    -fx-stroke-width: 0.5;
+}
+
+.notice-text {
+    -fx-text-fill: #655c74;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.avatar-container {
+    -fx-background-color: #eee8fc;
+    -fx-background-radius: 50%;
+}
+
+.avatar-initials {
+    -fx-text-fill: #633bb5;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
 }

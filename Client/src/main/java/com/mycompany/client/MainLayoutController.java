@@ -4,12 +4,16 @@
  */
 package com.mycompany.client;
 
- 
+import Navigate.NavigateHelper;
+import Session.ClientSession;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,13 +21,14 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import sharedClasses.User;
+
 /**
  * FXML Controller class
  *
  * @author Shahd
  */
 public class MainLayoutController implements Initializable {
-
 
     @FXML
     private StackPane rootPane;
@@ -57,14 +62,76 @@ public class MainLayoutController implements Initializable {
     private StackPane contentArea;
     @FXML
     private Label toastLabel;
+    @FXML
+    private Label avatarInitials;
+
     /**
      * Initializes the controller class.
      */
+    private void setAvatarInitials(String username) {
+
+        if (username == null || username.trim().isEmpty()) {
+            avatarInitials.setText("US");
+            return;
+        }
+
+        username = username.trim();
+
+        String initials = username.substring(
+                0,
+                Math.min(2, username.length())
+        ).toUpperCase();
+
+        avatarInitials.setText(initials);
+    }
+
+    private void logout() {
+
+        ClientSession.logout();
+
+        NavigateHelper.navigate(
+                rootPane,
+                "/com/mycompany/client/fxml/SignIn.fxml"
+        );
+    }
+
+    private void setActiveButton(Button selectedButton) {
+
+        Button[] buttons = {
+            homeButton,
+            productsButton,
+            wishlistButton,
+            friendsButton,
+            messagesButton,
+            notificationsButton,
+            profileButton
+        };
+
+        for (Button button : buttons) {
+            button.getStyleClass().remove("nav-active");
+
+            if (!button.getStyleClass().contains("nav")) {
+                button.getStyleClass().add("nav");
+            }
+        }
+
+        selectedButton.getStyleClass().remove("nav");
+        selectedButton.getStyleClass().add("nav-active");
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        User currentUser = ClientSession.getCurrentUser();
+
+        if (currentUser != null) {
+
+            accountMenu.setText(currentUser.getUsername());
+
+            // Show initials when there is no profile picture
+            setAvatarInitials(currentUser.getUsername());
+        }
+    }
+
     @FXML
     private void OnHome(ActionEvent event) {
     }
@@ -83,6 +150,11 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void Onmessage(ActionEvent event) {
+        loadPage(
+                "Messages",
+                "/com/mycompany/client/fxml/Messages.fxml",
+                messagesButton
+        );
     }
 
     @FXML
@@ -95,6 +167,37 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void OnLogout(ActionEvent event) {
+        logout();
+    }
+
+    @FXML
+    private void onMenuLogout(ActionEvent event) {
+        logout();
+    }
+
+    @FXML
+    private void onProfileClick(ActionEvent event) {
+
+    }
+
+    private void loadPage(String pageName, String fxmlPath, Button selectedButton) {
+
+        try {
+            Parent page = FXMLLoader.load(
+                    getClass().getResource(fxmlPath)
+            );
+
+            contentArea.getChildren().setAll(page);
+
+            pageTitleLabel.setText(pageName);
+
+            setActiveButton(selectedButton);
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            toastLabel.setText("Could not load " + pageName);
+            toastLabel.setVisible(true);
+        }
     }
 
 }

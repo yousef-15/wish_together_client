@@ -15,98 +15,183 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<StackPane fx:id="rootPane" prefHeight="800" prefWidth="1280" styleClass="app" stylesheets="@../Styles/MainLayout.css" xmlns="http://javafx.com/javafx/27.0.1.1"
-           xmlns:fx="http://javafx.com/fxml/1"   fx:controller="com.mycompany.client.MainLayoutController" >
-<BorderPane>
-<left>
-<VBox minWidth="232" prefWidth="232" spacing="6" styleClass="sidebar">
-<HBox alignment="CENTER_LEFT" spacing="8">
-<SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="brand-icon" />
-<Label styleClass="logo" text="WishTogether" />
-</HBox>
-<Label styleClass="caption" text="WORKSPACE" />
-<Button fx:id="homeButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnHome" styleClass="nav-active" text="Home">
-<graphic>
-<SVGPath content="M3 10l9-7 9 7v10H3z M9 20v-7h6v7" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Button fx:id="productsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnProduct" styleClass="nav" text="Products">
-<graphic>
-<SVGPath content="M5 7h14l2 13H3L5 7z M9 10V6a3 3 0 0 1 6 0v4" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Button fx:id="wishlistButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#Onwishlist" styleClass="nav" text="My Wishlist">
-<graphic>
-<SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Button fx:id="friendsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#onFriend" styleClass="nav" text="Friends">
-<graphic>
-<SVGPath content="M6 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M17 4a3 3 0 0 1 0 6 M19 14a5 5 0 0 1 3 4v2" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Button fx:id="messagesButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#Onmessage" styleClass="nav" text="Messages">
-<graphic>
-<SVGPath content="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Button fx:id="notificationsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#onNof" styleClass="nav" text="Notifications (2)">
-<graphic>
-<SVGPath content="M5 4h14l3 9v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6z M2 13h6l2 3h4l2-3h6" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Label styleClass="caption" text="ACCOUNT" />
-<Button fx:id="profileButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnProfile" styleClass="nav" text="Profile">
-<graphic>
-<SVGPath content="M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" styleClass="btn-icon" />
-</graphic>
-</Button>
-<Region VBox.vgrow="ALWAYS" />
-<Label styleClass="notice" text="A little giving goes a long way." wrapText="true" />
-<Button fx:id="logoutButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnLogout" styleClass="nav" text="Log out">
-<graphic>
-<SVGPath content="M10 17l5-5-5-5 M15 12H3 M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" styleClass="btn-icon" />
-</graphic>
-</Button>
-<padding>
-<Insets bottom="16" left="16" right="16" top="16" />
-</padding>
-</VBox>
-</left>
-<center>
-<BorderPane>
-<top>
-<HBox alignment="CENTER_LEFT" spacing="8" styleClass="topbar">
-<Label fx:id="pageTitleLabel" styleClass="header-title" text="Home" />
-<Region HBox.hgrow="ALWAYS" />
-<MenuButton fx:id="accountMenu" styleClass="ghost" text="Alex Morgan">
-<graphic>
-<ImageView fx:id="headerAvatar" fitHeight="32" fitWidth="32">
-<image>
-<Image url="@images/alex.png" />
-</image>
-<clip>
-<Circle centerX="16.0" centerY="16.0" radius="16.0" />
-</clip>
-</ImageView>
-</graphic>
-<items>
-<MenuItem fx:id="menuProfileItem" text="My profile" />
-<MenuItem fx:id="menuLogoutItem" text="Log out" />
-</items>
-</MenuButton>
-<padding>
-<Insets bottom="14" left="14" right="14" top="14" />
-</padding>
-</HBox>
-</top>
-<center>
-<StackPane fx:id="contentArea">
- 
-</StackPane>
-</center>
-</BorderPane>
-</center>
-</BorderPane>
-<Label fx:id="toastLabel" styleClass="toast" text="Saved" visible="false" StackPane.alignment="BOTTOM_RIGHT" />
+<StackPane fx:id="rootPane" prefHeight="800" prefWidth="1280" styleClass="app" stylesheets="@../Styles/MainLayout.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.MainLayoutController">
+
+    <BorderPane>
+
+        <!-- SIDEBAR -->
+        <left>
+            <VBox minWidth="208" prefWidth="208" spacing="6" styleClass="sidebar">
+
+                <!-- BRAND -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <StackPane minHeight="40" minWidth="40" prefHeight="40" prefWidth="40" styleClass="brand-badge">
+
+                        <SVGPath content="M3 8h18v4H3z M5 12v8h14v-8 M12 8v12 M12 8H8a2.5 2.5 0 1 1 2.4-3.2L12 8z M12 8h4a2.5 2.5 0 1 0-2.4-3.2L12 8z" styleClass="brand-icon" />
+                    </StackPane>
+
+                    <Label styleClass="logo" text="WishTogether" />
+
+                </HBox>
+
+                <!-- WORKSPACE -->
+                <Label styleClass="caption" text="WORKSPACE" />
+
+                <Button fx:id="homeButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnHome" styleClass="nav-active" text="Home">
+
+                    <graphic>
+                        <SVGPath content="M3 10l9-7 9 7v10H3z M9 20v-7h6v7" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <Button fx:id="productsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnProduct" styleClass="nav" text="Products">
+
+                    <graphic>
+                        <SVGPath content="M5 7h14l2 13H3L5 7z M9 10V6a3 3 0 0 1 6 0v4" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <Button fx:id="wishlistButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#Onwishlist" styleClass="nav" text="My Wishlist">
+
+                    <graphic>
+                        <SVGPath content="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5z" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <Button fx:id="friendsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#onFriend" styleClass="nav" text="Friends">
+
+                    <graphic>
+                        <SVGPath content="M6 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M17 4a3 3 0 0 1 0 6 M19 14a5 5 0 0 1 3 4v2" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <Button fx:id="messagesButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#Onmessage" styleClass="nav" text="Messages">
+
+                    <graphic>
+                        <SVGPath content="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <!-- NOTIFICATIONS -->
+                <Button fx:id="notificationsButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#onNof" styleClass="nav">
+
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" prefWidth="168" spacing="10">
+
+                            <SVGPath content="M5 4h14l3 9v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6z M2 13h6l2 3h4l2-3h6" styleClass="btn-icon" />
+
+                            <Label styleClass="nav-text" text="Notifications" />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Label styleClass="notification-badge" text="2" />
+
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <!-- ACCOUNT -->
+                <Label styleClass="caption" text="ACCOUNT" />
+
+                <Button fx:id="profileButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnProfile" styleClass="nav" text="Profile">
+
+                    <graphic>
+                        <SVGPath content="M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <!-- BOTTOM AREA -->
+                <Region VBox.vgrow="ALWAYS" />
+
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="notice">
+
+                    <StackPane minHeight="32" minWidth="32" styleClass="notice-icon">
+
+                        <SVGPath content="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" styleClass="notice-svg" />
+                    </StackPane>
+
+                    <Label styleClass="notice-text" text="A little giving goes a long way." wrapText="true" />
+
+                </HBox>
+
+                <Button fx:id="logoutButton" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" onAction="#OnLogout" styleClass="nav" text="Log out">
+
+                    <graphic>
+                        <SVGPath content="M10 17l5-5-5-5 M15 12H3 M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" styleClass="btn-icon" />
+                    </graphic>
+                </Button>
+
+                <padding>
+                    <Insets bottom="16" left="12" right="12" top="16" />
+                </padding>
+
+            </VBox>
+        </left>
+
+        <!-- MAIN CONTENT -->
+        <center>
+            <BorderPane>
+
+                <!-- TOP BAR -->
+                <top>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="topbar">
+
+                        <Label fx:id="pageTitleLabel" styleClass="header-title" text="Home" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <MenuButton fx:id="accountMenu" styleClass="ghost" text="Alex Morgan">
+
+                            <graphic>
+                                <StackPane prefHeight="32" prefWidth="32"
+                                           minHeight="32" minWidth="32"
+                                           maxHeight="32" maxWidth="32"
+                                           styleClass="avatar-container">
+
+                                    <ImageView fx:id="headerAvatar"
+                                               fitHeight="32"
+                                               fitWidth="32"
+                                               preserveRatio="false"
+                                               visible="false">
+                                        <clip>
+                                            <Circle centerX="16.0" centerY="16.0" radius="16.0"/>
+                                        </clip>
+                                    </ImageView>
+
+                                    <Label fx:id="avatarInitials"
+                                           styleClass="avatar-initials"
+                                           text="US"/>
+
+                                </StackPane>
+                            </graphic>
+
+                            <items>
+                                <MenuItem fx:id="menuProfileItem" onAction="#onProfileClick" text="My profile" />
+
+                                <MenuItem fx:id="menuLogoutItem" onAction="#onMenuLogout" text="Log out" />
+                            </items>
+
+                        </MenuButton>
+
+                        <padding>
+                            <Insets bottom="14" left="20" right="20" top="14" />
+                        </padding>
+
+                    </HBox>
+                </top>
+
+                <!-- PAGE CONTENT -->
+                <center>
+                    <StackPane fx:id="contentArea" />
+                </center>
+
+            </BorderPane>
+        </center>
+
+    </BorderPane>
+
+    <!-- TOAST -->
+    <Label fx:id="toastLabel" styleClass="toast" text="Saved" visible="false" StackPane.alignment="BOTTOM_RIGHT" />
+
 </StackPane>
