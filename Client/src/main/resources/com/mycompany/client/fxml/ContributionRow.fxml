@@ -8,11 +8,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="row" stylesheets="@../Styles/ContributionRow.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" >
+<HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="row" stylesheets="@../Styles/ContributionRow.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.ContributionRowController">
 <ImageView fx:id="giftImage" fitHeight="48" fitWidth="64" preserveRatio="true">
-<image>
-<Image url="@images/cup.png" />
-</image>
+
 </ImageView>
 <VBox spacing="2">
 <Label fx:id="giftLabel" styleClass="bold" text="Handmade Espresso Set" />

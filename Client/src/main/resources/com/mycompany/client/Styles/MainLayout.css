@@ -254,3 +254,14 @@
     -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
+
+/* Menu under the user name */
+.account-menu .context-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(31,22,56,0.15), 18, 0, 0, 6);
+}
+.account-menu .menu-item { -fx-padding: 12 40 12 40; -fx-background-radius: 12; }
+.account-menu .menu-item .label { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #5b2fb0; }
+.account-menu .menu-item:focused { -fx-background-color: #f1ebfe; }
