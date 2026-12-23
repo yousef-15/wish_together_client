@@ -138,10 +138,34 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void OnProduct(ActionEvent event) {
+        openProducts();
     }
 
     @FXML
     private void Onwishlist(ActionEvent event) {
+        openWishlist();
+    }
+
+    private void openProducts() {
+        ProductsController products = loadPage(
+                "Products",
+                "/com/mycompany/client/fxml/Products.fxml",
+                productsButton
+        );
+        if (products != null) {
+            products.setOnOpenWishlist(this::openWishlist);
+        }
+    }
+
+    private void openWishlist() {
+        MyWishlistController wishlist = loadPage(
+                "Wishlist",
+                "/com/mycompany/client/fxml/MyWishlist.fxml",
+                wishlistButton
+        );
+        if (wishlist != null) {
+            wishlist.setOnBrowse(this::openProducts);
+        }
     }
 
     @FXML
@@ -180,12 +204,11 @@ public class MainLayoutController implements Initializable {
 
     }
 
-    private void loadPage(String pageName, String fxmlPath, Button selectedButton) {
+    private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {
-            Parent page = FXMLLoader.load(
-                    getClass().getResource(fxmlPath)
-            );
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent page = loader.load();
 
             contentArea.getChildren().setAll(page);
 
@@ -193,10 +216,13 @@ public class MainLayoutController implements Initializable {
 
             setActiveButton(selectedButton);
 
+            return loader.getController();
+
         } catch (IOException ex) {
             ex.printStackTrace();
             toastLabel.setText("Could not load " + pageName);
             toastLabel.setVisible(true);
+            return null;
         }
     }
 
