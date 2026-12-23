@@ -1,32 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox spacing="0" styleClass="card" prefWidth="280" alignment="TOP_CENTER" fx:id="productCard" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/MyWishlist.css, @../Styles/WishStatus.css" fx:controller="com.mycompany.client.MyWishlistItemCardController">
-<ImageView fitWidth="278" fitHeight="140" preserveRatio="true" fx:id="productImage"/>
-<VBox spacing="8">
-<Label styleClass="muted" fx:id="categoryLabel"/>
-<Label styleClass="h3" fx:id="nameLabel"/>
-<HBox spacing="8" alignment="CENTER_LEFT">
-<Label styleClass="bold" fx:id="priceLabel"/>
-<Region HBox.hgrow="ALWAYS"/>
-<Label text="Funding hidden" styleClass="muted"/>
+<VBox fx:id="productCard" prefWidth="300" minWidth="300" maxWidth="300" styleClass="product-card" stylesheets="@../Styles/ProductCard.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.MyWishlistItemCardController">
+<ImageView fx:id="productImage" fitWidth="298" fitHeight="128" preserveRatio="true" />
+<VBox spacing="14">
+<HBox alignment="CENTER_LEFT" spacing="8">
+<VBox spacing="4" HBox.hgrow="ALWAYS">
+<Label fx:id="categoryLabel" styleClass="card-category" />
+<Label fx:id="nameLabel" styleClass="card-name" />
+</VBox>
+<Label fx:id="priceLabel" styleClass="price-tag" minWidth="-Infinity" />
 </HBox>
-<Label fx:id="statusLabel" maxWidth="Infinity" alignment="CENTER"/>
-<HBox spacing="8" alignment="CENTER_LEFT">
-<Region HBox.hgrow="ALWAYS"/>
-<Button text="Remove" styleClass="ghost" mnemonicParsing="false" fx:id="removeButton">
+<VBox fx:id="fundingBox" spacing="6" visible="false" managed="false">
+<ProgressBar fx:id="fundingBar" progress="0" maxWidth="Infinity" styleClass="funding-bar" />
+<Label fx:id="targetPriceLabel" styleClass="target-price" />
+</VBox>
+<HBox alignment="CENTER_LEFT" spacing="8">
+<Label fx:id="statusLabel" styleClass="status-completed" visible="false" managed="false" />
+<Region HBox.hgrow="ALWAYS" />
+<Button fx:id="removeButton" styleClass="trash-button" mnemonicParsing="false">
 <graphic>
-<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="btn-icon"/>
+<SVGPath content="M3 6h18 M9 6V3h6v3 M19 6l-1 15H6L5 6 M10 10v7 M14 10v7" styleClass="trash-icon" />
 </graphic>
 </Button>
 </HBox>
 <padding>
-<Insets top="12" right="12" bottom="12" left="12"/>
+<Insets top="16" right="16" bottom="16" left="16" />
 </padding>
 </VBox>
 </VBox>

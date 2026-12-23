@@ -4,6 +4,7 @@ import ClientClasses.ClientConnection;
 import Session.ClientSession;
 import java.io.IOException;
 import java.net.URL;
+import java.text.DecimalFormat;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -29,18 +30,23 @@ public class CatalogCardController implements Initializable {
     private Button addButton;
 
     private Product product;
+    private Runnable onAdded;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         addButton.setOnAction(e -> addToWishlist());
     }
 
-    public void setProduct(Product product) {
+    public void setProduct(Product product, boolean inWishlist, Runnable onAdded) {
         this.product = product;
+        this.onAdded = onAdded;
+        if (inWishlist) {
+            showInWishlist();
+        }
         nameLabel.setText(product.getName());
         categoryLabel.setText(product.getCategoryName());
-        priceLabel.setText(String.format("$%.2f", product.getPrice()));
-        ImageFill.load(productImage, product.getImagePath(), 268, 125);
+        priceLabel.setText(new DecimalFormat("$#,##0.##").format(product.getPrice()));
+        ImageFill.load(productImage, product.getImagePath(), 298, 128);
     }
 
     private void addToWishlist() {
@@ -59,10 +65,9 @@ public class CatalogCardController implements Initializable {
                 Platform.runLater(() -> {
                     switch (response.getStatus()) {
                         case "SUCCESS":
-                            addButton.setText("Added");
-                            break;
                         case "ALREADY_EXISTS":
-                            addButton.setText("In wishlist");
+                            onAdded.run();
+                            showInWishlist();
                             break;
                         default:
                             addButton.setText("Failed, try again");
@@ -78,5 +83,10 @@ public class CatalogCardController implements Initializable {
                 ex.printStackTrace();
             }
         }).start();
+    }
+
+    private void showInWishlist() {
+        addButton.setText("In your wishlist");
+        addButton.setDisable(true);
     }
 }

@@ -5,10 +5,16 @@ import java.net.URL;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 
 final class ImageFill {
 
     static void load(ImageView view, String path, double fitWidth, double fitHeight) {
+        Rectangle clip = new Rectangle(fitWidth, fitHeight + 20);
+        clip.setArcWidth(30);
+        clip.setArcHeight(30);
+        view.setClip(clip);
+
         String url = toImageUrl(path);
         if (url == null) {
             System.out.println("Image not found: " + path);

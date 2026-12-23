@@ -1,13 +1,15 @@
 package com.mycompany.client;
 
-
 import ClientClasses.ClientConnection;
 import Session.ClientSession;
 import java.io.IOException;
+import java.text.DecimalFormat;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import sharedClasses.Product;
@@ -28,6 +30,12 @@ public class MyWishlistItemCardController {
     @FXML
     private Label priceLabel;
     @FXML
+    private VBox fundingBox;
+    @FXML
+    private ProgressBar fundingBar;
+    @FXML
+    private Label targetPriceLabel;
+    @FXML
     private Label statusLabel;
     @FXML
     private Button removeButton;
@@ -36,29 +44,44 @@ public class MyWishlistItemCardController {
         Product product = item.getProduct();
         nameLabel.setText(product.getName());
         categoryLabel.setText(product.getCategoryName());
-        priceLabel.setText(String.format("$%.2f", product.getPrice()));
-        ImageFill.load(productImage, product.getImagePath(), 278, 140);
-        showStatus(item.getStatus());
+        DecimalFormat money = new DecimalFormat("$#,##0.##");
+        priceLabel.setText(money.format(product.getPrice()));
+        ImageFill.load(productImage, product.getImagePath(), 298, 128);
+
+        double collected = item.getTargetPrice();
+        double progress = product.getPrice() > 0
+                ? Math.min(collected / product.getPrice(), 1) : 0;
+
+        if (collected > 0) {
+            fundingBar.setProgress(progress);
+            targetPriceLabel.setText(money.format(collected) + " of "
+                    + money.format(product.getPrice())
+                    + " (" + (int) (progress * 100) + "%)");
+            show(fundingBox, true);
+            removeButton.setDisable(true);
+        }
+
+        boolean completed = "fully_funded".equals(item.getStatus())
+                || "purchased".equals(item.getStatus())
+                || progress >= 1;
+        if (completed) {
+            showCompleted();
+        }
+
         removeButton.setOnAction(e -> remove(item.getItemId(), onRemoved));
     }
 
-    private void showStatus(String status) {
-        switch (status) {
-            case "fully_funded":
-                statusLabel.setText("Completed - Fully funded");
-                break;
-            case "purchased":
-                statusLabel.setText("Completed - Purchased");
-                break;
-            default:
-                statusLabel.setText("Available");
-                statusLabel.getStyleClass().add("status-available");
-                return;
-        }
-        statusLabel.getStyleClass().add("status-completed");
+    private void showCompleted() {
+        statusLabel.setText("Completed");
+        show(statusLabel, true);
         productCard.getStyleClass().add("card-completed");
         removeButton.setVisible(false);
         removeButton.setManaged(false);
+    }
+
+    private void show(Node node, boolean visible) {
+        node.setVisible(visible);
+        node.setManaged(visible);
     }
 
     private void remove(int itemId, Runnable onRemoved) {

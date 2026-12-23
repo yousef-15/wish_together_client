@@ -4,7 +4,9 @@ import ClientClasses.ClientConnection;
 import Session.ClientSession;
 import java.io.IOException;
 import java.net.URL;
+import java.util.HashSet;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.Vector;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -19,6 +21,7 @@ import javafx.scene.layout.VBox;
 import sharedClasses.Product;
 import sharedClasses.Request;
 import sharedClasses.Response;
+import sharedClasses.WishlistItem;
 
 public class ProductsController implements Initializable {
 
@@ -34,6 +37,7 @@ public class ProductsController implements Initializable {
     private FlowPane catalogPane;
 
     private Vector<Product> products = new Vector<>();
+    private final Set<Integer> wishlistIds = new HashSet<>();
     private Runnable onOpenWishlist;
 
     @Override
@@ -57,12 +61,20 @@ public class ProductsController implements Initializable {
             try {
 
                 Response response;
+                Response wishlist;
 
                 synchronized (connection) {
                     response = connection.sendRequest(new Request("GetProducts", null));
+                    wishlist = connection.sendRequest(new Request("GetWishlist", null));
                 }
 
                 Platform.runLater(() -> {
+
+                    if ("SUCCESS".equals(wishlist.getStatus())) {
+                        for (WishlistItem item : (Vector<WishlistItem>) wishlist.getData()) {
+                            wishlistIds.add(item.getProduct().getId());
+                        }
+                    }
 
                     if ("SUCCESS".equals(response.getStatus())) {
                         products = (Vector<Product>) response.getData();
@@ -96,7 +108,8 @@ public class ProductsController implements Initializable {
                         "/com/mycompany/client/fxml/CatalogCard.fxml"));
                 Parent card = loader.load();
                 CatalogCardController controller = loader.getController();
-                controller.setProduct(product);
+                controller.setProduct(product, wishlistIds.contains(product.getId()),
+                        () -> wishlistIds.add(product.getId()));
                 catalogPane.getChildren().add(card);
             } catch (IOException ex) {
                 ex.printStackTrace();
