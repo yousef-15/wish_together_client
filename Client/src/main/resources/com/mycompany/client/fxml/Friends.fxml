@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Friends.css">
+<ScrollPane fx:controller="com.mycompany.client.FriendsController" fitToWidth="true" styleClass="page-scroll" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Friends.css">
 <VBox spacing="20" fx:id="root" styleClass="page">
 <HBox spacing="8" alignment="CENTER_LEFT">
 <VBox spacing="4">
@@ -12,7 +12,9 @@
 <Label text="A little closer, one good wish at a time." styleClass="muted"/>
 </VBox>
 <Region HBox.hgrow="ALWAYS"/>
+<Button text="Refresh" onAction="#refresh" styleClass="secondary"/>
 </HBox>
+<Label fx:id="messageLabel" wrapText="true" managed="false" visible="false"/>
 <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="friendTabs">
 <Tab text="My friends" fx:id="myFriendsTab">
 <content>
@@ -53,7 +55,7 @@
 <Tab text="Find People" fx:id="findPeopleTab">
 <content>
 <VBox spacing="12">
-<TextField fx:id="peopleSearchField" promptText="Name or username..." prefWidth="250"/>
+<TextField fx:id="peopleSearchField" promptText="Enter a username and press Enter" prefWidth="250"/>
 <Label styleClass="muted" fx:id="peopleCountLabel"/>
 <VBox spacing="8" fx:id="peopleList"/>
 <padding>

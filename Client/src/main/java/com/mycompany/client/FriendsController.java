@@ -1,57 +1,298 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.client;
 
+import ClientClasses.ClientConnection;
+import ClientClasses.FriendClient;
+import Session.ClientSession;
+import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-/**
- * FXML Controller class
- *
- * @author HP
- */
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import sharedClasses.Response;
+import sharedClasses.User;
+
 public class FriendsController implements Initializable {
 
+    @FXML private VBox root;
+    @FXML private TabPane friendTabs;
+    @FXML private Tab myFriendsTab;
+    @FXML private Tab requestsTab;
+    @FXML private Tab findPeopleTab;
+    @FXML private TextField friendSearchField;
+    @FXML private TextField peopleSearchField;
+    @FXML private VBox friendsList;
+    @FXML private VBox receivedList;
+    @FXML private VBox sentList;
+    @FXML private VBox peopleList;
+    @FXML private Label peopleCountLabel;
+    @FXML private Label messageLabel;
 
-    @FXML
-    private VBox root;
-    @FXML
-    private TabPane friendTabs;
-    @FXML
-    private Tab myFriendsTab;
-    @FXML
-    private TextField friendSearchField;
-    @FXML
-    private VBox friendsList;
-    @FXML
-    private Tab requestsTab;
-    @FXML
-    private VBox receivedList;
-    @FXML
-    private VBox sentList;
-    @FXML
-    private Tab findPeopleTab;
-    @FXML
-    private TextField peopleSearchField;
-    @FXML
-    private Label peopleCountLabel;
-    @FXML
-    private VBox peopleList;
-    /**
-     * Initializes the controller class.
-     */
+    private ClientConnection connection;
+    private FriendClient client;
+    private final ArrayList<User> friends = new ArrayList<>();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        connection = ClientSession.getConnection();
+        client = new FriendClient(connection);
+
+        friendTabs.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldTab, newTab) -> refresh());
+        friendSearchField.textProperty().addListener(
+                (obs, oldText, newText) -> showFriends());
+        peopleSearchField.setOnAction(event -> refresh());
+        peopleSearchField.textProperty().addListener((obs, oldText, newText) -> {
+            peopleList.getChildren().clear();
+            peopleCountLabel.setText("");
+            message("");
+        });
+        refresh();
+    }
+
+    private void message(String text) {
+        messageLabel.setText(text);
+        messageLabel.setManaged(!text.isEmpty());
+        messageLabel.setVisible(!text.isEmpty());
+    }
+
+    @FXML
+    private void refresh() {
+        load("");
+    }
+
+    private void load(String feedback) {
+        Tab tab = friendTabs.getSelectionModel().getSelectedItem();
+        String username = peopleSearchField.getText().trim();
+
+        if (tab == myFriendsTab) {
+            friends.clear();
+            friendsList.getChildren().clear();
+        } else if (tab == requestsTab) {
+            receivedList.getChildren().clear();
+            sentList.getChildren().clear();
+        } else {
+            peopleList.getChildren().clear();
+            peopleCountLabel.setText("");
+            if (username.isEmpty()) {
+                message(feedback);
+                return;
+            }
+        }
+
+        if (!ClientSession.isLoggedIn() || connection != ClientSession.getConnection()) {
+            message("Please sign in again.");
+            return;
+        }
+
+        root.setDisable(true);
+        message("Loading...");
+        new Thread(() -> {
+            try {
+                if (tab == requestsTab) {
+                    Response received = client.getReceivedRequests();
+                    Response sent = client.getSentRequests();
+                    Platform.runLater(() -> display(tab, received, sent, feedback));
+                } else {
+                    Response result = tab == myFriendsTab
+                            ? client.getFriends() : client.searchUsers(username);
+                    Platform.runLater(() -> display(tab, result, null, feedback));
+                }
+            } catch (IOException | ClassNotFoundException ex) {
+                connectionError(ex);
+            }
+        }).start();
+    }
+
+    private void display(Tab tab, Response result, Response sent, String feedback) {
+        root.setDisable(false);
+        if (connection != ClientSession.getConnection()) {
+            message("Please sign in again.");
+            return;
+        }
+
+        message(feedback);
+        try {
+            if (tab == requestsTab && "GET_REQUESTS_SUCCESS".equals(result.getStatus())
+                    && "GET_REQUESTS_SUCCESS".equals(sent.getStatus())) {
+                showRequests(receivedList, result, true);
+                showRequests(sentList, sent, false);
+            } else if (tab == myFriendsTab && "GET_FRIENDS_SUCCESS".equals(result.getStatus())) {
+                for (Object item : (ArrayList<?>) result.getData()) {
+                    friends.add((User) item);
+                }
+                showFriends();
+            } else if (tab == findPeopleTab && "SEARCH_USERS_SUCCESS".equals(result.getStatus())) {
+                for (Object item : (ArrayList<?>) result.getData()) {
+                    addUser(peopleList, (User) item, false);
+                }
+                int count = peopleList.getChildren().size();
+                peopleCountLabel.setText(count == 0 ? "No matching users" : "Results: " + count);
+            } else {
+                message("Could not load this tab. Try Refresh.");
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            message("Could not display this list.");
+        }
+    }
+
+    private void showFriends() {
+        friendsList.getChildren().clear();
+        String text = friendSearchField.getText().trim().toLowerCase();
+        try {
+            for (User user : friends) {
+                if (user.getUsername().toLowerCase().contains(text)) {
+                    addUser(friendsList, user, true);
+                }
+            }
+            if (friendsList.getChildren().isEmpty()) {
+                friendsList.getChildren().add(new Label(
+                        text.isEmpty() ? "No friends yet." : "No matching friends."));
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            message("Could not display your friends.");
+        }
+    }
+
+    private void addUser(VBox list, User user, boolean friend) throws IOException {
+        String file = friend ? "FriendCard.fxml" : "PersonCard.fxml";
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/" + file));
+        Parent card = loader.load();
+        Label name = (Label) loader.getNamespace().get("nameLabel");
+        name.setText(user.getUsername());
+
+        if (friend) {
+            Button remove = (Button) loader.getNamespace().get("removeButton");
+            remove.setOnAction(event -> confirmRemove(user));
+        } else {
+            Button send = (Button) loader.getNamespace().get("sendFriendRequest");
+            send.setOnAction(event -> change("send", user.getUserId()));
+        }
+        list.getChildren().add(card);
+    }
+
+    private void showRequests(VBox list, Response response, boolean received) throws IOException {
+        for (Object item : (ArrayList<?>) response.getData()) {
+            HashMap<?, ?> request = (HashMap<?, ?>) item;
+            int id = (Integer) request.get("requestId");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/RequestRow.fxml"));
+            Parent row = loader.load();
+            Label name = (Label) loader.getNamespace().get("nameLabel");
+            name.setText((String) request.get("username"));
+            Button accept = (Button) loader.getNamespace().get("acceptButton");
+            Button decline = (Button) loader.getNamespace().get("declineButton");
+
+            if (received) {
+                accept.setOnAction(event -> change("accept", id));
+                decline.setOnAction(event -> change("decline", id));
+            } else {
+                accept.setVisible(false);
+                accept.setManaged(false);
+                decline.setText("Cancel");
+                decline.setOnAction(event -> change("cancel", id));
+            }
+            list.getChildren().add(row);
+        }
+        if (list.getChildren().isEmpty()) {
+            list.getChildren().add(new Label("No pending requests."));
+        }
+    }
+
+    private void confirmRemove(User user) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/ConfirmDialog.fxml"));
+            Parent pane = loader.load();
+            Stage dialog = new Stage();
+            dialog.initOwner(root.getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.setTitle("Remove friend");
+            Scene scene = new Scene(pane);
+            scene.getStylesheets().addAll(root.getScene().getStylesheets());
+            dialog.setScene(scene);
+
+            Label title = (Label) loader.getNamespace().get("titleLabel");
+            Label body = (Label) loader.getNamespace().get("messageLabel");
+            Button cancel = (Button) loader.getNamespace().get("cancelButton");
+            Button confirm = (Button) loader.getNamespace().get("confirmButton");
+            title.setText("Remove friend?");
+            body.setText("Remove " + user.getUsername() + " from your friends?");
+            cancel.setOnAction(event -> dialog.close());
+            confirm.setText("Remove friend");
+            confirm.setOnAction(event -> {
+                dialog.close();
+                change("remove", user.getUserId());
+            });
+            dialog.show();
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            message("Could not open the confirmation dialog.");
+        }
+    }
+
+    private void change(String action, int id) {
+        if (connection != ClientSession.getConnection() || !ClientSession.isLoggedIn()) {
+            message("Please sign in again.");
+            return;
+        }
+        root.setDisable(true);
+        message("Saving...");
+        new Thread(() -> {
+            try {
+                Response result;
+                switch (action) {
+                    case "send": result = client.sendFriendRequest(id); break;
+                    case "accept": result = client.acceptFriendRequest(id); break;
+                    case "decline": result = client.declineFriendRequest(id); break;
+                    case "cancel": result = client.cancelFriendRequest(id); break;
+                    case "remove": result = client.removeFriend(id); break;
+                    default: return;
+                }
+                Platform.runLater(() -> {
+                    root.setDisable(false);
+                    load(feedback(result.getStatus()));
+                });
+            } catch (IOException | ClassNotFoundException ex) {
+                connectionError(ex);
+            }
+        }).start();
+    }
+
+    private String feedback(String status) {
+        switch (status) {
+            case "FRIEND_REQUEST_SENT": return "Friend request sent.";
+            case "FRIEND_REQUEST_ACCEPTED": return "Friend request accepted.";
+            case "FRIEND_REQUEST_DECLINED": return "Friend request declined.";
+            case "FRIEND_REQUEST_CANCELLED": return "Friend request cancelled.";
+            case "FRIEND_REMOVED": return "Friend removed.";
+            case "INCOMING_FRIEND_REQUEST": return "Check your received requests.";
+            case "FRIEND_REQUEST_PENDING": return "Request already sent.";
+            case "ALREADY_FRIENDS": return "You are already friends.";
+            case "REQUEST_UNAVAILABLE": return "This request is no longer pending.";
+            case "NOT_FRIENDS": return "This friendship has already ended.";
+            default: return "Could not complete this action. Check the updated list.";
+        }
+    }
+
+    private void connectionError(Exception ex) {
+        ex.printStackTrace();
+        Platform.runLater(() -> {
+            root.setDisable(false);
+            message("Connection error. Refresh to check the latest changes.");
+        });
+    }
 }
