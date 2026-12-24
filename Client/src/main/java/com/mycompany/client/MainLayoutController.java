@@ -146,6 +146,7 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onFriend(ActionEvent event) {
+        loadPage("Friends","/com/mycompany/client/fxml/Friends.fxml",friendsButton);
     }
 
     @FXML
