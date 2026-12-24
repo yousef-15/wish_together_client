@@ -1,4 +1,3 @@
-
 package com.mycompany.client;
 
 import sharedClasses.User;
@@ -62,7 +61,6 @@ public class RegisterController implements Initializable {
         String password = passwordField.getText();
         String confirmPassword = confirmPasswordField.getText();
 
-        
         if (username.isEmpty() || email.isEmpty()
                 || password.isEmpty() || confirmPassword.isEmpty()) {
 
@@ -78,24 +76,21 @@ public class RegisterController implements Initializable {
         createButton.setDisable(true);
         errorLabel.setText("Creating your account...");
 
-        
         new Thread(() -> {
 
-            try (ClientConnection connection =
-                    new ClientConnection("localhost", 5005)) {
+            try (ClientConnection connection
+                    = new ClientConnection("localhost", 5005)) {
 
                 connection.connect();
 
                 User user = new User(username, email, password);
 
-                RegisterRequest registerRequest =
-                        new RegisterRequest(user);
+                RegisterRequest registerRequest
+                        = new RegisterRequest(user);
 
-                Request request =
-                        new Request("Register", registerRequest);
-
-                Response response =
-                        connection.sendRequest(request);
+                Response response = connection
+                        .sendRequest("Register", registerRequest)
+                        .get();
 
                 Platform.runLater(() -> {
 
@@ -125,14 +120,14 @@ public class RegisterController implements Initializable {
                     }
                 });
 
-            } catch (IOException | ClassNotFoundException ex) {
+            } catch (Exception ex) {
+
+                ex.printStackTrace();
 
                 Platform.runLater(() -> {
                     createButton.setDisable(false);
                     errorLabel.setText("Could not connect to the server.");
                 });
-
-                ex.printStackTrace();
             }
 
         }).start();
@@ -142,9 +137,9 @@ public class RegisterController implements Initializable {
     private void onBackTosin(ActionEvent event) throws IOException {
 
         Parent root = FXMLLoader.load(
-            getClass().getResource(
-                "/com/mycompany/client/fxml/SignIn.fxml"
-            )
+                getClass().getResource(
+                        "/com/mycompany/client/fxml/SignIn.fxml"
+                )
         );
 
         rootPane.getScene().setRoot(root);

@@ -1,23 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.client;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-/**
- * FXML Controller class
- *
- * @author HP
- */
-public class MessageReceivedController implements Initializable {
 
+public class MessageReceivedController implements Initializable {
 
     @FXML
     private ImageView avatarImage;
@@ -25,12 +17,21 @@ public class MessageReceivedController implements Initializable {
     private Label messageLabel;
     @FXML
     private Label timeLabel;
-    /**
-     * Initializes the controller class.
-     */
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+    }
+
+    public void setMessage(
+            String message,
+            String time,
+            Image avatar
+    ) {
+        messageLabel.setText(message);
+        timeLabel.setText(time);
+
+        avatarImage.setImage(avatar);
+        avatarImage.setVisible(avatar != null);
+        avatarImage.setManaged(avatar != null);
+    }
 }

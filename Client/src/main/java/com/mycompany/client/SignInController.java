@@ -1,4 +1,3 @@
-
 package com.mycompany.client;
 
 import ClientClasses.ClientConnection;
@@ -59,8 +58,8 @@ public class SignInController implements Initializable {
 
         new Thread(() -> {
 
-            ClientConnection connection =
-                    new ClientConnection("localhost", 5005);
+            ClientConnection connection
+                    = new ClientConnection("localhost", 5005);
 
             try {
 
@@ -70,9 +69,9 @@ public class SignInController implements Initializable {
 
                 LoginRequest loginRequest = new LoginRequest(user);
 
-                Request request = new Request("Login", loginRequest);
-
-                Response response = connection.sendRequest(request);
+                Response response = connection
+                        .sendRequest("Login", loginRequest)
+                        .get();
 
                 if ("LOGIN_SUCCESS".equals(response.getStatus())) {
 
@@ -103,7 +102,7 @@ public class SignInController implements Initializable {
 
                             case "INVALID_CREDENTIALS":
                                 errorLabel.setText(
-                                    "Incorrect email or password."
+                                        "Incorrect email or password."
                                 );
                                 break;
 
@@ -114,19 +113,19 @@ public class SignInController implements Initializable {
                     });
                 }
 
-            } catch (IOException | ClassNotFoundException ex) {
+            } catch (Exception ex) {
 
                 try {
                     connection.close();
                 } catch (IOException ignored) {
                 }
 
+                ex.printStackTrace();
+
                 Platform.runLater(() -> {
                     signInButton.setDisable(false);
                     errorLabel.setText("Could not connect to the server.");
                 });
-
-                ex.printStackTrace();
             }
 
         }).start();
@@ -136,9 +135,9 @@ public class SignInController implements Initializable {
     private void onregisterButton(ActionEvent event) throws IOException {
 
         Parent root = FXMLLoader.load(
-            getClass().getResource(
-                "/com/mycompany/client/fxml/Register.fxml"
-            )
+                getClass().getResource(
+                        "/com/mycompany/client/fxml/Register.fxml"
+                )
         );
 
         rootPane.getScene().setRoot(root);

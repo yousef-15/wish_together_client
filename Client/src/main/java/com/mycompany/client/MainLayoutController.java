@@ -6,6 +6,7 @@ package com.mycompany.client;
 
 import Navigate.NavigateHelper;
 import Session.ClientSession;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -19,6 +20,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import sharedClasses.User;
@@ -126,9 +128,35 @@ public class MainLayoutController implements Initializable {
         if (currentUser != null) {
 
             accountMenu.setText(currentUser.getUsername());
+            
+            String imagePath = currentUser.getProfilePicture();
 
-            // Show initials when there is no profile picture
-            setAvatarInitials(currentUser.getUsername());
+            if (imagePath == null || imagePath.isBlank()) {
+
+                setAvatarInitials(currentUser.getUsername());
+
+                headerAvatar.setVisible(false);
+                avatarInitials.setVisible(true);
+
+            } else {
+
+                Image image = new Image(imagePath, true);
+
+                image.errorProperty().addListener((obs, oldValue, newValue) -> {
+                    if (newValue) {
+                        System.out.println("Failed to load profile picture");
+
+                        setAvatarInitials(currentUser.getUsername());
+                        headerAvatar.setVisible(false);
+                        avatarInitials.setVisible(true);
+                    }
+                });
+
+                headerAvatar.setImage(image);
+                headerAvatar.setVisible(true);
+                avatarInitials.setVisible(false);
+            }
+
         }
     }
 
