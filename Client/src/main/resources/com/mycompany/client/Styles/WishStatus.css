@@ -1,0 +1,20 @@
+.status-available {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: #475569;
+    -fx-background-radius: 8;
+    -fx-padding: 6;
+}
+
+.status-completed {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 6;
+}
+
+.card.card-completed {
+    -fx-border-color: #16a34a;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+}

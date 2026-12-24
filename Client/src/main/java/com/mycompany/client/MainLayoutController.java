@@ -148,10 +148,34 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void OnProduct(ActionEvent event) {
+        openProducts();
     }
 
     @FXML
     private void Onwishlist(ActionEvent event) {
+        openWishlist();
+    }
+
+    private void openProducts() {
+        ProductsController products = loadPage(
+                "Products",
+                "/com/mycompany/client/fxml/Products.fxml",
+                productsButton
+        );
+        if (products != null) {
+            products.setOnOpenWishlist(this::openWishlist);
+        }
+    }
+
+    private void openWishlist() {
+        MyWishlistController wishlist = loadPage(
+                "Wishlist",
+                "/com/mycompany/client/fxml/MyWishlist.fxml",
+                wishlistButton
+        );
+        if (wishlist != null) {
+            wishlist.setOnBrowse(this::openProducts);
+        }
     }
 
     @FXML
@@ -233,7 +257,6 @@ public class MainLayoutController implements Initializable {
                 profileButton
         );
     }
-
     private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {
