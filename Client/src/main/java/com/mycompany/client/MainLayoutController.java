@@ -6,10 +6,13 @@ package com.mycompany.client;
 
 import Navigate.NavigateHelper;
 import Session.ClientSession;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.scene.image.Image;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -21,7 +24,10 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import sharedClasses.Request;
+import sharedClasses.Response;
 import sharedClasses.User;
+import sharedClasses.UserProfile;
 
 /**
  * FXML Controller class
@@ -115,8 +121,11 @@ public class MainLayoutController implements Initializable {
             }
         }
 
-        selectedButton.getStyleClass().remove("nav");
-        selectedButton.getStyleClass().add("nav-active");
+        // Settings has no sidebar button
+        if (selectedButton != null) {
+            selectedButton.getStyleClass().remove("nav");
+            selectedButton.getStyleClass().add("nav-active");
+        }
     }
 
     @Override
@@ -129,6 +138,7 @@ public class MainLayoutController implements Initializable {
 
             // Show initials when there is no profile picture
             setAvatarInitials(currentUser.getUsername());
+            loadHeaderPicture();
         }
     }
 
@@ -138,10 +148,34 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void OnProduct(ActionEvent event) {
+        openProducts();
     }
 
     @FXML
     private void Onwishlist(ActionEvent event) {
+        openWishlist();
+    }
+
+    private void openProducts() {
+        ProductsController products = loadPage(
+                "Products",
+                "/com/mycompany/client/fxml/Products.fxml",
+                productsButton
+        );
+        if (products != null) {
+            products.setOnOpenWishlist(this::openWishlist);
+        }
+    }
+
+    private void openWishlist() {
+        MyWishlistController wishlist = loadPage(
+                "Wishlist",
+                "/com/mycompany/client/fxml/MyWishlist.fxml",
+                wishlistButton
+        );
+        if (wishlist != null) {
+            wishlist.setOnBrowse(this::openProducts);
+        }
     }
 
     @FXML
@@ -164,6 +198,7 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void OnProfile(ActionEvent event) {
+        openProfile();
     }
 
     @FXML
@@ -178,15 +213,56 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onProfileClick(ActionEvent event) {
-
+        openProfile();
     }
 
-    private void loadPage(String pageName, String fxmlPath, Button selectedButton) {
+    @FXML
+    private void onSettingsClick(ActionEvent event) {
+        SettingsController settings = loadPage(
+                "Settings",
+                "/com/mycompany/client/fxml/Settings.fxml",
+                null
+        );
+        if (settings != null) {
+            settings.setOnPictureChanged(this::showHeaderPicture);
+        }
+    }
+
+    private void showHeaderPicture(byte[] data) {
+        headerAvatar.setImage(new Image(new ByteArrayInputStream(data)));
+        headerAvatar.setVisible(true);
+        avatarInitials.setVisible(false);
+    }
+
+    private void loadHeaderPicture() {
+        new Thread(() -> {
+            try {
+                Response response = ClientSession.getConnection()
+                        .sendRequest(new Request("GetProfile", null));
+                if ("PROFILE_SUCCESS".equals(response.getStatus())) {
+                    byte[] data = ((UserProfile) response.getData()).getPicture();
+                    if (data != null) {
+                        Platform.runLater(() -> showHeaderPicture(data));
+                    }
+                }
+            } catch (IOException | ClassNotFoundException ex) {
+                ex.printStackTrace();
+            }
+        }).start();
+    }
+
+    private void openProfile() {
+        loadPage(
+                "Profile",
+                "/com/mycompany/client/fxml/Profile.fxml",
+                profileButton
+        );
+    }
+    private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {
-            Parent page = FXMLLoader.load(
-                    getClass().getResource(fxmlPath)
-            );
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent page = loader.load();
 
             contentArea.getChildren().setAll(page);
 
@@ -194,10 +270,13 @@ public class MainLayoutController implements Initializable {
 
             setActiveButton(selectedButton);
 
+            return loader.getController();
+
         } catch (IOException ex) {
             ex.printStackTrace();
             toastLabel.setText("Could not load " + pageName);
             toastLabel.setVisible(true);
+            return null;
         }
     }
 

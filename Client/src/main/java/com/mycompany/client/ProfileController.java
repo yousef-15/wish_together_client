@@ -1,19 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.client;
 
- 
+import Session.ClientSession;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
 import javafx.scene.layout.VBox;
+import sharedClasses.Contribution;
+import sharedClasses.Request;
+import sharedClasses.Response;
+import sharedClasses.UserProfile;
+
 /**
  * FXML Controller class
  *
@@ -21,29 +30,103 @@ import javafx.scene.layout.VBox;
  */
 public class ProfileController implements Initializable {
 
-
     @FXML
-    private VBox root;
-    @FXML
-    private ImageView profileAvatar;
+    private Label avatarLabel;
     @FXML
     private Label nameLabel;
     @FXML
     private Label emailLabel;
-    @FXML
-    private Label balanceLabel;
     @FXML
     private Label totalGivenLabel;
     @FXML
     private VBox contributionHistoryVbox;
     @FXML
     private Button browseButton;
-    /**
-     * Initializes the controller class.
-     */
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        nameLabel.setText("Loading...");
+        emailLabel.setText("");
+        loadProfile();
+    }
+
+    private void loadProfile() {
+
+        if (!ClientSession.isLoggedIn()) {
+            showError("You are not signed in.");
+            return;
+        }
+
+        // Network calls must not run on the JavaFX thread
+        new Thread(() -> {
+            try {
+                Response response = ClientSession.getConnection()
+                        .sendRequest(new Request("GetProfile", null));
+
+                Platform.runLater(() -> {
+                    if ("PROFILE_SUCCESS".equals(response.getStatus())) {
+                        showProfile((UserProfile) response.getData());
+                    } else {
+                        Object detail = response.getData();
+                        showError("Could not load your profile: " + response.getStatus());
+                        emailLabel.setWrapText(true);
+                        emailLabel.setText(detail == null ? "" : detail.toString());
+                    }
+                });
+
+            } catch (IOException | ClassNotFoundException ex) {
+                ex.printStackTrace();
+                Platform.runLater(() -> showError("Could not connect to the server."));
+            }
+        }).start();
+    }
+
+    private void showProfile(UserProfile profile) {
+        String name = profile.getUsername();
+
+        nameLabel.setText(name);
+        emailLabel.setText(profile.getEmail());
+        avatarLabel.setText(name.substring(0, Math.min(2, name.length())).toUpperCase());
+        if (profile.getPicture() != null) {
+            ((StackPane) avatarLabel.getParent()).getChildren()
+                    .setAll(circle(profile.getPicture(), 72));
+        }
+        totalGivenLabel.setText("Total given " + money(profile.getTotalGiven()));
+
+        contributionHistoryVbox.getChildren().clear();
+
+        if (profile.getContributions().isEmpty()) {
+            contributionHistoryVbox.getChildren().add(new Label("No contributions yet."));
+            return;
+        }
+
+        for (Contribution contribution : profile.getContributions()) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                        "/com/mycompany/client/fxml/ContributionRow.fxml"));
+                Node row = loader.load();
+                ContributionRowController controller = loader.getController();
+                controller.setContribution(contribution);
+                contributionHistoryVbox.getChildren().add(row);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    static ImageView circle(byte[] data, double size) {
+        ImageView view = new ImageView(new Image(new ByteArrayInputStream(data)));
+        view.setFitWidth(size);
+        view.setFitHeight(size);
+        view.setClip(new Circle(size / 2, size / 2, size / 2));
+        return view;
+    }
+
+    static String money(BigDecimal value) {
+        return "$" + String.format(java.util.Locale.US, "%,.2f", value);
+    }
+
+    private void showError(String message) {
+        nameLabel.setText(message);
+    }
 }

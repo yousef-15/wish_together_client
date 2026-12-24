@@ -141,7 +141,7 @@
 
                         <Region HBox.hgrow="ALWAYS" />
 
-                        <MenuButton fx:id="accountMenu" styleClass="ghost" text="Alex Morgan">
+                        <MenuButton fx:id="accountMenu" styleClass="ghost, account-menu" text="Alex Morgan">
 
                             <graphic>
                                 <StackPane prefHeight="32" prefWidth="32"
@@ -168,6 +168,8 @@
 
                             <items>
                                 <MenuItem fx:id="menuProfileItem" onAction="#onProfileClick" text="My profile" />
+
+                                <MenuItem onAction="#onSettingsClick" text="Settings" />
 
                                 <MenuItem fx:id="menuLogoutItem" onAction="#onMenuLogout" text="Log out" />
                             </items>

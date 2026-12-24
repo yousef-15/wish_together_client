@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="settings-scroll" stylesheets="@../Styles/Settings.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.SettingsController">
+    <VBox spacing="24" styleClass="settings-page">
+        <VBox spacing="8">
+            <Label styleClass="settings-title" text="Settings" />
+            <Label styleClass="settings-muted" text="Manage your profile picture." />
+        </VBox>
+
+        <VBox maxWidth="840" spacing="16" styleClass="settings-card">
+            <VBox spacing="6">
+                <Label styleClass="settings-heading" text="Profile picture" />
+                <Label styleClass="settings-muted" text="Your picture appears in your account menu and on My Profile." />
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="picture-box">
+                <StackPane fx:id="preview" styleClass="picture-circle">
+                    <Label fx:id="initialsLabel" styleClass="settings-heading" />
+                </StackPane>
+                <VBox alignment="CENTER_LEFT" spacing="6">
+                    <Label styleClass="settings-strong" text="Current picture" />
+                    <Label styleClass="settings-muted" text="JPG or PNG · Up to 5 MB" />
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button fx:id="chooseButton" onAction="#onChoose" styleClass="outline-button" text="Choose picture" />
+                <Button fx:id="saveButton" disable="true" onAction="#onSave" styleClass="save-button" text="Save picture" />
+            </HBox>
+
+            <Label fx:id="statusLabel" styleClass="settings-muted" />
+        </VBox>
+    </VBox>
+</ScrollPane>
