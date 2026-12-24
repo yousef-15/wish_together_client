@@ -1,38 +1,96 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.client;
 
+import ClientClasses.ClientConnection;
+import Session.ClientSession;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.Vector;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import sharedClasses.Request;
+import sharedClasses.Response;
+import sharedClasses.WishlistItem;
 
-/**
- * FXML Controller class
- *
- * @author HP
- */
 public class MyWishlistController implements Initializable {
-
 
     @FXML
     private VBox root;
     @FXML
     private Button browseButton;
     @FXML
-    private FlowPane wishlistPane;
-    @FXML
     private Label emptyLabel;
-    /**
-     * Initializes the controller class.
-     */
+    @FXML
+    private FlowPane wishlistPane;
+
+    private Runnable onBrowse;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        browseButton.setOnAction(e -> onBrowse.run());
+        loadWishlist();
+    }
+
+    public void setOnBrowse(Runnable onBrowse) {
+        this.onBrowse = onBrowse;
+    }
+
+    private void loadWishlist() {
+        showMessage("Loading...");
+        ClientConnection connection = ClientSession.getConnection();
+
+        new Thread(() -> {
+            try {
+                Response response;
+
+                synchronized (connection) {
+                    response = connection.sendRequest("GetWishlist",null);
+                }
+
+                Platform.runLater(() -> {
+                    if ("SUCCESS".equals(response.getStatus())) {
+                        showItems((Vector<WishlistItem>) response.getData());
+                    } else {
+                        showMessage("Could not load your wishlist.");
+                    }
+                });
+            } catch (IOException | ClassNotFoundException ex) {
+                Platform.runLater(() ->
+                        showMessage("Could not connect to the server."));
+                ex.printStackTrace();
+            }
+        }).start();
+    }
+
+    private void showItems(Vector<WishlistItem> items) {
+        wishlistPane.getChildren().clear();
+
+        for (WishlistItem item : items) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                        "/com/mycompany/client/fxml/myWishlistItemCard.fxml"));
+                Parent card = loader.load();
+                MyWishlistItemCardController controller = loader.getController();
+                controller.setItem(item, this::loadWishlist);
+                wishlistPane.getChildren().add(card);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        }
+
+        showMessage(items.isEmpty() ? "No wishes here yet." : null);
+    }
+
+    private void showMessage(String message) {
+        emptyLabel.setText(message);
+        emptyLabel.setVisible(message != null);
+        emptyLabel.setManaged(message != null);
     }
 }
