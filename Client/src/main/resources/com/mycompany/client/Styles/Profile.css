@@ -98,3 +98,12 @@
     -fx-padding:10 4;
     -fx-border-color:#ece8f2 transparent transparent transparent;
 }
+
+.avatar {
+    -fx-background-color:#eee7fe;
+    -fx-background-radius:36;
+    -fx-min-width:72;
+    -fx-min-height:72;
+    -fx-max-width:72;
+    -fx-max-height:72;
+}
