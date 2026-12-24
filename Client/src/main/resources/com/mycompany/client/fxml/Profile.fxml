@@ -38,7 +38,7 @@
 </HBox>
          <VBox fx:id="contributionHistoryVbox" />
 
-         <Button fx:id="browseButton" mnemonicParsing="false" styleClass="link" text="Browse friends’ wishlists" />
+         <Button fx:id="browseButton" mnemonicParsing="false" onAction="#browserButton" styleClass="link" text="Browse friends’ wishlists" />
 <padding>
 <Insets bottom="16" left="16" right="16" top="16" />
 </padding>

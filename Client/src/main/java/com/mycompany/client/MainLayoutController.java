@@ -180,16 +180,54 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onFriend(ActionEvent event) {
-        loadPage("Friends","/com/mycompany/client/fxml/Friends.fxml",friendsButton);
+        openFriends();
     }
 
-    @FXML
-    private void Onmessage(ActionEvent event) {
+    private void openFriends() {
+        FriendsController friends = loadPage(
+                "Friends",
+                "/com/mycompany/client/fxml/Friends.fxml",
+                friendsButton
+        );
+        if (friends != null) {
+            friends.setNavigation(this::openFriendWishlist, this::openMessages);
+        }
+    }
+
+    private void openFriendWishlist(User friend) {
+        FriendWishlistController page = loadPage(
+                "Friend Wishlist",
+                "/com/mycompany/client/fxml/FriendWishlist.fxml",
+                friendsButton
+        );
+        if (page != null) {
+            page.show(friend, this::openFriends, this::openMessages,
+                    item -> openContribution(friend, item.getItemId()));
+        }
+    }
+
+    private void openContribution(User friend, int itemId) {
+        ContributeController page = loadPage(
+                "Contributions",
+                "/com/mycompany/client/fxml/Contribute.fxml",
+                friendsButton
+        );
+        if (page != null) {
+            page.show(friend, itemId, () -> openFriendWishlist(friend));
+        }
+    }
+
+    private void openMessages() {
         loadPage(
                 "Messages",
                 "/com/mycompany/client/fxml/Messages.fxml",
                 messagesButton
         );
+    }
+
+    @FXML
+    private void Onmessage(ActionEvent event) {
+        openMessages();
     }
 
     @FXML

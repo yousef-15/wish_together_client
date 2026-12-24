@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -36,12 +37,13 @@ public class ProfileController implements Initializable {
     private Label nameLabel;
     @FXML
     private Label emailLabel;
-    @FXML
     private Label totalGivenLabel;
     @FXML
     private VBox contributionHistoryVbox;
     @FXML
     private Button browseButton;
+    @FXML
+    private VBox root;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -128,5 +130,9 @@ public class ProfileController implements Initializable {
 
     private void showError(String message) {
         nameLabel.setText(message);
+    }
+
+    @FXML
+    private void browserButton(ActionEvent event) {
     }
 }
