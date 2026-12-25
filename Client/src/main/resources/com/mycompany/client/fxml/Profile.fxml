@@ -35,10 +35,11 @@
 <HBox alignment="CENTER_LEFT" spacing="8">
 <Label styleClass="h2" text="Contribution history" />
 <Region HBox.hgrow="ALWAYS" />
+<Label fx:id="totalGivenLabel" styleClass="muted" />
 </HBox>
          <VBox fx:id="contributionHistoryVbox" />
 
-         <Button fx:id="browseButton" mnemonicParsing="false" onAction="#browserButton" styleClass="link" text="Browse friends’ wishlists" />
+         <Button fx:id="browseButton" managed="false" visible="false" mnemonicParsing="false" onAction="#browserButton" styleClass="link" text="Browse friends’ wishlists" />
 <padding>
 <Insets bottom="16" left="16" right="16" top="16" />
 </padding>

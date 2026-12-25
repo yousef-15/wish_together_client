@@ -54,6 +54,11 @@ public class FriendsController implements Initializable {
         this.onOpenMessages = onOpenMessages;
     }
 
+    public void showFindPeople(String text) {
+        friendTabs.getSelectionModel().select(findPeopleTab);
+        message(text);
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         connection = ClientSession.getConnection();
@@ -133,7 +138,10 @@ public class FriendsController implements Initializable {
             return;
         }
 
-        message(feedback);
+        // A late reply for a tab we already left must not replace the message
+        if (tab == friendTabs.getSelectionModel().getSelectedItem()) {
+            message(feedback);
+        }
         try {
             if (tab == requestsTab && "GET_REQUESTS_SUCCESS".equals(result.getStatus())
                     && "GET_REQUESTS_SUCCESS".equals(sent.getStatus())) {

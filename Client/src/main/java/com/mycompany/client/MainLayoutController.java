@@ -183,7 +183,7 @@ public class MainLayoutController implements Initializable {
         openFriends();
     }
 
-    private void openFriends() {
+    private FriendsController openFriends() {
         FriendsController friends = loadPage(
                 "Friends",
                 "/com/mycompany/client/fxml/Friends.fxml",
@@ -191,6 +191,14 @@ public class MainLayoutController implements Initializable {
         );
         if (friends != null) {
             friends.setNavigation(this::openFriendWishlist, this::openMessages);
+        }
+        return friends;
+    }
+
+    private void openFindPeople() {
+        FriendsController friends = openFriends();
+        if (friends != null) {
+            friends.showFindPeople("You don't have friends yet. Search for people to add.");
         }
     }
 
@@ -290,12 +298,16 @@ public class MainLayoutController implements Initializable {
     }
 
     private void openProfile() {
-        loadPage(
+        ProfileController profile = loadPage(
                 "Profile",
                 "/com/mycompany/client/fxml/Profile.fxml",
                 profileButton
         );
+        if (profile != null) {
+            profile.setNavigation(this::openFriends, this::openFindPeople);
+        }
     }
+
     private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {
