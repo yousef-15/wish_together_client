@@ -46,7 +46,7 @@ public class MyWishlistItemCardController {
         categoryLabel.setText(product.getCategoryName());
         DecimalFormat money = new DecimalFormat("$#,##0.##");
         priceLabel.setText(money.format(product.getPrice()));
-        ImageFill.load(productImage, product.getImagePath(), 298, 128);
+        ImageFill.load(productImage, product.getImagePath(), 296, 128);
 
         double collected = item.getTargetPrice();
         double progress = product.getPrice() > 0

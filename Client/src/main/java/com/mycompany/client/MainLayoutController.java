@@ -9,7 +9,10 @@ import Session.ClientSession;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.image.Image;
@@ -24,6 +27,7 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import javafx.util.Duration;
 import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.User;
@@ -38,8 +42,6 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private StackPane rootPane;
-    @FXML
-    private Button homeButton;
     @FXML
     private Button productsButton;
     @FXML
@@ -70,6 +72,10 @@ public class MainLayoutController implements Initializable {
     private Label toastLabel;
     @FXML
     private Label avatarInitials;
+    @FXML
+    private Label notificationBadge;
+
+    private Timeline badgeTimer;
 
     /**
      * Initializes the controller class.
@@ -93,6 +99,9 @@ public class MainLayoutController implements Initializable {
 
     private void logout() {
 
+        if (badgeTimer != null) {
+            badgeTimer.stop();
+        }
         ClientSession.logout();
 
         NavigateHelper.navigate(
@@ -104,7 +113,6 @@ public class MainLayoutController implements Initializable {
     private void setActiveButton(Button selectedButton) {
 
         Button[] buttons = {
-            homeButton,
             productsButton,
             wishlistButton,
             friendsButton,
@@ -139,11 +147,16 @@ public class MainLayoutController implements Initializable {
             // Show initials when there is no profile picture
             setAvatarInitials(currentUser.getUsername());
             loadHeaderPicture();
-        }
-    }
 
-    @FXML
-    private void OnHome(ActionEvent event) {
+            // The server cannot push, so ask for the unread count regularly
+            refreshBadge();
+            badgeTimer = new Timeline(new KeyFrame(Duration.seconds(10), e -> refreshBadge()));
+            badgeTimer.setCycleCount(Timeline.INDEFINITE);
+            badgeTimer.play();
+        }
+
+        // My Wishlist is the first page after signing in
+        openWishlist();
     }
 
     @FXML
@@ -167,15 +180,16 @@ public class MainLayoutController implements Initializable {
         }
     }
 
-    private void openWishlist() {
+    private MyWishlistController openWishlist() {
         MyWishlistController wishlist = loadPage(
-                "Wishlist",
+                "My Wishlist",
                 "/com/mycompany/client/fxml/MyWishlist.fxml",
                 wishlistButton
         );
         if (wishlist != null) {
             wishlist.setOnBrowse(this::openProducts);
         }
+        return wishlist;
     }
 
     @FXML
@@ -240,6 +254,67 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onNof(ActionEvent event) {
+        openNotifications();
+    }
+
+    private void openNotifications() {
+        NotificationsController page = loadPage(
+                "Notifications",
+                "/com/mycompany/client/fxml/Notifications.fxml",
+                notificationsButton
+        );
+        if (page != null) {
+            page.setNavigation(this::openOwnGift, this::openContribution,
+                    this::openCelebration, this::openFriendRequests,
+                    this::openFriends, this::refreshBadge);
+        }
+    }
+
+    private void openOwnGift(int itemId) {
+        MyWishlistController wishlist = openWishlist();
+        if (wishlist != null) {
+            wishlist.highlight(itemId);
+        }
+    }
+
+    private void openCelebration(java.util.HashMap<?, ?> data) {
+        CelebrationController page = loadPage(
+                "Celebration",
+                "/com/mycompany/client/fxml/Celebration.fxml",
+                notificationsButton
+        );
+        if (page != null) {
+            page.show((String) data.get("giftName"), (List<?>) data.get("contributors"),
+                    () -> openOwnGift((Integer) data.get("itemId")));
+        }
+    }
+
+    private void openFriendRequests() {
+        FriendsController friends = openFriends();
+        if (friends != null) {
+            friends.showRequestsTab();
+        }
+    }
+
+    private void refreshBadge() {
+        if (!ClientSession.isLoggedIn()) {
+            return;
+        }
+        new Thread(() -> {
+            try {
+                Response response = ClientSession.getConnection()
+                        .sendRequest(new Request("GetUnreadFriendCount", null));
+                if ("UNREAD_FRIEND_COUNT".equals(response.getStatus())) {
+                    int count = (Integer) response.getData();
+                    Platform.runLater(() -> {
+                        notificationBadge.setText(String.valueOf(count));
+                        notificationBadge.setVisible(count > 0);
+                    });
+                }
+            } catch (IOException | ClassNotFoundException | NullPointerException ex) {
+                ex.printStackTrace(); // NullPointerException: logged out meanwhile
+            }
+        }).start();
     }
 
     @FXML
