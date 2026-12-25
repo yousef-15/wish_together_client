@@ -85,7 +85,7 @@
 
                             <Region HBox.hgrow="ALWAYS" />
 
-                            <Label styleClass="notification-badge" text="2" />
+                            <Label fx:id="notificationBadge" styleClass="notification-badge" text="0" visible="false" />
 
                         </HBox>
                     </graphic>

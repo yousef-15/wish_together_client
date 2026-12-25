@@ -54,6 +54,10 @@ public class FriendsController implements Initializable {
         this.onOpenMessages = onOpenMessages;
     }
 
+    public void showRequestsTab() {
+        friendTabs.getSelectionModel().select(requestsTab);
+    }
+
     public void showFindPeople(String text) {
         friendTabs.getSelectionModel().select(findPeopleTab);
         message(text);
