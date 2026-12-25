@@ -180,16 +180,62 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onFriend(ActionEvent event) {
-        loadPage("Friends","/com/mycompany/client/fxml/Friends.fxml",friendsButton);
+        openFriends();
     }
 
-    @FXML
-    private void Onmessage(ActionEvent event) {
+    private FriendsController openFriends() {
+        FriendsController friends = loadPage(
+                "Friends",
+                "/com/mycompany/client/fxml/Friends.fxml",
+                friendsButton
+        );
+        if (friends != null) {
+            friends.setNavigation(this::openFriendWishlist, this::openMessages);
+        }
+        return friends;
+    }
+
+    private void openFindPeople() {
+        FriendsController friends = openFriends();
+        if (friends != null) {
+            friends.showFindPeople("You don't have friends yet. Search for people to add.");
+        }
+    }
+
+    private void openFriendWishlist(User friend) {
+        FriendWishlistController page = loadPage(
+                "Friend Wishlist",
+                "/com/mycompany/client/fxml/FriendWishlist.fxml",
+                friendsButton
+        );
+        if (page != null) {
+            page.show(friend, this::openFriends, this::openMessages,
+                    item -> openContribution(friend, item.getItemId()));
+        }
+    }
+
+    private void openContribution(User friend, int itemId) {
+        ContributeController page = loadPage(
+                "Contributions",
+                "/com/mycompany/client/fxml/Contribute.fxml",
+                friendsButton
+        );
+        if (page != null) {
+            page.show(friend, itemId, () -> openFriendWishlist(friend));
+        }
+    }
+
+    private void openMessages() {
         loadPage(
                 "Messages",
                 "/com/mycompany/client/fxml/Messages.fxml",
                 messagesButton
         );
+    }
+
+    @FXML
+    private void Onmessage(ActionEvent event) {
+        openMessages();
     }
 
     @FXML
@@ -252,12 +298,16 @@ public class MainLayoutController implements Initializable {
     }
 
     private void openProfile() {
-        loadPage(
+        ProfileController profile = loadPage(
                 "Profile",
                 "/com/mycompany/client/fxml/Profile.fxml",
                 profileButton
         );
+        if (profile != null) {
+            profile.setNavigation(this::openFriends, this::openFindPeople);
+        }
     }
+
     private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {

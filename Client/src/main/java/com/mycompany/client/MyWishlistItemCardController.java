@@ -52,14 +52,13 @@ public class MyWishlistItemCardController {
         double progress = product.getPrice() > 0
                 ? Math.min(collected / product.getPrice(), 1) : 0;
 
-        if (collected > 0) {
-            fundingBar.setProgress(progress);
-            targetPriceLabel.setText(money.format(collected) + " of "
-                    + money.format(product.getPrice())
-                    + " (" + (int) (progress * 100) + "%)");
-            show(fundingBox, true);
-            removeButton.setDisable(true);
-        }
+        // The owner always sees how far the gift has got, starting at 0%
+        fundingBar.setProgress(progress);
+        targetPriceLabel.setText(money.format(collected) + " of "
+                + money.format(product.getPrice()) + " ("
+                + (progress >= 1 ? 100 : Math.min(99, Math.round(progress * 100))) + "%)");
+        show(fundingBox, true);
+        removeButton.setDisable(collected > 0);
 
         boolean completed = "fully_funded".equals(item.getStatus())
                 || "purchased".equals(item.getStatus())

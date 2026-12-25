@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ResourceBundle;
+import java.util.function.Consumer;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -44,6 +45,19 @@ public class FriendsController implements Initializable {
     private ClientConnection connection;
     private FriendClient client;
     private final ArrayList<User> friends = new ArrayList<>();
+
+    private Consumer<User> onOpenWishlist;
+    private Runnable onOpenMessages;
+
+    public void setNavigation(Consumer<User> onOpenWishlist, Runnable onOpenMessages) {
+        this.onOpenWishlist = onOpenWishlist;
+        this.onOpenMessages = onOpenMessages;
+    }
+
+    public void showFindPeople(String text) {
+        friendTabs.getSelectionModel().select(findPeopleTab);
+        message(text);
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -124,7 +138,10 @@ public class FriendsController implements Initializable {
             return;
         }
 
-        message(feedback);
+        // A late reply for a tab we already left must not replace the message
+        if (tab == friendTabs.getSelectionModel().getSelectedItem()) {
+            message(feedback);
+        }
         try {
             if (tab == requestsTab && "GET_REQUESTS_SUCCESS".equals(result.getStatus())
                     && "GET_REQUESTS_SUCCESS".equals(sent.getStatus())) {
@@ -179,6 +196,10 @@ public class FriendsController implements Initializable {
         if (friend) {
             Button remove = (Button) loader.getNamespace().get("removeButton");
             remove.setOnAction(event -> confirmRemove(user));
+            Button wishlist = (Button) loader.getNamespace().get("wishlistButton");
+            wishlist.setOnAction(event -> onOpenWishlist.accept(user));
+            Button chat = (Button) loader.getNamespace().get("chatButton");
+            chat.setOnAction(event -> onOpenMessages.run());
         } else {
             Button send = (Button) loader.getNamespace().get("sendFriendRequest");
             send.setOnAction(event -> change("send", user.getUserId()));

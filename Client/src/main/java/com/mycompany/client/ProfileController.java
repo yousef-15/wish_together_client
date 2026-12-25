@@ -1,12 +1,15 @@
 package com.mycompany.client;
 
+import ClientClasses.FriendClient;
 import Session.ClientSession;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -42,6 +45,16 @@ public class ProfileController implements Initializable {
     private VBox contributionHistoryVbox;
     @FXML
     private Button browseButton;
+    @FXML
+    private VBox root;
+
+    private Runnable onOpenFriends;
+    private Runnable onFindPeople;
+
+    public void setNavigation(Runnable onOpenFriends, Runnable onFindPeople) {
+        this.onOpenFriends = onOpenFriends;
+        this.onFindPeople = onFindPeople;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -95,7 +108,12 @@ public class ProfileController implements Initializable {
 
         contributionHistoryVbox.getChildren().clear();
 
-        if (profile.getContributions().isEmpty()) {
+        // The browse button is only for users who have not contributed yet
+        boolean noContributions = profile.getContributions().isEmpty();
+        browseButton.setVisible(noContributions);
+        browseButton.setManaged(noContributions);
+
+        if (noContributions) {
             contributionHistoryVbox.getChildren().add(new Label("No contributions yet."));
             return;
         }
@@ -128,5 +146,46 @@ public class ProfileController implements Initializable {
 
     private void showError(String message) {
         nameLabel.setText(message);
+    }
+
+    @FXML
+    private void browserButton(ActionEvent event) {
+        browseButton.setDisable(true);
+
+        new Thread(() -> {
+            try {
+                Response response = new FriendClient(ClientSession.getConnection())
+                        .getFriends();
+                Platform.runLater(() -> openFriendsOrFindPeople(response));
+            } catch (IOException | ClassNotFoundException ex) {
+                ex.printStackTrace();
+                Platform.runLater(this::showFriendsError);
+            }
+        }).start();
+    }
+
+    private void openFriendsOrFindPeople(Response response) {
+        // The user may have opened another page while we were waiting
+        if (browseButton.getScene() == null) {
+            return;
+        }
+        if (!"GET_FRIENDS_SUCCESS".equals(response.getStatus())) {
+            showFriendsError();
+            return;
+        }
+        browseButton.setDisable(false);
+
+        if (((List<?>) response.getData()).isEmpty()) {
+            onFindPeople.run();
+        } else {
+            onOpenFriends.run();
+        }
+    }
+
+    private void showFriendsError() {
+        browseButton.setDisable(false);
+        contributionHistoryVbox.getChildren().setAll(
+                new Label("No contributions yet."),
+                new Label("Could not check your friends. Please try again."));
     }
 }

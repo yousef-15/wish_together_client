@@ -9,9 +9,6 @@
 
 <HBox spacing="8" styleClass="row" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/ContributorRow.css" fx:controller="com.mycompany.client.ContributorRowController">
 <ImageView fitWidth="34" fitHeight="34" fx:id="avatarImage">
-<image>
-<Image url="@images/mia.png"/>
-</image>
 <clip>
 <Circle centerX="17.0" centerY="17.0" radius="17.0"/>
 </clip>
