@@ -2,14 +2,12 @@ package com.mycompany.client;
 
 import Navigate.NavigateHelper;
 import Session.ClientSession;
-import java.io.File;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.scene.image.Image;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -22,11 +20,8 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
-import sharedClasses.Request;
-import sharedClasses.Response;
 import sharedClasses.User;
 import sharedClasses.UserProfile;
-
 
 public class MainLayoutController implements Initializable {
 
@@ -129,7 +124,7 @@ public class MainLayoutController implements Initializable {
         if (currentUser != null) {
 
             accountMenu.setText(currentUser.getUsername());
-            
+
             String imagePath = currentUser.getProfilePicture();
 
             if (imagePath == null || imagePath.isBlank()) {
@@ -202,7 +197,7 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onFriend(ActionEvent event) {
-        loadPage("Friends","/com/mycompany/client/fxml/Friends.fxml",friendsButton);
+        loadPage("Friends", "/com/mycompany/client/fxml/Friends.fxml", friendsButton);
     }
 
     @FXML
@@ -257,20 +252,23 @@ public class MainLayoutController implements Initializable {
     }
 
     private void loadHeaderPicture() {
-        new Thread(() -> {
-            try {
-                Response response = ClientSession.getConnection()
-                        .sendRequest("GetProfile", null);
-                if ("PROFILE_SUCCESS".equals(response.getStatus())) {
-                    byte[] data = ((UserProfile) response.getData()).getPicture();
-                    if (data != null) {
-                        Platform.runLater(() -> showHeaderPicture(data));
+        ClientSession.getConnection()
+                .sendRequest("GetProfile", null)
+                .thenAccept(response -> {
+
+                    if ("PROFILE_SUCCESS".equals(response.getStatus())) {
+
+                        byte[] data = ((UserProfile) response.getData()).getPicture();
+
+                        if (data != null) {
+                            Platform.runLater(() -> showHeaderPicture(data));
+                        }
                     }
-                }
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-            }
-        }).start();
+                })
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+                    return null;
+                });
     }
 
     private void openProfile() {
@@ -280,6 +278,7 @@ public class MainLayoutController implements Initializable {
                 profileButton
         );
     }
+
     private <T> T loadPage(String pageName, String fxmlPath, Button selectedButton) {
 
         try {

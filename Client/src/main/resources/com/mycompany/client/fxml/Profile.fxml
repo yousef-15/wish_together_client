@@ -35,6 +35,7 @@
 <HBox alignment="CENTER_LEFT" spacing="8">
 <Label styleClass="h2" text="Contribution history" />
 <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="totalGivenLabel" />
 </HBox>
          <VBox fx:id="contributionHistoryVbox" />
 

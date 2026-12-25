@@ -19,7 +19,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import sharedClasses.Product;
-import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.WishlistItem;
 
@@ -56,43 +55,43 @@ public class ProductsController implements Initializable {
 
         ClientConnection connection = ClientSession.getConnection();
 
-        new Thread(() -> {
+        connection.sendRequest("GetProducts", null)
+                .thenCombine(
+                        connection.sendRequest("GetWishlist", null),
+                        (productsResponse, wishlistResponse)
+                        -> new Response[]{productsResponse, wishlistResponse}
+                )
+                .thenAccept(responses -> Platform.runLater(() -> {
 
-            try {
+                    Response productsResponse = responses[0];
+                    Response wishlistResponse = responses[1];
 
-                Response response;
-                Response wishlist;
+                    if ("SUCCESS".equals(wishlistResponse.getStatus())) {
+                        wishlistIds.clear();
 
-                synchronized (connection) {
-                    response = connection.sendRequest(new Request("GetProducts", null));
-                    wishlist = connection.sendRequest(new Request("GetWishlist", null));
-                }
+                        for (WishlistItem item
+                                : (Vector<WishlistItem>) wishlistResponse.getData()) {
 
-                Platform.runLater(() -> {
-
-                    if ("SUCCESS".equals(wishlist.getStatus())) {
-                        for (WishlistItem item : (Vector<WishlistItem>) wishlist.getData()) {
                             wishlistIds.add(item.getProduct().getId());
                         }
                     }
 
-                    if ("SUCCESS".equals(response.getStatus())) {
-                        products = (Vector<Product>) response.getData();
+                    if ("SUCCESS".equals(productsResponse.getStatus())) {
+                        products = (Vector<Product>) productsResponse.getData();
                         showProducts();
                     } else {
                         countLabel.setText("Could not load products.");
                     }
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(()
+                            -> countLabel.setText("Could not connect to the server.")
+                    );
+
+                    return null;
                 });
-
-            } catch (IOException | ClassNotFoundException ex) {
-
-                Platform.runLater(() ->
-                        countLabel.setText("Could not connect to the server."));
-
-                ex.printStackTrace();
-            }
-
-        }).start();
     }
 
     private void showProducts() {

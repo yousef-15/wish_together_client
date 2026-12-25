@@ -97,11 +97,18 @@ public class ClientConnection implements AutoCloseable {
 
                     Response response = (Response) received;
 
+                    System.out.println("========== SERVER RESPONSE ==========");
+                    System.out.println("Status: " + response.getStatus());
+                    System.out.println("Response ID: " + response.getRequestId());
+
                     CompletableFuture<Response> future
                             = pendingRequests.remove(response.getRequestId());
 
                     if (future != null) {
                         future.complete(response);
+                        System.out.println("Future completed!");
+                    } else {
+                        System.out.println("No matching request found!");
                     }
 
                 } else if (received instanceof ChatMessages) {
