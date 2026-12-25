@@ -29,6 +29,12 @@ public class MyWishlistController implements Initializable {
     private FlowPane wishlistPane;
 
     private Runnable onBrowse;
+    private int highlightedItemId;
+
+    /** Shows this wish first with a coloured border. */
+    public void highlight(int itemId) {
+        highlightedItemId = itemId;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -75,7 +81,14 @@ public class MyWishlistController implements Initializable {
                 Parent card = loader.load();
                 MyWishlistItemCardController controller = loader.getController();
                 controller.setItem(item, this::loadWishlist);
-                wishlistPane.getChildren().add(card);
+                if (item.getItemId() == highlightedItemId) {
+                    // A glow does not change the card's inner size, unlike a thicker border
+                    card.setStyle("-fx-border-color: #6944c8; "
+                            + "-fx-effect: dropshadow(gaussian, #6944c8, 14, 0.35, 0, 0);");
+                    wishlistPane.getChildren().add(0, card);
+                } else {
+                    wishlistPane.getChildren().add(card);
+                }
             } catch (IOException ex) {
                 ex.printStackTrace();
             }

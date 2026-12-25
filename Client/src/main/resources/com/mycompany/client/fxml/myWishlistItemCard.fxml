@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.SVGPath?>
 
 <VBox fx:id="productCard" prefWidth="300" minWidth="300" maxWidth="300" styleClass="product-card" stylesheets="@../Styles/ProductCard.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.client.MyWishlistItemCardController">
-<ImageView fx:id="productImage" fitWidth="298" fitHeight="128" preserveRatio="true" />
+<ImageView fx:id="productImage" fitWidth="296" fitHeight="128" preserveRatio="true" />
 <VBox spacing="14">
 <HBox alignment="CENTER_LEFT" spacing="8">
 <VBox spacing="4" HBox.hgrow="ALWAYS">
