@@ -43,8 +43,6 @@ public class MainLayoutController implements Initializable {
     @FXML
     private StackPane rootPane;
     @FXML
-    private Button homeButton;
-    @FXML
     private Button productsButton;
     @FXML
     private Button wishlistButton;
@@ -115,7 +113,6 @@ public class MainLayoutController implements Initializable {
     private void setActiveButton(Button selectedButton) {
 
         Button[] buttons = {
-            homeButton,
             productsButton,
             wishlistButton,
             friendsButton,
@@ -157,10 +154,9 @@ public class MainLayoutController implements Initializable {
             badgeTimer.setCycleCount(Timeline.INDEFINITE);
             badgeTimer.play();
         }
-    }
 
-    @FXML
-    private void OnHome(ActionEvent event) {
+        // My Wishlist is the first page after signing in
+        openWishlist();
     }
 
     @FXML
@@ -186,7 +182,7 @@ public class MainLayoutController implements Initializable {
 
     private MyWishlistController openWishlist() {
         MyWishlistController wishlist = loadPage(
-                "Wishlist",
+                "My Wishlist",
                 "/com/mycompany/client/fxml/MyWishlist.fxml",
                 wishlistButton
         );

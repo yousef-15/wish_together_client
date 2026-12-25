@@ -86,7 +86,9 @@ public class MyWishlistController implements Initializable {
                 MyWishlistItemCardController controller = loader.getController();
                 controller.setItem(item, this::loadWishlist);
                 if (item.getItemId() == highlightedItemId) {
-                    card.setStyle("-fx-border-color: #6944c8; -fx-border-width: 3;");
+                    // A glow does not change the card's inner size, unlike a thicker border
+                    card.setStyle("-fx-border-color: #6944c8; "
+                            + "-fx-effect: dropshadow(gaussian, #6944c8, 14, 0.35, 0, 0);");
                     wishlistPane.getChildren().add(0, card);
                 } else {
                     wishlistPane.getChildren().add(card);

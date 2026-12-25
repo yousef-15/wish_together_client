@@ -8,7 +8,6 @@
 
 .product-card.card-completed {
     -fx-border-color: #16a34a;
-    -fx-border-width: 2;
 }
 
 .card-category {
