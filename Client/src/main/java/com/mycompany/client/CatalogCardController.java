@@ -2,7 +2,6 @@ package com.mycompany.client;
 
 import ClientClasses.ClientConnection;
 import Session.ClientSession;
-import java.io.IOException;
 import java.net.URL;
 import java.text.DecimalFormat;
 import java.util.ResourceBundle;
@@ -13,8 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import sharedClasses.Product;
-import sharedClasses.Request;
-import sharedClasses.Response;
+
 
 public class CatalogCardController implements Initializable {
 
@@ -51,38 +49,35 @@ public class CatalogCardController implements Initializable {
 
     private void addToWishlist() {
         addButton.setDisable(true);
+
         ClientConnection connection = ClientSession.getConnection();
 
-        new Thread(() -> {
-            try {
-                Request request = new Request("AddToWishlist", product.getId());
-                Response response;
+        connection.sendRequest("AddToWishlist", product.getId())
+                .thenAccept(response -> Platform.runLater(() -> {
 
-                synchronized (connection) {
-                    response = connection.sendRequest(request);
-                }
-
-                Platform.runLater(() -> {
                     switch (response.getStatus()) {
                         case "SUCCESS":
                         case "ALREADY_EXISTS":
                             onAdded.run();
                             showInWishlist();
                             break;
+
                         default:
                             addButton.setText("Failed, try again");
                             addButton.setDisable(false);
                             break;
                     }
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(() -> {
+                        addButton.setText("Failed, try again");
+                        addButton.setDisable(false);
+                    });
+
+                    return null;
                 });
-            } catch (IOException | ClassNotFoundException ex) {
-                Platform.runLater(() -> {
-                    addButton.setText("Failed, try again");
-                    addButton.setDisable(false);
-                });
-                ex.printStackTrace();
-            }
-        }).start();
     }
 
     private void showInWishlist() {

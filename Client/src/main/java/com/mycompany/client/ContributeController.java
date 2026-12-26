@@ -24,34 +24,53 @@ import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.User;
 import sharedClasses.WishlistItem;
+import java.util.function.BiConsumer;
 
 public class ContributeController {
 
-    @FXML private VBox root;
-    @FXML private Button backButton;
-    @FXML private Label subtitleLabel;
-    @FXML private ImageView giftImage;
-    @FXML private Label categoryLabel;
-    @FXML private Label nameLabel;
-    @FXML private Label fundingLabel;
-    @FXML private Label percentLabel;
-    @FXML private ProgressBar progressBar;
-    @FXML private Label remainingLabel;
-    @FXML private Label limitLabel;
-    @FXML private TextField amountField;
-    @FXML private Label errorLabel;
-    @FXML private Button reviewButton;
-    @FXML private VBox contributorList;
+    @FXML
+    private VBox root;
+    @FXML
+    private Button backButton;
+    @FXML
+    private Label subtitleLabel;
+    @FXML
+    private ImageView giftImage;
+    @FXML
+    private Label categoryLabel;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label fundingLabel;
+    @FXML
+    private Label percentLabel;
+    @FXML
+    private ProgressBar progressBar;
+    @FXML
+    private Label remainingLabel;
+    @FXML
+    private Label limitLabel;
+    @FXML
+    private TextField amountField;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Button reviewButton;
+    @FXML
+    private VBox contributorList;
 
     private final DecimalFormat money = new DecimalFormat("$#,##0.##");
     private BigDecimal allowance = BigDecimal.ZERO;
     private int itemId;
     private String giftName = "";
     private String friendName;
+    private BiConsumer<Integer, Product> onOpenChat;
+    private Product giftProduct;
 
-    public void show(User friend, int itemId, Runnable onBack) {
+    public void show(User friend, int itemId, Runnable onBack, BiConsumer<Integer, Product> onOpenChat) {
         this.itemId = itemId;
         this.friendName = friend.getUsername();
+        this.onOpenChat = onOpenChat;
         backButton.setOnAction(e -> onBack.run());
         subtitleLabel.setText("Give a little toward " + friendName + "'s wish.");
 
@@ -65,15 +84,14 @@ public class ContributeController {
         root.setDisable(true);
         reviewButton.setDisable(true);
         ClientConnection connection = ClientSession.getConnection();
-        new Thread(() -> {
-            try {
-                Response response = connection.sendRequest(
-                        new Request("GetFriendGift", itemId));
-                Platform.runLater(() -> display(response, feedback));
-            } catch (IOException | ClassNotFoundException ex) {
-                connectionError(ex);
-            }
-        }).start();
+        connection.sendRequest("GetFriendGift", itemId)
+                .thenAccept(response -> Platform.runLater(()
+                        -> display(response, feedback)
+                ))
+                .exceptionally(ex -> {
+                    connectionError((Exception) ex);
+                    return null;
+                });
     }
 
     @SuppressWarnings("unchecked")
@@ -89,6 +107,7 @@ public class ContributeController {
         HashMap<String, Object> data = (HashMap<String, Object>) response.getData();
         WishlistItem item = (WishlistItem) data.get("item");
         Product product = item.getProduct();
+        giftProduct = product;
         BigDecimal price = BigDecimal.valueOf(product.getPrice());
         BigDecimal collected = BigDecimal.valueOf(item.getTargetPrice());
         BigDecimal remaining = price.subtract(collected).max(BigDecimal.ZERO);
@@ -151,7 +170,9 @@ public class ContributeController {
         }
     }
 
-    /** The typed amount, or null when it is not a valid contribution. */
+    /**
+     * The typed amount, or null when it is not a valid contribution.
+     */
     private BigDecimal amount() {
         String text = amountField.getText().trim();
         if (!text.matches("\\d{1,9}(\\.\\d{1,2})?")) {
@@ -191,21 +212,43 @@ public class ContributeController {
         data.put("itemId", itemId);
         data.put("amount", value);
         ClientConnection connection = ClientSession.getConnection();
-        new Thread(() -> {
-            try {
-                Response response = connection.sendRequest(new Request("Contribute", data));
-                Platform.runLater(() -> load(feedback(response.getStatus())));
-            } catch (IOException | ClassNotFoundException ex) {
-                connectionError(ex);
-            }
-        }).start();
+        connection.sendRequest("Contribute", data)
+                .thenAccept(response -> Platform.runLater(() -> {
+
+                    if ("SUCCESS".equals(response.getStatus())) {
+
+                        if (response.getData() instanceof Integer) {
+
+                            int chatId = (Integer) response.getData();
+
+                            onOpenChat.accept(chatId, giftProduct);
+
+                        } else {
+                            root.setDisable(false);
+                            errorLabel.setText(
+                                    "Contribution succeeded, but the chat ID was not returned."
+                            );
+                        }
+
+                    } else {
+                        load(feedback(response.getStatus()));
+                    }
+
+                }))
+                .exceptionally(ex -> {
+                    connectionError((Exception) ex);
+                    return null;
+                });
     }
 
     private String feedback(String status) {
         switch (status) {
-            case "SUCCESS": return "Thank you! Your contribution was added.";
-            case "AMOUNT_TOO_HIGH": return "The amount is now over what you can give. Choose a smaller one.";
-            default: return "Could not add your contribution.";
+            case "SUCCESS":
+                return "Thank you! Your contribution was added.";
+            case "AMOUNT_TOO_HIGH":
+                return "The amount is now over what you can give. Choose a smaller one.";
+            default:
+                return "Could not add your contribution.";
         }
     }
 

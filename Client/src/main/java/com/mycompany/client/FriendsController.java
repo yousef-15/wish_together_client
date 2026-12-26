@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ResourceBundle;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -34,19 +35,32 @@ import sharedClasses.User;
 
 public class FriendsController implements Initializable {
 
-    @FXML private VBox root;
-    @FXML private TabPane friendTabs;
-    @FXML private Tab myFriendsTab;
-    @FXML private Tab requestsTab;
-    @FXML private Tab findPeopleTab;
-    @FXML private TextField friendSearchField;
-    @FXML private TextField peopleSearchField;
-    @FXML private VBox friendsList;
-    @FXML private VBox receivedList;
-    @FXML private VBox sentList;
-    @FXML private VBox peopleList;
-    @FXML private Label peopleCountLabel;
-    @FXML private Label messageLabel;
+    @FXML
+    private VBox root;
+    @FXML
+    private TabPane friendTabs;
+    @FXML
+    private Tab myFriendsTab;
+    @FXML
+    private Tab requestsTab;
+    @FXML
+    private Tab findPeopleTab;
+    @FXML
+    private TextField friendSearchField;
+    @FXML
+    private TextField peopleSearchField;
+    @FXML
+    private VBox friendsList;
+    @FXML
+    private VBox receivedList;
+    @FXML
+    private VBox sentList;
+    @FXML
+    private VBox peopleList;
+    @FXML
+    private Label peopleCountLabel;
+    @FXML
+    private Label messageLabel;
 
     private ClientConnection connection;
     private FriendClient client;
@@ -124,21 +138,56 @@ public class FriendsController implements Initializable {
 
         root.setDisable(true);
         message("Loading...");
-        new Thread(() -> {
+        if (tab == requestsTab) {
+
             try {
-                if (tab == requestsTab) {
-                    Response received = client.getReceivedRequests();
-                    Response sent = client.getSentRequests();
-                    Platform.runLater(() -> display(tab, received, sent, feedback));
-                } else {
-                    Response result = tab == myFriendsTab
-                            ? client.getFriends() : client.searchUsers(username);
-                    Platform.runLater(() -> display(tab, result, null, feedback));
-                }
-            } catch (IOException | ClassNotFoundException ex) {
-                connectionError(ex);
+                client.getReceivedRequests()
+                        .thenCombine(
+                                client.getSentRequests(),
+                                (received, sent) -> new Response[]{received, sent}
+                        )
+                        .thenAccept(responses -> Platform.runLater(()
+                                -> display(tab, responses[0], responses[1], feedback)
+                        ))
+                        .exceptionally(ex -> {
+                            connectionError((Exception) ex);
+                            return null;
+                        });
+            } catch (IOException ex) {
+                System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            } catch (ClassNotFoundException ex) {
+                System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
-        }).start();
+
+        } else {
+
+            CompletableFuture<Response> future = null;
+
+            if (tab == myFriendsTab) {
+                try {
+                    future = client.getFriends();
+                } catch (IOException ex) {
+                    System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                } catch (ClassNotFoundException ex) {
+                    System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
+            } else {
+                try {
+                    future = client.searchUsers(username);
+                } catch (IOException ex) {
+                    System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                } catch (ClassNotFoundException ex) {
+                    System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
+            }
+
+            future.thenAccept(result -> Platform.runLater(()
+                    -> display(tab, result, null, feedback)
+            )).exceptionally(ex -> {
+                connectionError((Exception) ex);
+                return null;
+            });
+        }
     }
 
     private void display(Tab tab, Response result, Response sent, String feedback) {
@@ -329,46 +378,74 @@ public class FriendsController implements Initializable {
     }
 
     private void change(String action, int id) {
-        if (connection != ClientSession.getConnection() || !ClientSession.isLoggedIn()) {
-            message("Please sign in again.");
-            return;
-        }
-        root.setDisable(true);
-        message("Saving...");
-        new Thread(() -> {
-            try {
-                Response result;
-                switch (action) {
-                    case "send": result = client.sendFriendRequest(id); break;
-                    case "accept": result = client.acceptFriendRequest(id); break;
-                    case "decline": result = client.declineFriendRequest(id); break;
-                    case "cancel": result = client.cancelFriendRequest(id); break;
-                    case "remove": result = client.removeFriend(id); break;
-                    default: return;
-                }
-                Platform.runLater(() -> {
-                    root.setDisable(false);
-                    load(feedback(result.getStatus()));
-                });
-            } catch (IOException | ClassNotFoundException ex) {
-                connectionError(ex);
+        try {
+            if (connection != ClientSession.getConnection() || !ClientSession.isLoggedIn()) {
+                message("Please sign in again.");
+                return;
             }
-        }).start();
+            root.setDisable(true);
+            message("Saving...");
+            CompletableFuture<Response> future;
+
+            switch (action) {
+                case "send":
+                    future = client.sendFriendRequest(id);
+                    break;
+                case "accept":
+                    future = client.acceptFriendRequest(id);
+                    break;
+                case "decline":
+                    future = client.declineFriendRequest(id);
+                    break;
+                case "cancel":
+                    future = client.cancelFriendRequest(id);
+                    break;
+                case "remove":
+                    future = client.removeFriend(id);
+                    break;
+                default:
+                    root.setDisable(false);
+                    return;
+            }
+
+            future.thenAccept(result -> Platform.runLater(() -> {
+                root.setDisable(false);
+                load(feedback(result.getStatus()));
+            })).exceptionally(ex -> {
+                connectionError((Exception) ex);
+                return null;
+            });
+        } catch (IOException ex) {
+            System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(FriendsController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 
     private String feedback(String status) {
         switch (status) {
-            case "FRIEND_REQUEST_SENT": return "Friend request sent.";
-            case "FRIEND_REQUEST_ACCEPTED": return "Friend request accepted.";
-            case "FRIEND_REQUEST_DECLINED": return "Friend request declined.";
-            case "FRIEND_REQUEST_CANCELLED": return "Friend request cancelled.";
-            case "FRIEND_REMOVED": return "Friend removed.";
-            case "INCOMING_FRIEND_REQUEST": return "Check your received requests.";
-            case "FRIEND_REQUEST_PENDING": return "Request already sent.";
-            case "ALREADY_FRIENDS": return "You are already friends.";
-            case "REQUEST_UNAVAILABLE": return "This request is no longer pending.";
-            case "NOT_FRIENDS": return "This friendship has already ended.";
-            default: return "Could not complete this action. Check the updated list.";
+            case "FRIEND_REQUEST_SENT":
+                return "Friend request sent.";
+            case "FRIEND_REQUEST_ACCEPTED":
+                return "Friend request accepted.";
+            case "FRIEND_REQUEST_DECLINED":
+                return "Friend request declined.";
+            case "FRIEND_REQUEST_CANCELLED":
+                return "Friend request cancelled.";
+            case "FRIEND_REMOVED":
+                return "Friend removed.";
+            case "INCOMING_FRIEND_REQUEST":
+                return "Check your received requests.";
+            case "FRIEND_REQUEST_PENDING":
+                return "Request already sent.";
+            case "ALREADY_FRIENDS":
+                return "You are already friends.";
+            case "REQUEST_UNAVAILABLE":
+                return "This request is no longer pending.";
+            case "NOT_FRIENDS":
+                return "This friendship has already ended.";
+            default:
+                return "Could not complete this action. Check the updated list.";
         }
     }
 

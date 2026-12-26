@@ -21,12 +21,18 @@ import sharedClasses.WishlistItem;
 
 public class FriendWishlistController {
 
-    @FXML private Button backButton;
-    @FXML private ImageView friendAvatar;
-    @FXML private Label friendNameLabel;
-    @FXML private Label friendStatusLabel;
-    @FXML private Button messageButton;
-    @FXML private FlowPane wishlistPane;
+    @FXML
+    private Button backButton;
+    @FXML
+    private ImageView friendAvatar;
+    @FXML
+    private Label friendNameLabel;
+    @FXML
+    private Label friendStatusLabel;
+    @FXML
+    private Button messageButton;
+    @FXML
+    private FlowPane wishlistPane;
 
     public void show(User friend, Runnable onBack, Runnable onMessage,
             Consumer<WishlistItem> onContribute) {
@@ -37,17 +43,19 @@ public class FriendWishlistController {
         Avatar.show(friendAvatar, null, friend.getUsername());
 
         ClientConnection connection = ClientSession.getConnection();
-        new Thread(() -> {
-            try {
-                Response response = connection.sendRequest(
-                        new Request("GetFriendWishlist", friend.getUserId()));
-                Platform.runLater(() -> display(friend, response, onContribute));
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-                Platform.runLater(() ->
-                        friendStatusLabel.setText("Could not connect to the server."));
-            }
-        }).start();
+        connection.sendRequest("GetFriendWishlist", friend.getUserId())
+                .thenAccept(response -> Platform.runLater(()
+                        -> display(friend, response, onContribute)
+                ))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(()
+                            -> friendStatusLabel.setText("Could not connect to the server.")
+                    );
+
+                    return null;
+                });
     }
 
     @SuppressWarnings("unchecked")

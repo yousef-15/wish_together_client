@@ -15,8 +15,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
-import sharedClasses.Request;
-import sharedClasses.Response;
 import sharedClasses.WishlistItem;
 
 public class MyWishlistController implements Initializable {
@@ -50,29 +48,27 @@ public class MyWishlistController implements Initializable {
 
     private void loadWishlist() {
         showMessage("Loading...");
+
         ClientConnection connection = ClientSession.getConnection();
 
-        new Thread(() -> {
-            try {
-                Response response;
+        connection.sendRequest("GetWishlist", null)
+                .thenAccept(response -> Platform.runLater(() -> {
 
-                synchronized (connection) {
-                    response = connection.sendRequest(new Request("GetWishlist", null));
-                }
-
-                Platform.runLater(() -> {
                     if ("SUCCESS".equals(response.getStatus())) {
                         showItems((Vector<WishlistItem>) response.getData());
                     } else {
                         showMessage("Could not load your wishlist.");
                     }
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(()
+                            -> showMessage("Could not connect to the server.")
+                    );
+
+                    return null;
                 });
-            } catch (IOException | ClassNotFoundException ex) {
-                Platform.runLater(() ->
-                        showMessage("Could not connect to the server."));
-                ex.printStackTrace();
-            }
-        }).start();
     }
 
     private void showItems(Vector<WishlistItem> items) {

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.client;
 
 import Navigate.NavigateHelper;
@@ -15,7 +11,6 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.scene.image.Image;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -25,19 +20,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
+import sharedClasses.Product;
 import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.User;
 import sharedClasses.UserProfile;
 
-/**
- * FXML Controller class
- *
- * @author Shahd
- */
 public class MainLayoutController implements Initializable {
 
     @FXML
@@ -144,6 +136,45 @@ public class MainLayoutController implements Initializable {
 
             accountMenu.setText(currentUser.getUsername());
 
+            String imagePath = currentUser.getProfilePicture();
+            
+            // Stays null if the saved path is empty or wrong
+            Image image = null;
+            if (imagePath != null && !imagePath.isBlank()) {
+                try {
+                    java.io.File file = new java.io.File(imagePath);
+                    image = new Image(file.exists()
+                            ? file.toURI().toString() : imagePath, true);
+                } catch (IllegalArgumentException ex) {
+                    System.out.println("Invalid picture path: " + imagePath);
+                }
+            }
+
+            if (image == null) {
+
+                setAvatarInitials(currentUser.getUsername());
+
+                headerAvatar.setVisible(false);
+                avatarInitials.setVisible(true);
+
+            } else {
+
+                image.errorProperty().addListener((obs, oldValue, newValue) -> {
+                    if (newValue) {
+                        System.out.println("Failed to load profile picture");
+
+                        setAvatarInitials(currentUser.getUsername());
+                        headerAvatar.setVisible(false);
+                        avatarInitials.setVisible(true);
+                    }
+                });
+
+                headerAvatar.setImage(image);
+                headerAvatar.setVisible(true);
+                avatarInitials.setVisible(false);
+            }
+            
+
             // Show initials when there is no profile picture
             setAvatarInitials(currentUser.getUsername());
             loadHeaderPicture();
@@ -194,6 +225,7 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     private void onFriend(ActionEvent event) {
+        loadPage("Friends", "/com/mycompany/client/fxml/Friends.fxml", friendsButton);
         openFriends();
     }
 
@@ -235,7 +267,7 @@ public class MainLayoutController implements Initializable {
                 friendsButton
         );
         if (page != null) {
-            page.show(friend, itemId, () -> openFriendWishlist(friend));
+            page.show(friend, itemId, () -> openFriendWishlist(friend), (chatId, product) -> openGiftChat(chatId, product));
         }
     }
 
@@ -300,21 +332,24 @@ public class MainLayoutController implements Initializable {
         if (!ClientSession.isLoggedIn()) {
             return;
         }
-        new Thread(() -> {
-            try {
-                Response response = ClientSession.getConnection()
-                        .sendRequest(new Request("GetUnreadFriendCount", null));
-                if ("UNREAD_FRIEND_COUNT".equals(response.getStatus())) {
-                    int count = (Integer) response.getData();
-                    Platform.runLater(() -> {
-                        notificationBadge.setText(String.valueOf(count));
-                        notificationBadge.setVisible(count > 0);
-                    });
-                }
-            } catch (IOException | ClassNotFoundException | NullPointerException ex) {
-                ex.printStackTrace(); // NullPointerException: logged out meanwhile
-            }
-        }).start();
+
+        ClientSession.getConnection()
+                .sendRequest("GetUnreadFriendCount", null)
+                .thenAccept(response -> {
+                    if ("UNREAD_FRIEND_COUNT".equals(response.getStatus())) {
+
+                        int count = (Integer) response.getData();
+
+                        Platform.runLater(() -> {
+                            notificationBadge.setText(String.valueOf(count));
+                            notificationBadge.setVisible(count > 0);
+                        });
+                    }
+                })
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+                    return null;
+                });
     }
 
     @FXML
@@ -356,20 +391,23 @@ public class MainLayoutController implements Initializable {
     }
 
     private void loadHeaderPicture() {
-        new Thread(() -> {
-            try {
-                Response response = ClientSession.getConnection()
-                        .sendRequest(new Request("GetProfile", null));
-                if ("PROFILE_SUCCESS".equals(response.getStatus())) {
-                    byte[] data = ((UserProfile) response.getData()).getPicture();
-                    if (data != null) {
-                        Platform.runLater(() -> showHeaderPicture(data));
+        ClientSession.getConnection()
+                .sendRequest("GetProfile", null)
+                .thenAccept(response -> {
+
+                    if ("PROFILE_SUCCESS".equals(response.getStatus())) {
+
+                        byte[] data = ((UserProfile) response.getData()).getPicture();
+
+                        if (data != null) {
+                            Platform.runLater(() -> showHeaderPicture(data));
+                        }
                     }
-                }
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-            }
-        }).start();
+                })
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+                    return null;
+                });
     }
 
     private void openProfile() {
@@ -402,6 +440,19 @@ public class MainLayoutController implements Initializable {
             toastLabel.setText("Could not load " + pageName);
             toastLabel.setVisible(true);
             return null;
+        }
+    }
+
+    private void openGiftChat(int chatId, Product product) {
+
+        MessagesController page = loadPage(
+                "Messages",
+                "/com/mycompany/client/fxml/Messages.fxml",
+                messagesButton
+        );
+
+        if (page != null) {
+            page.openGiftChat(chatId, product);
         }
     }
 

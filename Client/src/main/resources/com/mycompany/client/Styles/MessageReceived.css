@@ -16,3 +16,16 @@
     -fx-background-radius:16;
     -fx-padding:10 14;
 }
+
+.avatar-initials {
+    -fx-background-color: #345675;
+    -fx-background-radius: 50%;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+}
