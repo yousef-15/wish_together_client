@@ -46,7 +46,7 @@ public class CatalogCardController implements Initializable {
         nameLabel.setText(product.getName());
         categoryLabel.setText(product.getCategoryName());
         priceLabel.setText(new DecimalFormat("$#,##0.##").format(product.getPrice()));
-        ImageFill.load(productImage, product.getImagePath(), 298, 128);
+        ImageFill.load(productImage, product.getImageData(), 298, 128);
     }
 
     private void addToWishlist() {

@@ -4,12 +4,13 @@ import java.io.Serializable;
 
 public class Product implements Serializable {
 
-    private final int id;           
-    private final String name, description, imagePath;
+    private static final long serialVersionUID = 2L;
+
+    private final int id;    private final String name, description, imagePath;
     private final double price;
     private final int categoryId;
-    private final String categoryName;    
-
+    private byte[] imageData;
+    private final String categoryName;
     public Product(int id, String name, String description, double price,
                    String imagePath, int categoryId, String categoryName) {
         this.id = id;
@@ -21,6 +22,8 @@ public class Product implements Serializable {
         this.categoryName = categoryName;
     }
 
+    public byte[] getImageData() { return imageData; }
+    public void setImageData(byte[] imageData) { this.imageData = imageData; }
     public int getId() { return id; }
     public String getName() { return name; }
     public String getDescription() { return description; }

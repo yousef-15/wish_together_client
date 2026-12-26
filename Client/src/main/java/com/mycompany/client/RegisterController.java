@@ -82,7 +82,7 @@ public class RegisterController implements Initializable {
         new Thread(() -> {
 
             try (ClientConnection connection =
-                    new ClientConnection("localhost", 5005)) {
+                    new ClientConnection("10.145.0.236", 5005)) {
 
                 connection.connect();
 

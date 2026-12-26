@@ -60,7 +60,7 @@ public class SignInController implements Initializable {
         new Thread(() -> {
 
             ClientConnection connection =
-                    new ClientConnection("localhost", 5005);
+                    new ClientConnection("10.145.0.236", 5005);
 
             try {
 
@@ -78,7 +78,7 @@ public class SignInController implements Initializable {
 
                     User loggedInUser = (User) response.getData();
 
-                    // Save the user and connection
+                     
                     ClientSession.startSession(loggedInUser, connection);
 
                     Platform.runLater(() -> {

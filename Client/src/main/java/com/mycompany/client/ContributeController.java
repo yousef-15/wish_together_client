@@ -125,7 +125,7 @@ public class ContributeController {
 
         // Loaded last, so a bad image path cannot hide the price or contributors
         try {
-            ImageFill.load(giftImage, product.getImagePath(), 426, 250);
+            ImageFill.load(giftImage, product.getImageData(), 426, 250);
         } catch (RuntimeException ex) {
             ex.printStackTrace();
         }
