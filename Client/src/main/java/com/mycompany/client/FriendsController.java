@@ -210,6 +210,7 @@ public class FriendsController implements Initializable {
                 for (Object item : (ArrayList<?>) result.getData()) {
                     friends.add((User) item);
                 }
+                friends.sort((first, second) -> first.getUsername().compareToIgnoreCase(second.getUsername()));
                 showFriends();
             } else if (tab == findPeopleTab && "SEARCH_USERS_SUCCESS".equals(result.getStatus())) {
                 for (Object item : (ArrayList<?>) result.getData()) {
@@ -229,11 +230,38 @@ public class FriendsController implements Initializable {
     private void showFriends() {
         friendsList.getChildren().clear();
         String text = friendSearchField.getText().trim().toLowerCase();
-        try {
-            for (User user : friends) {
-                if (user.getUsername().toLowerCase().contains(text)) {
-                    addUser(friendsList, user, true);
+        ArrayList<User> matches = new ArrayList<>();
+        ArrayList<User> startsWith = new ArrayList<>();
+        ArrayList<User> contains = new ArrayList<>();
+        ArrayList<User> partial = new ArrayList<>();
+
+        for (User user : friends) {
+            String name = user.getUsername().toLowerCase();
+            if (name.equals(text)) {
+                matches.add(user);
+            } else if (name.startsWith(text)) {
+                startsWith.add(user);
+            } else if (name.contains(text)) {
+                contains.add(user);
+            } else if (text.length() >= 3) {
+                int index = 0;
+                for (int i = 0; i < name.length() && index < text.length(); i++) {
+                    if (name.charAt(i) == text.charAt(index)) {
+                        index++;
+                    }
                 }
+                if (index == text.length()) {
+                    partial.add(user);
+                }
+            }
+        }
+
+        matches.addAll(startsWith);
+        matches.addAll(contains);
+        matches.addAll(partial);
+        try {
+            for (User user : matches) {
+                addUser(friendsList, user, true);
             }
             if (friendsList.getChildren().isEmpty()) {
                 friendsList.getChildren().add(new Label(

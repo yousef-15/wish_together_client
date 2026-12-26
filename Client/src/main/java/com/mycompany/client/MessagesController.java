@@ -3,6 +3,7 @@ package com.mycompany.client;
 import ClientClasses.ClientConnection;
 import Interface.MessageListener;
 import Session.ClientSession;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -356,7 +357,12 @@ public class MessagesController implements Initializable, MessageListener {
                                     = conversation.getProfilePicture();
 
                             if (imageUrl != null && !imageUrl.isBlank()) {
-                                avatar = new Image(imageUrl, true);
+
+                                File imageFile = new File(imageUrl);
+
+                                if (imageFile.exists()) {
+                                    avatar = new Image(imageFile.toURI().toString(), true);
+                                }
                             }
 
                             // Remember the avatar and online status.
