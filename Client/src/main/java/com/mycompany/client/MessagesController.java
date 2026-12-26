@@ -352,19 +352,7 @@ public class MessagesController implements Initializable, MessageListener {
                             ConversationInfo conversation
                                     = (ConversationInfo) item;
 
-                            Image avatar = null;
-
-                            String imageUrl
-                                    = conversation.getProfilePicture();
-
-                            if (imageUrl != null && !imageUrl.isBlank()) {
-
-                                File imageFile = new File(imageUrl);
-
-                                if (imageFile.exists()) {
-                                    avatar = new Image(imageFile.toURI().toString(), true);
-                                }
-                            }
+                            Image avatar = loadImage(conversation.getProfilePicture());
 
                             // Remember the avatar and online status.
                             chatAvatars.put(
@@ -453,11 +441,7 @@ public class MessagesController implements Initializable, MessageListener {
     }
 
     public void openGiftChat(int chatId, Product product) {
-        Image productImage = null;
-        String imagePath = product.getImagePath();
-        if (imagePath != null && !imagePath.isBlank()) {
-            productImage = new Image(imagePath, true);
-        }
+        Image productImage = loadImage(product.getImagePath());
 
         chatAvatars.put(chatId, productImage);
         chatOnlineStatus.put(chatId, false);
@@ -502,11 +486,7 @@ public class MessagesController implements Initializable, MessageListener {
                             int chatId = (Integer) chat.get("chatId");
                             String productName = (String) chat.get("productName");
                             String imagePath = (String) chat.get("imagePath");
-                            Image productImage = null;
-
-                            if (imagePath != null && !imagePath.isBlank()) {
-                                productImage = new Image(imagePath, true);
-                            }
+                            Image productImage = loadImage(imagePath);
 
                             chatAvatars.put(chatId, productImage);
 
@@ -546,8 +526,8 @@ public class MessagesController implements Initializable, MessageListener {
                             HashMap<?, ?> participant = (HashMap<?, ?>) item;
 
                             int userId = (Integer) participant.get("userId");
-                            String imagePath = (String) participant.get("profilePicture");
                             String username = (String) participant.get("username");
+
                             userNames.put(userId, username);
 
                             Object pictureData = participant.get("profilePicture");
@@ -577,5 +557,64 @@ public class MessagesController implements Initializable, MessageListener {
             ex.printStackTrace();
             return null;
         });
+    }
+
+    private Image loadImage(Object imageData) {
+
+        if (imageData == null) {
+            return null;
+        }
+
+        try {
+            // Image received as bytes from the server
+            if (imageData instanceof byte[]) {
+
+                byte[] imageBytes = (byte[]) imageData;
+
+                if (imageBytes.length == 0) {
+                    return null;
+                }
+
+                Image image = new Image(
+                        new ByteArrayInputStream(imageBytes)
+                );
+
+                return image.isError() ? null : image;
+            }
+
+            // Image received as a String (URL or local file path)
+            if (imageData instanceof String) {
+
+                String imagePath = (String) imageData;
+
+                if (imagePath.isBlank()) {
+                    return null;
+                }
+
+                File imageFile = new File(imagePath);
+
+                if (imageFile.exists()) {
+                    Image image = new Image(
+                            imageFile.toURI().toString(),
+                            true
+                    );
+
+                    return image;
+                }
+
+                // Only works if this is a valid, accessible URL
+                if (imagePath.startsWith("http://")
+                        || imagePath.startsWith("https://")
+                        || imagePath.startsWith("file:/")) {
+
+                    return new Image(imagePath, true);
+                }
+            }
+
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Invalid image path or image data: " + ex.getMessage());
+        }
+
+        return null;
     }
 }
