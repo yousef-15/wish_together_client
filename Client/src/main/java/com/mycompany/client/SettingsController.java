@@ -16,7 +16,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.stage.FileChooser;
-import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.UserProfile;
 
@@ -45,9 +44,11 @@ public class SettingsController implements Initializable {
         String name = ClientSession.getCurrentUser().getUsername();
         initialsLabel.setText(name.substring(0, Math.min(2, name.length())).toUpperCase());
 
-        send(new Request("GetProfile", null), response -> {
+        send("GetProfile", null, response -> {
             if ("PROFILE_SUCCESS".equals(response.getStatus()) && chosen == null) {
+
                 byte[] current = ((UserProfile) response.getData()).getPicture();
+
                 if (current != null) {
                     show(current);
                 }
@@ -92,14 +93,18 @@ public class SettingsController implements Initializable {
         chooseButton.setDisable(true);
         statusLabel.setText("Saving...");
 
-        send(new Request("UploadPicture", data), response -> {
+        send("UploadPicture", data, response -> {
+
             chooseButton.setDisable(false);
+
             if (!"PICTURE_SAVED".equals(response.getStatus())) {
                 saveButton.setDisable(false);
                 statusLabel.setText("Could not save the picture.");
                 return;
             }
+
             statusLabel.setText("Picture saved.");
+
             if (onPictureChanged != null) {
                 onPictureChanged.accept(data);
             }
@@ -110,17 +115,23 @@ public class SettingsController implements Initializable {
         preview.getChildren().setAll(ProfileController.circle(data, 100));
     }
 
-    private void send(Request request, Consumer<Response> onReply) {
-        new Thread(() -> {
-            Response reply;
-            try {
-                reply = ClientSession.getConnection().sendRequest(request);
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-                reply = new Response("CONNECTION_FAILED", null);
-            }
-            Response result = reply;
-            Platform.runLater(() -> onReply.accept(result));
-        }).start();
+    private void send(String type, Object data, Consumer<Response> onReply) {
+
+        ClientSession.getConnection()
+                .sendRequest(type, data)
+                .thenAccept(response
+                        -> Platform.runLater(() -> onReply.accept(response))
+                )
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(() -> {
+                        statusLabel.setText("Could not connect to the server.");
+                        chooseButton.setDisable(false);
+                        saveButton.setDisable(false);
+                    });
+
+                    return null;
+                });
     }
 }

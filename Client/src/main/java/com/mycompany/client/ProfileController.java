@@ -22,9 +22,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.scene.layout.VBox;
 import sharedClasses.Contribution;
-import sharedClasses.Request;
-import sharedClasses.Response;
 import sharedClasses.UserProfile;
+import sharedClasses.Response;
+
 
 /**
  * FXML Controller class
@@ -70,28 +70,33 @@ public class ProfileController implements Initializable {
             return;
         }
 
-        // Network calls must not run on the JavaFX thread
-        new Thread(() -> {
-            try {
-                Response response = ClientSession.getConnection()
-                        .sendRequest(new Request("GetProfile", null));
+        ClientSession.getConnection()
+                .sendRequest("GetProfile", null)
+                .thenAccept(response -> Platform.runLater(() -> {
 
-                Platform.runLater(() -> {
                     if ("PROFILE_SUCCESS".equals(response.getStatus())) {
                         showProfile((UserProfile) response.getData());
                     } else {
                         Object detail = response.getData();
-                        showError("Could not load your profile: " + response.getStatus());
-                        emailLabel.setWrapText(true);
-                        emailLabel.setText(detail == null ? "" : detail.toString());
-                    }
-                });
 
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-                Platform.runLater(() -> showError("Could not connect to the server."));
-            }
-        }).start();
+                        showError("Could not load your profile: "
+                                + response.getStatus());
+
+                        emailLabel.setWrapText(true);
+                        emailLabel.setText(
+                                detail == null ? "" : detail.toString()
+                        );
+                    }
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(()
+                            -> showError("Could not connect to the server.")
+                    );
+
+                    return null;
+                });
     }
 
     private void showProfile(UserProfile profile) {
@@ -150,18 +155,24 @@ public class ProfileController implements Initializable {
 
     @FXML
     private void browserButton(ActionEvent event) {
-        browseButton.setDisable(true);
-
-        new Thread(() -> {
-            try {
-                Response response = new FriendClient(ClientSession.getConnection())
-                        .getFriends();
-                Platform.runLater(() -> openFriendsOrFindPeople(response));
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-                Platform.runLater(this::showFriendsError);
-            }
-        }).start();
+        try {
+            browseButton.setDisable(true);
+            
+            new FriendClient(ClientSession.getConnection())
+                    .getFriends()
+                    .thenAccept(response -> Platform.runLater(()
+                            -> openFriendsOrFindPeople(response)
+                    ))
+                    .exceptionally(ex -> {
+                        ex.printStackTrace();
+                        Platform.runLater(this::showFriendsError);
+                        return null;
+                    });
+        } catch (IOException ex) {
+            System.getLogger(ProfileController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(ProfileController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 
     private void openFriendsOrFindPeople(Response response) {

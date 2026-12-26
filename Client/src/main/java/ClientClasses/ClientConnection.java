@@ -1,6 +1,6 @@
-
 package ClientClasses;
 
+import Interface.MessageListener;
 import sharedClasses.Request;
 import sharedClasses.Response;
 
@@ -8,6 +8,10 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import sharedClasses.ChatMessages;
 
 public class ClientConnection implements AutoCloseable {
 
@@ -17,6 +21,13 @@ public class ClientConnection implements AutoCloseable {
 
     private final String host;
     private final int port;
+
+    private final AtomicLong requestCounter = new AtomicLong(0);
+
+    private final ConcurrentHashMap<Long, CompletableFuture<Response>> pendingRequests = new ConcurrentHashMap<>();
+
+    private volatile MessageListener messageListener;
+    private volatile boolean running = false;
 
     public ClientConnection(String host, int port) {
         this.host = host;
@@ -32,28 +43,105 @@ public class ClientConnection implements AutoCloseable {
         out.flush();
 
         in = new ObjectInputStream(socket.getInputStream());
+        running = true;
+
+        Thread listenerThread = new Thread(this::listen);
+        listenerThread.setName("ServerListener");
+        listenerThread.setDaemon(true);
+        listenerThread.start();
     }
 
     // Send a request and receive its response
-    public synchronized Response sendRequest(Request request)
-            throws IOException, ClassNotFoundException {
+    public CompletableFuture<Response> sendRequest(
+            String type, Object data) {
 
-        System.out.println("Sending request: " + request.getType());
+        long requestId = requestCounter.incrementAndGet();
 
-        out.writeObject(request);
-        out.flush();
+        Request request = new Request(requestId, type, data);
 
-        System.out.println("Waiting for response...");
+        CompletableFuture<Response> future = new CompletableFuture<>();
 
-        Object received = in.readObject();
+        pendingRequests.put(requestId, future);
 
-        System.out.println("Response received!");
+        System.out.println("========== CLIENT REQUEST ==========");
+        System.out.println("Sending: " + type);
+        System.out.println("Request ID: " + requestId);
 
-        if (!(received instanceof Response)) {
-            throw new IOException("Invalid response from server");
+        try {
+
+            synchronized (out) {
+                out.writeObject(request);
+                out.flush();
+                out.reset();
+            }
+            System.out.println("Request sent successfully!");
+
+        } catch (IOException ex) {
+
+            pendingRequests.remove(requestId);
+            future.completeExceptionally(ex);
         }
 
-        return (Response) received;
+        return future;
+    }
+
+    private void listen() {
+
+        try {
+
+            while (running) {
+
+                Object received = in.readObject();
+
+                if (received instanceof Response) {
+
+                    Response response = (Response) received;
+
+                    System.out.println("========== SERVER RESPONSE ==========");
+                    System.out.println("Status: " + response.getStatus());
+                    System.out.println("Response ID: " + response.getRequestId());
+
+                    CompletableFuture<Response> future
+                            = pendingRequests.remove(response.getRequestId());
+
+                    if (future != null) {
+                        future.complete(response);
+                        System.out.println("Future completed!");
+                    } else {
+                        System.out.println("No matching request found!");
+                    }
+
+                } else if (received instanceof ChatMessages) {
+
+                    ChatMessages message = (ChatMessages) received;
+
+                    MessageListener listener = messageListener;
+
+                    if (listener != null) {
+                        listener.onMessageReceived(message);
+                    }
+
+                }
+            }
+
+        } catch (IOException | ClassNotFoundException ex) {
+
+            running = false;
+
+            for (CompletableFuture<Response> future
+                    : pendingRequests.values()) {
+
+                future.completeExceptionally(ex);
+            }
+
+            pendingRequests.clear();
+
+            System.out.println("Server connection lost.");
+        }
+    }
+
+    public void setMessageListener(MessageListener listener) {
+        this.messageListener = listener;
     }
 
     // Check connection status

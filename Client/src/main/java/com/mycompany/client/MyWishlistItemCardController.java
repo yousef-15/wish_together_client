@@ -2,7 +2,6 @@ package com.mycompany.client;
 
 import ClientClasses.ClientConnection;
 import Session.ClientSession;
-import java.io.IOException;
 import java.text.DecimalFormat;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -13,8 +12,6 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import sharedClasses.Product;
-import sharedClasses.Request;
-import sharedClasses.Response;
 import sharedClasses.WishlistItem;
 
 public class MyWishlistItemCardController {
@@ -85,31 +82,27 @@ public class MyWishlistItemCardController {
 
     private void remove(int itemId, Runnable onRemoved) {
         removeButton.setDisable(true);
+
         ClientConnection connection = ClientSession.getConnection();
 
-        new Thread(() -> {
-            try {
-                Request request = new Request("RemoveFromWishlist", itemId);
-                Response response;
-
-                synchronized (connection) {
-                    response = connection.sendRequest(request);
-                }
-
-                Platform.runLater(() -> {
+        connection.sendRequest("RemoveFromWishlist", itemId)
+                .thenAccept(response -> Platform.runLater(() -> {
                     if ("SUCCESS".equals(response.getStatus())) {
                         onRemoved.run();
                     } else {
                         removeButton.setText("Cannot remove");
+                        removeButton.setDisable(false);
                     }
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(() -> {
+                        removeButton.setText("Failed, try again");
+                        removeButton.setDisable(false);
+                    });
+
+                    return null;
                 });
-            } catch (IOException | ClassNotFoundException ex) {
-                Platform.runLater(() -> {
-                    removeButton.setText("Failed, try again");
-                    removeButton.setDisable(false);
-                });
-                ex.printStackTrace();
-            }
-        }).start();
     }
 }

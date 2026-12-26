@@ -211,3 +211,30 @@
 .nav {
     -fx-padding: 10px 12px;
 }
+
+.initials-avatar {
+    -fx-background-color: #315B83;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-background-radius: 50%;
+}
+
+.header-avatar-initials {
+    -fx-background-color: #345675;
+    -fx-background-radius: 50%;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-max-width: 42px;
+    -fx-max-height: 42px;
+}

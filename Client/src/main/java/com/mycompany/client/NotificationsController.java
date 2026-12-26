@@ -21,10 +21,14 @@ import sharedClasses.User;
 
 public class NotificationsController {
 
-    @FXML private VBox root;
-    @FXML private Label subtitleLabel;
-    @FXML private Button markAllButton;
-    @FXML private VBox activityList;
+    @FXML
+    private VBox root;
+    @FXML
+    private Label subtitleLabel;
+    @FXML
+    private Button markAllButton;
+    @FXML
+    private VBox activityList;
 
     private Consumer<Integer> onOwnGift;
     private BiConsumer<User, Integer> onContribution;
@@ -132,22 +136,23 @@ public class NotificationsController {
 
     private void send(String type, Object data, Consumer<Response> then) {
         ClientConnection connection = ClientSession.getConnection();
-        new Thread(() -> {
-            try {
-                Response response = connection.sendRequest(new Request(type, data));
-                Platform.runLater(() -> {
+
+        connection.sendRequest(type, data)
+                .thenAccept(response -> Platform.runLater(() -> {
+
                     // Ignore late replies if the user already left this page
-                    if (root.getScene() != null) {
-                        then.accept(response);
-                    }
+                    then.accept(response);
+
+                }))
+                .exceptionally(ex -> {
+                    ex.printStackTrace();
+
+                    Platform.runLater(() -> {
+                        root.setDisable(false);
+                        subtitleLabel.setText("Could not connect to the server.");
+                    });
+
+                    return null;
                 });
-            } catch (IOException | ClassNotFoundException ex) {
-                ex.printStackTrace();
-                Platform.runLater(() -> {
-                    root.setDisable(false);
-                    subtitleLabel.setText("Could not connect to the server.");
-                });
-            }
-        }).start();
     }
 }

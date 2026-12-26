@@ -8,6 +8,29 @@ import javafx.scene.shape.Rectangle;
 
 final class ImageFill {
 
+    static void load(ImageView view, String imagePath, double fitWidth, double fitHeight) {
+        Rectangle clip = new Rectangle(fitWidth, fitHeight + 20);
+        clip.setArcWidth(30);
+        clip.setArcHeight(30);
+        view.setClip(clip);
+
+        if (imagePath == null || imagePath.isBlank()) {
+            return;
+        }
+
+        String imageUrl;
+
+        if (imagePath.startsWith("http://")
+                || imagePath.startsWith("https://")
+                || imagePath.startsWith("file:")) {
+            imageUrl = imagePath;
+        } else {
+            imageUrl = new java.io.File(imagePath).toURI().toString();
+        }
+
+        fill(view, new Image(imageUrl), fitWidth, fitHeight);
+    }
+
     static void load(ImageView view, byte[] data, double fitWidth, double fitHeight) {
         Rectangle clip = new Rectangle(fitWidth, fitHeight + 20);
         clip.setArcWidth(30);
