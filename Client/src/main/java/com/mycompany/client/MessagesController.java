@@ -3,6 +3,7 @@ package com.mycompany.client;
 import ClientClasses.ClientConnection;
 import Interface.MessageListener;
 import Session.ClientSession;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -549,8 +550,22 @@ public class MessagesController implements Initializable, MessageListener {
                             String username = (String) participant.get("username");
                             userNames.put(userId, username);
 
-                            if (imagePath != null && !imagePath.isBlank()) {
-                                userAvatars.put(userId, new Image(imagePath, true));
+                            Object pictureData = participant.get("profilePicture");
+
+                            if (pictureData instanceof byte[]) {
+
+                                byte[] pictureBytes = (byte[]) pictureData;
+
+                                if (pictureBytes.length > 0) {
+
+                                    Image avatar = new Image(
+                                            new ByteArrayInputStream(pictureBytes)
+                                    );
+
+                                    if (!avatar.isError()) {
+                                        userAvatars.put(userId, avatar);
+                                    }
+                                }
                             }
                         }
 
