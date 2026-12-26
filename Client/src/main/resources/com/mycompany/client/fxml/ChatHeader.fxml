@@ -8,11 +8,21 @@
 
 <HBox spacing="8" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.ChatHeaderController">
     <!-- Set the image in code: contactAvatar.setImage(...) -->
-    <ImageView fitWidth="42" fitHeight="42" fx:id="contactAvatar">
-        <clip>
-            <Circle centerX="21.0" centerY="21.0" radius="21.0"/>
-        </clip>
-    </ImageView>
+    <StackPane prefWidth="42" prefHeight="42">
+
+        <Label fx:id="initialsLabel"
+               styleClass="header-avatar-initials"/>
+
+        <ImageView fx:id="contactAvatar"
+                   fitWidth="42"
+                   fitHeight="42"
+                   preserveRatio="false">
+            <clip>
+                <Circle centerX="21" centerY="21" radius="21"/>
+            </clip>
+        </ImageView>
+
+    </StackPane>
     <VBox spacing="2">
         <Label text="" styleClass="h3" fx:id="contactNameLabel"/>
         <Label text="" styleClass="muted" fx:id="contactStatusLabel"/>

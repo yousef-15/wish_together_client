@@ -5,6 +5,7 @@ import Interface.MessageListener;
 import Session.ClientSession;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +25,7 @@ import javafx.scene.layout.VBox;
 import sharedClasses.ChatMessages;
 import sharedClasses.Response;
 import sharedClasses.SendMessageRequest;
+import sharedClasses.Product;
 
 public class MessagesController implements Initializable, MessageListener {
 
@@ -45,6 +47,7 @@ public class MessagesController implements Initializable, MessageListener {
     private MessagesSidebarController sidebarController;
     private ChatHeaderController headerController;
     private MessageComposerController composerController;
+    private final Map<Integer, Image> userAvatars = new HashMap<>();
 
     private int currentChatId = -1;
 
@@ -53,6 +56,9 @@ public class MessagesController implements Initializable, MessageListener {
     private ClientConnection connection;
     private final Map<Integer, Image> chatAvatars = new HashMap<>();
     private final Map<Integer, Boolean> chatOnlineStatus = new HashMap<>();
+    // to check if the chat loaded and prevent from load it again
+    private final List<Integer> loadedGiftChatIds = new ArrayList<>();
+    private final Map<Integer, String> userNames = new HashMap<>();
 
     private static final String FXML_PATH
             = "/com/mycompany/client/fxml/";
@@ -69,6 +75,7 @@ public class MessagesController implements Initializable, MessageListener {
         loadComposer();
         System.out.println("Calling loadConversations...");
         loadConversations();
+        loadGiftChats();
     }
 
     private void loadSidebar() {
@@ -139,7 +146,7 @@ public class MessagesController implements Initializable, MessageListener {
 
         headerController.setContact(
                 chatName,
-                online ? "Online" : "Offline",
+                secret ? "" : (online ? "Online" : "Offline"),
                 avatar
         );
 
@@ -151,7 +158,11 @@ public class MessagesController implements Initializable, MessageListener {
 
         messageList.getChildren().clear();
 
-        loadMessages(chatId);
+        if (secret) {
+            loadChatParticipants(chatId);
+        } else {
+            loadMessages(chatId);
+        }
     }
 
     private void sendMessage(String message) {
@@ -165,6 +176,8 @@ public class MessagesController implements Initializable, MessageListener {
             return;
         }
 
+        // Remember which chat this message belongs to.
+        int chatId = currentChatId;
         SendMessageRequest request
                 = new SendMessageRequest(currentChatId, message);
 
@@ -174,6 +187,10 @@ public class MessagesController implements Initializable, MessageListener {
         future.thenAccept(response -> {
 
             Platform.runLater(() -> {
+                // Don't display a response in a different chat.
+                if (chatId != currentChatId) {
+                    return;
+                }
 
                 if ("MESSAGE_SENT".equals(response.getStatus())) {
 
@@ -207,14 +224,24 @@ public class MessagesController implements Initializable, MessageListener {
 
             if (message.getChatId() == currentChatId) {
 
-                Image senderAvatar = chatAvatars.get(currentChatId);
+                Image senderAvatar;
+                String senderName;
+
+                if (currentChatSecret) {
+                    senderAvatar = userAvatars.get(message.getSenderId());
+                    senderName = userNames.get(message.getSenderId());
+                } else {
+                    senderAvatar = chatAvatars.get(currentChatId);
+                    senderName = currentChatName;
+                }
 
                 addReceivedMessage(
                         message.getMessageText(),
                         message.getSentAt() == null
                         ? "Now"
                         : message.getSentAt().toString(),
-                        senderAvatar
+                        senderAvatar,
+                        senderName
                 );
             }
         });
@@ -242,7 +269,8 @@ public class MessagesController implements Initializable, MessageListener {
     public void addReceivedMessage(
             String message,
             String time,
-            Image avatar
+            Image avatar,
+            String senderName
     ) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -252,7 +280,7 @@ public class MessagesController implements Initializable, MessageListener {
             Parent bubble = loader.load();
 
             MessageReceivedController controller = loader.getController();
-            controller.setMessage(message, time, avatar);
+            controller.setMessage(message, time, avatar, senderName);
 
             messageList.getChildren().add(bubble);
             scrollToBottom();
@@ -274,10 +302,15 @@ public class MessagesController implements Initializable, MessageListener {
         }
     }
 
-    public void addGiftChat(int chatId, String name, Image productImage) {
-        if (sidebarController != null) {
-            sidebarController.addGiftChat(chatId, name, productImage);
+    public void addGiftChat(int chatId, String name, String imagePath) {
+        if (sidebarController == null
+                || loadedGiftChatIds.contains(chatId)) {
+            return;
         }
+
+        loadedGiftChatIds.add(chatId);
+
+        sidebarController.addGiftChat(chatId, name, imagePath);
     }
 
     private void loadConversations() {
@@ -386,8 +419,23 @@ public class MessagesController implements Initializable, MessageListener {
                         if (message.getSenderId() == myId) {
                             addSentMessage(message.getMessageText(), time);
                         } else {
-                            addReceivedMessage(message.getMessageText(), time,
-                                    chatAvatars.get(chatId));
+                            Image senderAvatar;
+                            String senderName;
+
+                            if (currentChatSecret) {
+                                senderAvatar = userAvatars.get(message.getSenderId());
+                                senderName = userNames.get(message.getSenderId());
+                            } else {
+                                senderAvatar = chatAvatars.get(chatId);
+                                senderName = currentChatName;
+                            }
+
+                            addReceivedMessage(
+                                    message.getMessageText(),
+                                    time,
+                                    senderAvatar,
+                                    senderName
+                            );
                         }
                     }
                 }))
@@ -395,5 +443,118 @@ public class MessagesController implements Initializable, MessageListener {
                     ex.printStackTrace();
                     return null;
                 });
+    }
+
+    public void openGiftChat(int chatId, Product product) {
+        Image productImage = null;
+        String imagePath = product.getImagePath();
+        if (imagePath != null && !imagePath.isBlank()) {
+            productImage = new Image(imagePath, true);
+        }
+
+        chatAvatars.put(chatId, productImage);
+        chatOnlineStatus.put(chatId, false);
+
+        addGiftChat(chatId, product.getName(), product.getImagePath());
+
+        // Open the new secret group immediately.
+        openChat(chatId, product.getName(), true);
+    }
+
+    private void loadGiftChats() {
+
+        if (connection == null || !connection.isConnected()) {
+            System.out.println("Not connected to server.");
+            return;
+        }
+
+        connection.sendRequest("Get_Gift_Chats", null)
+                .thenAccept(response -> {
+
+                    if (!"GIFT_CHATS_LOADED".equals(response.getStatus())) {
+                        System.out.println(
+                                "Could not load gift chats: "
+                                + response.getStatus()
+                        );
+                        return;
+                    }
+
+                    if (!(response.getData() instanceof List<?>)) {
+                        System.out.println("Invalid gift chats response.");
+                        return;
+                    }
+
+                    List<?> giftChats = (List<?>) response.getData();
+
+                    Platform.runLater(() -> {
+
+                        for (Object item : giftChats) {
+
+                            HashMap<?, ?> chat = (HashMap<?, ?>) item;
+
+                            int chatId = (Integer) chat.get("chatId");
+                            String productName = (String) chat.get("productName");
+                            String imagePath = (String) chat.get("imagePath");
+                            Image productImage = null;
+
+                            if (imagePath != null && !imagePath.isBlank()) {
+                                productImage = new Image(imagePath, true);
+                            }
+
+                            chatAvatars.put(chatId, productImage);
+
+                            addGiftChat(chatId, productName, imagePath);
+                        }
+                    });
+
+                }).exceptionally(ex -> {
+            ex.printStackTrace();
+            return null;
+        });
+    }
+
+    private void loadChatParticipants(int chatId) {
+
+        HashMap<String, Object> data = new HashMap<>();
+        data.put("chatId", chatId);
+
+        connection.sendRequest("Get_Chat_Participants", data)
+                .thenAccept(response -> {
+
+                    if (!"CHAT_PARTICIPANTS_LOADED".equals(response.getStatus())) {
+                        System.out.println("Could not load chat participants.");
+                        return;
+                    }
+
+                    List<?> participants = (List<?>) response.getData();
+
+                    Platform.runLater(() -> {
+
+                        if (currentChatId != chatId) {
+                            return;
+                        }
+
+                        for (Object item : participants) {
+
+                            HashMap<?, ?> participant = (HashMap<?, ?>) item;
+
+                            int userId = (Integer) participant.get("userId");
+                            String imagePath = (String) participant.get("profilePicture");
+                            String username = (String) participant.get("username");
+                            userNames.put(userId, username);
+
+                            if (imagePath != null && !imagePath.isBlank()) {
+                                userAvatars.put(userId, new Image(imagePath, true));
+                            }
+                        }
+
+                        // Now load messages with the correct avatars available.
+                        loadMessages(chatId);
+                    });
+
+                }).exceptionally(ex -> {
+            ex.printStackTrace();
+            return null;
+        });
     }
 }

@@ -32,15 +32,17 @@ public class GiftChatItemController implements Initializable {
     public void setGiftChat(
             int chatId,
             String name,
-            Image image,
+            String imagePath,
             BiConsumer<Integer, String> onClick
     ) {
+        this.chatId = chatId;
         chatName = name;
+        this.onClick = onClick;
 
         productName.setText(name);
 
-        if (image != null) {
-            productImage.setImage(image);
+        if (imagePath != null && !imagePath.isBlank()) {
+            ImageFill.load(productImage, imagePath, 48, 48);
         }
 
         giftChatButton.setOnAction(event -> {

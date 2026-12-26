@@ -141,9 +141,7 @@ public class NotificationsController {
                 .thenAccept(response -> Platform.runLater(() -> {
 
                     // Ignore late replies if the user already left this page
-                    if (root.getScene() != null) {
-                        then.accept(response);
-                    }
+                    then.accept(response);
 
                 }))
                 .exceptionally(ex -> {

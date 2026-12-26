@@ -24,6 +24,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
+import sharedClasses.Product;
 import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.User;
@@ -136,8 +137,20 @@ public class MainLayoutController implements Initializable {
             accountMenu.setText(currentUser.getUsername());
 
             String imagePath = currentUser.getProfilePicture();
+            
+            // Stays null if the saved path is empty or wrong
+            Image image = null;
+            if (imagePath != null && !imagePath.isBlank()) {
+                try {
+                    java.io.File file = new java.io.File(imagePath);
+                    image = new Image(file.exists()
+                            ? file.toURI().toString() : imagePath, true);
+                } catch (IllegalArgumentException ex) {
+                    System.out.println("Invalid picture path: " + imagePath);
+                }
+            }
 
-            if (imagePath == null || imagePath.isBlank()) {
+            if (image == null) {
 
                 setAvatarInitials(currentUser.getUsername());
 
@@ -145,8 +158,6 @@ public class MainLayoutController implements Initializable {
                 avatarInitials.setVisible(true);
 
             } else {
-
-                Image image = new Image(imagePath, true);
 
                 image.errorProperty().addListener((obs, oldValue, newValue) -> {
                     if (newValue) {
@@ -162,6 +173,7 @@ public class MainLayoutController implements Initializable {
                 headerAvatar.setVisible(true);
                 avatarInitials.setVisible(false);
             }
+            
 
             // Show initials when there is no profile picture
             setAvatarInitials(currentUser.getUsername());
@@ -255,7 +267,7 @@ public class MainLayoutController implements Initializable {
                 friendsButton
         );
         if (page != null) {
-            page.show(friend, itemId, () -> openFriendWishlist(friend));
+            page.show(friend, itemId, () -> openFriendWishlist(friend), (chatId, product) -> openGiftChat(chatId, product));
         }
     }
 
@@ -428,6 +440,19 @@ public class MainLayoutController implements Initializable {
             toastLabel.setText("Could not load " + pageName);
             toastLabel.setVisible(true);
             return null;
+        }
+    }
+
+    private void openGiftChat(int chatId, Product product) {
+
+        MessagesController page = loadPage(
+                "Messages",
+                "/com/mycompany/client/fxml/Messages.fxml",
+                messagesButton
+        );
+
+        if (page != null) {
+            page.openGiftChat(chatId, product);
         }
     }
 

@@ -3,6 +3,7 @@ package com.mycompany.client;
 import ClientClasses.ClientConnection;
 import ClientClasses.FriendClient;
 import Session.ClientSession;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -21,9 +22,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import sharedClasses.FriendUser;
 import sharedClasses.Response;
 import sharedClasses.User;
 
@@ -239,12 +245,36 @@ public class FriendsController implements Initializable {
         }
     }
 
+    private void showAvatar(FXMLLoader loader, String username, byte[] picture) {
+        ImageView avatar = (ImageView) loader.getNamespace().get("avatarImage");
+        double size = avatar.getFitWidth();
+        if (picture != null) {
+            Image image = new Image(new ByteArrayInputStream(picture), size, size, false, true);
+            if (!image.isError()) {
+                avatar.setImage(image);
+                return;
+            }
+        }
+
+        Label initials = new Label(username.substring(0, Math.min(2, username.length())).toUpperCase());
+        initials.getStyleClass().add("h2");
+        StackPane fallback = new StackPane(initials);
+        fallback.getStylesheets().add(getClass().getResource("Styles/Profile.css").toExternalForm());
+        fallback.getStyleClass().add("avatar");
+        fallback.setStyle("-fx-min-width:" + size + "; -fx-max-width:" + size
+                + "; -fx-min-height:" + size + "; -fx-max-height:" + size + ";");
+        HBox row = (HBox) avatar.getParent();
+        row.getChildren().set(row.getChildren().indexOf(avatar), fallback);
+    }
+
     private void addUser(VBox list, User user, boolean friend) throws IOException {
         String file = friend ? "FriendCard.fxml" : "PersonCard.fxml";
         FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/" + file));
         Parent card = loader.load();
         Label name = (Label) loader.getNamespace().get("nameLabel");
         name.setText(user.getUsername());
+        byte[] picture = user instanceof FriendUser ? ((FriendUser) user).getPicture() : null;
+        showAvatar(loader, user.getUsername(), picture);
 
         if (friend) {
             Button remove = (Button) loader.getNamespace().get("removeButton");
@@ -268,6 +298,7 @@ public class FriendsController implements Initializable {
             Parent row = loader.load();
             Label name = (Label) loader.getNamespace().get("nameLabel");
             name.setText((String) request.get("username"));
+            showAvatar(loader, name.getText(), (byte[]) request.get("picture"));
             Button accept = (Button) loader.getNamespace().get("acceptButton");
             Button decline = (Button) loader.getNamespace().get("declineButton");
 

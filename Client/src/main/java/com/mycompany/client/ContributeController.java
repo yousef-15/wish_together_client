@@ -24,6 +24,7 @@ import sharedClasses.Request;
 import sharedClasses.Response;
 import sharedClasses.User;
 import sharedClasses.WishlistItem;
+import java.util.function.BiConsumer;
 
 public class ContributeController {
 
@@ -63,10 +64,13 @@ public class ContributeController {
     private int itemId;
     private String giftName = "";
     private String friendName;
+    private BiConsumer<Integer, Product> onOpenChat;
+    private Product giftProduct;
 
-    public void show(User friend, int itemId, Runnable onBack) {
+    public void show(User friend, int itemId, Runnable onBack, BiConsumer<Integer, Product> onOpenChat) {
         this.itemId = itemId;
         this.friendName = friend.getUsername();
+        this.onOpenChat = onOpenChat;
         backButton.setOnAction(e -> onBack.run());
         subtitleLabel.setText("Give a little toward " + friendName + "'s wish.");
 
@@ -103,6 +107,7 @@ public class ContributeController {
         HashMap<String, Object> data = (HashMap<String, Object>) response.getData();
         WishlistItem item = (WishlistItem) data.get("item");
         Product product = item.getProduct();
+        giftProduct = product;
         BigDecimal price = BigDecimal.valueOf(product.getPrice());
         BigDecimal collected = BigDecimal.valueOf(item.getTargetPrice());
         BigDecimal remaining = price.subtract(collected).max(BigDecimal.ZERO);
@@ -208,9 +213,28 @@ public class ContributeController {
         data.put("amount", value);
         ClientConnection connection = ClientSession.getConnection();
         connection.sendRequest("Contribute", data)
-                .thenAccept(response -> Platform.runLater(()
-                        -> load(feedback(response.getStatus()))
-                ))
+                .thenAccept(response -> Platform.runLater(() -> {
+
+                    if ("SUCCESS".equals(response.getStatus())) {
+
+                        if (response.getData() instanceof Integer) {
+
+                            int chatId = (Integer) response.getData();
+
+                            onOpenChat.accept(chatId, giftProduct);
+
+                        } else {
+                            root.setDisable(false);
+                            errorLabel.setText(
+                                    "Contribution succeeded, but the chat ID was not returned."
+                            );
+                        }
+
+                    } else {
+                        load(feedback(response.getStatus()));
+                    }
+
+                }))
                 .exceptionally(ex -> {
                     connectionError((Exception) ex);
                     return null;

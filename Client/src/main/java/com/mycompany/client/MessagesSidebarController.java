@@ -64,7 +64,7 @@ public class MessagesSidebarController implements Initializable {
         }
     }
 
-    public void addGiftChat(int chatId,String name, Image productImage) {
+    public void addGiftChat(int chatId,String name, String productImage) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
