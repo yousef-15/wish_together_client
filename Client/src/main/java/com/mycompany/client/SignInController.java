@@ -60,7 +60,7 @@ public class SignInController implements Initializable {
         new Thread(() -> {
 
             ClientConnection connection =
-                    new ClientConnection("localhost", 5005);
+                    new ClientConnection("10.145.0.236", 5005);
 
             try {
 
