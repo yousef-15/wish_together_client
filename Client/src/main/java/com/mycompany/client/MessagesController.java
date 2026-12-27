@@ -50,6 +50,7 @@ public class MessagesController implements Initializable, MessageListener {
     private ChatHeaderController headerController;
     private MessageComposerController composerController;
     private final Map<Integer, Image> userAvatars = new HashMap<>();
+    private final Map<Integer, String> chatOwners = new HashMap<>();
 
     private int currentChatId = -1;
 
@@ -157,6 +158,7 @@ public class MessagesController implements Initializable, MessageListener {
 
         secretNotice.setVisible(secret);
         secretNotice.setManaged(secret);
+        showSecretNotice(chatId);
 
         messageList.getChildren().clear();
 
@@ -165,6 +167,12 @@ public class MessagesController implements Initializable, MessageListener {
         } else {
             loadMessages(chatId);
         }
+    }
+
+    private void showSecretNotice(int chatId) {
+        String owner = chatOwners.getOrDefault(chatId, "The wishlist owner");
+        secretNotice.setText("Only contributors can join. "
+                + owner + " can’t see this chat.");
     }
 
     private void sendMessage(String message) {
@@ -491,6 +499,11 @@ public class MessagesController implements Initializable, MessageListener {
                             chatAvatars.put(chatId, productImage);
 
                             addGiftChat(chatId, productName, imagePath);
+                            chatOwners.put(chatId, (String) chat.get("ownerName"));
+
+                            if (chatId == currentChatId) {
+                                showSecretNotice(chatId);   // the chat was opened before the name arrived
+                            }
                         }
                     });
 
