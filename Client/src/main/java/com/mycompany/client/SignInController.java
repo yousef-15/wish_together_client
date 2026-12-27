@@ -77,7 +77,7 @@ public class SignInController implements Initializable {
 
                     User loggedInUser = (User) response.getData();
 
-                    // Save the user and connection
+                     
                     ClientSession.startSession(loggedInUser, connection);
 
                     Platform.runLater(() -> {
