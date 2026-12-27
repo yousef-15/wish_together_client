@@ -2,6 +2,7 @@ package com.mycompany.client;
 
 import ClientClasses.ClientConnection;
 import Session.ClientSession;
+import java.io.ByteArrayInputStream;
 import java.net.URL;
 import java.text.DecimalFormat;
 import java.util.ResourceBundle;
@@ -10,9 +11,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 import sharedClasses.Product;
-
 
 public class CatalogCardController implements Initializable {
 
@@ -33,6 +35,12 @@ public class CatalogCardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         addButton.setOnAction(e -> addToWishlist());
+        // Clip the image to rounded corners
+        Rectangle clip = new Rectangle(298, 128);
+        clip.setArcWidth(18);
+        clip.setArcHeight(18);
+
+        productImage.setClip(clip);
     }
 
     public void setProduct(Product product, boolean inWishlist, Runnable onAdded) {
@@ -44,7 +52,21 @@ public class CatalogCardController implements Initializable {
         nameLabel.setText(product.getName());
         categoryLabel.setText(product.getCategoryName());
         priceLabel.setText(new DecimalFormat("$#,##0.##").format(product.getPrice()));
-        ImageFill.load(productImage, product.getImageData(), 298, 128);
+        byte[] imageData = product.getImageData();
+
+        if (imageData != null && imageData.length > 0) {
+
+            Image image = new Image(new ByteArrayInputStream(imageData));
+
+            if (!image.isError()) {
+                productImage.setImage(image);
+            } else {
+                productImage.setImage(null);
+            }
+
+        } else {
+            productImage.setImage(null);
+        }
     }
 
     private void addToWishlist() {

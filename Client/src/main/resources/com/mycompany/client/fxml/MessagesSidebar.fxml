@@ -4,18 +4,40 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="8" prefWidth="250" minWidth="220" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../Styles/Messages.css" fx:controller="com.mycompany.client.MessagesSidebarController">
+<VBox spacing="8"
+      prefWidth="250"
+      minWidth="220"
+      xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../Styles/Messages.css"
+      fx:controller="com.mycompany.client.MessagesSidebarController">
+
     <Label text="Secret gift chats" styleClass="h3"/>
 
-    <!-- Filled at runtime with GiftChatItem.fxml -->
-    <VBox spacing="8" fx:id="giftChatList"/>
+    <ScrollPane fitToWidth="true"
+                fitToHeight="false"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS"
+                styleClass="sidebar-scroll">
 
-    <Label text="Conversations" styleClass="h3"/>
+        <content>
+            <VBox spacing="8">
 
-    <!-- Filled at runtime with ConversationItem.fxml -->
-    <VBox spacing="8" fx:id="conversationList"/>
+                <!-- Secret gift chats -->
+                <VBox spacing="8" fx:id="giftChatList"/>
+
+                <Label text="Conversations" styleClass="h3"/>
+
+                <!-- Normal conversations -->
+                <VBox spacing="8" fx:id="conversationList"/>
+
+            </VBox>
+        </content>
+    </ScrollPane>
 
     <padding>
         <Insets top="12" right="12" bottom="12" left="12"/>
     </padding>
+
 </VBox>

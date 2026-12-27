@@ -64,7 +64,11 @@ public class MyWishlistItemCardController {
             showCompleted();
         }
 
-        removeButton.setOnAction(e -> remove(item.getItemId(), onRemoved));
+        removeButton.setOnAction(e -> {
+            System.out.println("DELETE BUTTON CLICKED");
+            System.out.println("Item ID: " + item.getItemId());
+            remove(item.getItemId(), onRemoved);
+        });
     }
 
     private void showCompleted() {
@@ -88,8 +92,10 @@ public class MyWishlistItemCardController {
         connection.sendRequest("RemoveFromWishlist", itemId)
                 .thenAccept(response -> Platform.runLater(() -> {
                     if ("SUCCESS".equals(response.getStatus())) {
+                        System.out.println("Item removed successfully");
                         onRemoved.run();
                     } else {
+                        System.out.println("Removal failed: " + response.getStatus());
                         removeButton.setText("Cannot remove");
                         removeButton.setDisable(false);
                     }

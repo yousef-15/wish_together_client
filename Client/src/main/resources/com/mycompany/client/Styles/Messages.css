@@ -238,3 +238,19 @@
     -fx-max-width: 42px;
     -fx-max-height: 42px;
 }
+
+.sidebar-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll > .corner {
+    -fx-background-color: transparent;
+}
