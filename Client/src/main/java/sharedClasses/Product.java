@@ -59,4 +59,4 @@ public class Product implements Serializable {
     public void setImageData(byte[] imageData) {
         this.imageData = imageData;
     }
-}
+}    

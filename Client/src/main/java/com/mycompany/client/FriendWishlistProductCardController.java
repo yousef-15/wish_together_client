@@ -26,7 +26,7 @@ public class FriendWishlistProductCardController {
                 ? Math.min(collected / product.getPrice(), 1) : 0;
         DecimalFormat money = new DecimalFormat("$#,##0.##");
 
-        ImageFill.load(productImage, product.getImagePath(), 254, 145);
+        ImageFill.load(productImage, product.getImageData(), 254, 145);
         categoryLabel.setText(friendName + "'s wishlist");
         productNameLabel.setText(product.getName());
         contributionLabel.setText(money.format(collected) + " of "
